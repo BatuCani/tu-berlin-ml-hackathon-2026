@@ -296,6 +296,13 @@ def main() -> None:
     if args.save_pseudo and args.save_pseudo.resolve() == sub_path.resolve():
         parser.error("Use separate paths for the submission and pseudo-labels")
     write_submission(sub, test_df, cfg, sub_path)
+    if final_test_logits is not blend_test and task == "multiclass" and metric != "logloss":
+        # A one-image bias flip can swing the small public split, so keep the plain blend testable too.
+        unbiased = sub.copy()
+        unbiased[dcfg["label_col"]] = [classes[i] for i in np.argmax(blend_test, axis=1)]
+        unbiased_path = sub_path.with_name(f"{sub_path.stem}_unbiased.csv")
+        write_submission(unbiased, test_df, cfg, unbiased_path)
+        print(f"[ensemble] wrote unbiased blend: {unbiased_path}")
     if args.save_pseudo:
         pseudo = test_df[[dcfg["id_col"], dcfg["path_col"]]].copy()
         pseudo[dcfg["label_col"]] = np.asarray(classes)[final_test_logits.argmax(axis=1)]
