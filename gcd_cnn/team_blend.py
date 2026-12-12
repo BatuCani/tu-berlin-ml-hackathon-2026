@@ -41,7 +41,7 @@ def calibrate(oof_logit, hid_logit):
 models = {}
 for name in ("h100_convnext_large", "h100_dinov2_large", "frozen_ensemble"):
     models["tm_" + name] = calibrate(np.load(R / f"oof_{name}.npy"), np.load(R / f"test_{name}.npy"))
-our_parts = [calibrate(*ours(v)) for v in ("Y_e60", "Y_e120", "Y_r384e100")]
+our_parts = [calibrate(*ours(v)) for v in ("Y_e60", "Y_e120", "Y_r384e100", "Z_bb03")]
 models["ours"] = (np.mean([p[0] for p in our_parts], 0), np.mean([p[1] for p in our_parts], 0), None)
 tm_ens = np.load(R / "oof_ensemble.npy")
 

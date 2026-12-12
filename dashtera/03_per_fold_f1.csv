@@ -1,0 +1,36 @@
+model,approach,fold,macro_f1,n_images
+Ours: GCD-pretrained CNN (from scratch),ours,0,0.8675,248
+Ours: GCD-pretrained CNN (from scratch),ours,1,0.857,294
+Ours: GCD-pretrained CNN (from scratch),ours,2,0.8647,270
+Ours: GCD-pretrained CNN (from scratch),ours,3,0.8227,310
+Ours: GCD-pretrained CNN (from scratch),ours,4,0.914,259
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,0,0.8822,248
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,1,0.8653,294
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,2,0.8454,270
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,3,0.7847,310
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,4,0.9076,259
+Teammate: DINOv2-L fine-tune,teammate,0,0.8823,248
+Teammate: DINOv2-L fine-tune,teammate,1,0.8639,294
+Teammate: DINOv2-L fine-tune,teammate,2,0.857,270
+Teammate: DINOv2-L fine-tune,teammate,3,0.7851,310
+Teammate: DINOv2-L fine-tune,teammate,4,0.9157,259
+Teammate: frozen probes ensemble,teammate,0,0.8593,248
+Teammate: frozen probes ensemble,teammate,1,0.8464,294
+Teammate: frozen probes ensemble,teammate,2,0.7892,270
+Teammate: frozen probes ensemble,teammate,3,0.8413,310
+Teammate: frozen probes ensemble,teammate,4,0.915,259
+Teammate: 3 families blend,teammate,0,0.8617,248
+Teammate: 3 families blend,teammate,1,0.9038,294
+Teammate: 3 families blend,teammate,2,0.8415,270
+Teammate: 3 families blend,teammate,3,0.7925,310
+Teammate: 3 families blend,teammate,4,0.9187,259
+Teammate: sub3 (nested biases),teammate,0,0.8936,248
+Teammate: sub3 (nested biases),teammate,1,0.9106,294
+Teammate: sub3 (nested biases),teammate,2,0.8418,270
+Teammate: sub3 (nested biases),teammate,3,0.8896,310
+Teammate: sub3 (nested biases),teammate,4,0.9207,259
+Team blend: teammate 3 + ours,team,0,0.8736,248
+Team blend: teammate 3 + ours,team,1,0.9054,294
+Team blend: teammate 3 + ours,team,2,0.8512,270
+Team blend: teammate 3 + ours,team,3,0.8752,310
+Team blend: teammate 3 + ours,team,4,0.9243,259

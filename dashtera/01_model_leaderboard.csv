@@ -1,0 +1,8 @@
+model,approach,oof_macro_f1,oof_accuracy
+Team blend: teammate 3 + ours,team,0.9275,0.9377
+Teammate: sub3 (nested biases),teammate,0.9237,0.937
+Teammate: 3 families blend,teammate,0.9203,0.9334
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,0.9122,0.9298
+Teammate: DINOv2-L fine-tune,teammate,0.9122,0.9254
+Ours: GCD-pretrained CNN (from scratch),ours,0.9094,0.9232
+Teammate: frozen probes ensemble,teammate,0.897,0.9182

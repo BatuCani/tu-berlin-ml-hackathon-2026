@@ -1,0 +1,4 @@
+model,random_cv,grouped_cv,drop
+LightGBM features,0.841,0.813,0.028
+CNN from scratch,0.819,0.789,0.03
+CNN pretrained on GCD,0.896,0.897,-0.001

@@ -1,0 +1,29 @@
+true_class,who_is_right,images
+Ac/Cc,both,53
+Ac/Cc,neither,4
+Ac/Cc,only ours,2
+Ac/Cc,only teammate,1
+Cb/Ns,both,54
+Cb/Ns,neither,4
+Cb/Ns,only ours,2
+Cb/Ns,only teammate,4
+Ci/Cs,both,182
+Ci/Cs,neither,13
+Ci/Cs,only ours,5
+Ci/Cs,only teammate,9
+Clear,both,216
+Clear,neither,2
+Clear,only ours,3
+Clear,only teammate,2
+Cu,both,106
+Cu,neither,4
+Cu,only ours,3
+Cu,only teammate,5
+Sc/As,both,431
+Sc/As,neither,25
+Sc/As,only ours,13
+Sc/As,only teammate,22
+St,both,199
+St,neither,6
+St,only ours,6
+St,only teammate,5

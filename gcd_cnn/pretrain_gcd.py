@@ -23,6 +23,7 @@ ap.add_argument("--bs", type=int, default=128)
 ap.add_argument("--lr", type=float, default=3e-3)
 ap.add_argument("--size", type=int, default=256)
 ap.add_argument("--out", default="")
+ap.add_argument("--fisheye", action="store_true", help="warp GCD to fisheye + match colour stats")
 a = ap.parse_args()
 SIZE = a.size
 
@@ -55,6 +56,32 @@ yy, xx = np.mgrid[:SIZE, :SIZE]
 circle = np.hypot(yy - (SIZE - 1) / 2, xx - (SIZE - 1) / 2) <= SIZE / 2
 imgs_np = imgs_np * circle[None, :, :, None]
 imgs = torch.from_numpy(imgs_np).permute(0, 3, 1, 2).contiguous().to(DEV)
+if a.fisheye:
+    # equidistant fisheye: output radius rho -> view angle rho*TH; perspective source radius tan(angle)/tan(TH)
+    TH = math.radians(40)
+    lin = torch.linspace(-1, 1, SIZE, device=DEV)
+    gy, gx = torch.meshgrid(lin, lin, indexing="ij")
+    rho = torch.sqrt(gx ** 2 + gy ** 2).clamp(min=1e-6)
+    src = torch.tan(rho.clamp(max=1) * TH) / math.tan(TH)
+    grid = torch.stack([gx / rho * src, gy / rho * src], -1).unsqueeze(0)
+    ours = np.load(ROOT / "cache_256.npz")
+    om = ours["mask"]
+    o_mu = np.array([ours["rgb"][..., c][om].mean() for c in range(3)]) / 255
+    o_sd = np.array([ours["rgb"][..., c][om].std() for c in range(3)]) / 255
+    cm = torch.from_numpy(circle).to(DEV)
+    warp = lambda xb: F.grid_sample(xb.float() / 255, grid.expand(len(xb), -1, -1, -1),
+                                    align_corners=False, padding_mode="border")
+    smp = warp(imgs[torch.randperm(len(imgs), device=DEV)[:1000]])          # colour stats from a sample
+    g_mu = torch.stack([smp[:, c][:, cm].mean() for c in range(3)])
+    g_sd = torch.stack([smp[:, c][:, cm].std() for c in range(3)])
+    del smp
+    mu_t = torch.tensor(o_mu, device=DEV, dtype=torch.float32).view(1, 3, 1, 1)
+    sd_t = torch.tensor(o_sd, device=DEV, dtype=torch.float32).view(1, 3, 1, 1)
+    for s0 in range(0, len(imgs), 256):                                     # in place, chunk by chunk
+        xb = warp(imgs[s0:s0 + 256])
+        xb = ((xb - g_mu.view(1, 3, 1, 1)) / g_sd.view(1, 3, 1, 1) * sd_t + mu_t).clamp(0, 1)
+        imgs[s0:s0 + 256] = (xb * 255 * cm.view(1, 1, SIZE, SIZE)).round().to(torch.uint8)
+    print("fisheye warp + colour match applied: GCD mean", g_mu.cpu().numpy().round(3), "-> ours", o_mu.round(3))
 mask = torch.from_numpy(circle).view(1, 1, SIZE, SIZE).to(DEV)
 y = torch.from_numpy(y_np).to(DEV)
 

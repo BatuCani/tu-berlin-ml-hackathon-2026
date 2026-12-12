@@ -1,0 +1,50 @@
+model,approach,class_id,class,class_short,f1
+Ours: GCD-pretrained CNN (from scratch),ours,0,Clear sky,Clear,0.9605
+Ours: GCD-pretrained CNN (from scratch),ours,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.9032
+Ours: GCD-pretrained CNN (from scratch),ours,2,Cumulus,Cu,0.8826
+Ours: GCD-pretrained CNN (from scratch),ours,3,Stratocumulus / Altostratus,Sc/As,0.9308
+Ours: GCD-pretrained CNN (from scratch),ours,4,Stratus,St,0.9255
+Ours: GCD-pretrained CNN (from scratch),ours,5,Cirrostratus / Cirrus,Ci/Cs,0.9167
+Ours: GCD-pretrained CNN (from scratch),ours,6,Altocumulus / Cirrocumulus,Ac/Cc,0.8462
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,0,Clear sky,Clear,0.9511
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.8615
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,2,Cumulus,Cu,0.8916
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,3,Stratocumulus / Altostratus,Sc/As,0.947
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,4,Stratus,St,0.9312
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,5,Cirrostratus / Cirrus,Ci/Cs,0.9246
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,6,Altocumulus / Cirrocumulus,Ac/Cc,0.878
+Teammate: DINOv2-L fine-tune,teammate,0,Clear sky,Clear,0.9559
+Teammate: DINOv2-L fine-tune,teammate,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.9062
+Teammate: DINOv2-L fine-tune,teammate,2,Cumulus,Cu,0.8872
+Teammate: DINOv2-L fine-tune,teammate,3,Stratocumulus / Altostratus,Sc/As,0.9364
+Teammate: DINOv2-L fine-tune,teammate,4,Stratus,St,0.9279
+Teammate: DINOv2-L fine-tune,teammate,5,Cirrostratus / Cirrus,Ci/Cs,0.9144
+Teammate: DINOv2-L fine-tune,teammate,6,Altocumulus / Cirrocumulus,Ac/Cc,0.8571
+Teammate: frozen probes ensemble,teammate,0,Clear sky,Clear,0.944
+Teammate: frozen probes ensemble,teammate,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.8504
+Teammate: frozen probes ensemble,teammate,2,Cumulus,Cu,0.8596
+Teammate: frozen probes ensemble,teammate,3,Stratocumulus / Altostratus,Sc/As,0.9402
+Teammate: frozen probes ensemble,teammate,4,Stratus,St,0.9136
+Teammate: frozen probes ensemble,teammate,5,Cirrostratus / Cirrus,Ci/Cs,0.914
+Teammate: frozen probes ensemble,teammate,6,Altocumulus / Cirrocumulus,Ac/Cc,0.8571
+Teammate: 3 families blend,teammate,0,Clear sky,Clear,0.9604
+Teammate: 3 families blend,teammate,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.8992
+Teammate: 3 families blend,teammate,2,Cumulus,Cu,0.8916
+Teammate: 3 families blend,teammate,3,Stratocumulus / Altostratus,Sc/As,0.9447
+Teammate: 3 families blend,teammate,4,Stratus,St,0.9273
+Teammate: 3 families blend,teammate,5,Cirrostratus / Cirrus,Ci/Cs,0.934
+Teammate: 3 families blend,teammate,6,Altocumulus / Cirrocumulus,Ac/Cc,0.8852
+Teammate: sub3 (nested biases),teammate,0,Clear sky,Clear,0.9536
+Teammate: sub3 (nested biases),teammate,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.9242
+Teammate: sub3 (nested biases),teammate,2,Cumulus,Cu,0.9076
+Teammate: sub3 (nested biases),teammate,3,Stratocumulus / Altostratus,Sc/As,0.9519
+Teammate: sub3 (nested biases),teammate,4,Stratus,St,0.9349
+Teammate: sub3 (nested biases),teammate,5,Cirrostratus / Cirrus,Ci/Cs,0.9272
+Teammate: sub3 (nested biases),teammate,6,Altocumulus / Cirrocumulus,Ac/Cc,0.8667
+Team blend: teammate 3 + ours,team,0,Clear sky,Clear,0.9692
+Team blend: teammate 3 + ours,team,1,Cumulonimbus / Nimbostratus,Cb/Ns,0.9147
+Team blend: teammate 3 + ours,team,2,Cumulus,Cu,0.896
+Team blend: teammate 3 + ours,team,3,Stratocumulus / Altostratus,Sc/As,0.9435
+Team blend: teammate 3 + ours,team,4,Stratus,St,0.9297
+Team blend: teammate 3 + ours,team,5,Cirrostratus / Cirrus,Ci/Cs,0.9435
+Team blend: teammate 3 + ours,team,6,Altocumulus / Cirrocumulus,Ac/Cc,0.896

@@ -1,0 +1,15 @@
+experiment,category,seed1_macro_f1,seed2_macro_f1,evaluation,verdict,note
+Scratch CNN (no external data),baseline,0.824,,random CV,superseded,GCD pretraining is +0.07
+GCD pretrain 30 ep -> fine-tune,external data,0.876,0.872,day-grouped OOF,kept (v1),big jump; Cb/Ns 0.72 -> 0.89
+"GCD pretrain, gentle fine-tune lr 1e-3",fine-tuning,0.886,0.884,day-grouped OOF,kept,+0.01 vs normal lr
+EMA of weights (0.998),regularisation,0.87,0.87,day-grouped OOF,rejected,"-0.015, lags with few steps"
+GCD pretrain 60 ep,external data,0.9,0.898,day-grouped OOF,kept,+0.015
+Wider network (w64),capacity,0.877,0.887,day-grouped OOF,rejected,no gain
+384px pretrain + fine-tune,resolution,0.897,0.9,day-grouped OOF,kept,adds diversity
+GCD pretrain 120 ep,external data,0.898,0.897,day-grouped OOF,kept,GCD acc 90% but task plateaus
+Backbone LR x0.3,fine-tuning,0.902,0.899,day-grouped OOF,kept (v2),"+0.003 ensemble, Stratus 0.91 -> 0.93"
+Long fine-tune (100 ep),fine-tuning,0.901,0.898,day-grouped OOF,rejected,no gain
+Joint GCD + ours fine-tune,external data,0.814,0.821,day-grouped OOF,rejected,Stratus collapses to 0.77 (GCD merges Sc/St/As)
+Fisheye-warped + colour-matched GCD,domain adaptation,0.887,0.89,day-grouped OOF,rejected,warp distorts cloud scale
+LightGBM features in blend,ensembling,0.743,,day-grouped OOF,rejected,features memorise days (0.84 random CV)
+Nested per-class bias (50% shrink),post-processing,0.904,,day-grouped OOF,rejected,-0.003 vs 0.908

@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 P = ROOT / "preds"
-VARIANTS = ["Y_e60", "Y_e120", "Y_r384e100"]
+VARIANTS = ["Y_e60", "Y_e120", "Y_r384e100", "Z_bb03"]
 m = pd.read_csv(ROOT / "skyclass-dataset" / "manifest.csv")
 hidden = m[m.split != "train"]
 

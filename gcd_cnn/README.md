@@ -23,6 +23,15 @@ Adding ours mainly fixes your weakest fold (fold 3: 0.793 -> 0.88).
 `work/runs/test_ours_gcd_cnn.npy` are in your format (calibrated log-probabilities, rows in
 train-manifest / hidden-manifest order, OOF on your `folds_locked.csv`), so `--runs ...,ours_gcd_cnn` should work.
 
+### Update v2 (17:40)
+- Added a 4th variant: fine-tune with **backbone LR x0.3** (`Z_bb03`): ours 0.908 -> **0.909 OOF**
+  (`submissions/submission_final_v2.csv`, 52 models). `work/runs/*_ours_gcd_cnn.npy` updated to v2.
+- Team blends with v2: `submission_team_equal4_v2.csv` (0.928 OOF), `submission_team_ft2_ours_v2.csv` (0.928).
+- Rejected on day-grouped folds: joint GCD+ours fine-tune (0.83, Stratus collapses to 0.77 because GCD merges
+  Sc/St/As), fisheye-warped + colour-matched GCD (0.893), 100-epoch fine-tune (no gain), LightGBM in blend
+  (LightGBM alone is 0.74 on your folds: its features memorise days), nested class bias (-0.003).
+- Dashtera data pack for both approaches: `../dashtera/` (see its README for suggested panels).
+
 ## Pipeline
 
 1. **`pretrain_gcd.py`**: train our CNN from scratch on GCD, 6 classes ("mixed" dropped).

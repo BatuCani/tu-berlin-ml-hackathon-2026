@@ -24,6 +24,8 @@ ap.add_argument("--bs", type=int, default=32)
 ap.add_argument("--init", default="")
 ap.add_argument("--cache", type=int, default=256)
 ap.add_argument("--ema", type=float, default=0.0, help="EMA decay, 0 = off")
+ap.add_argument("--bb-mult", type=float, default=1.0, help="backbone lr = lr * bb_mult")
+ap.add_argument("--joint-gcd", type=float, default=0.0, help="weight of auxiliary GCD loss during fine-tuning")
 ap.add_argument("--tag", default="")
 ap.add_argument("--groups", action="store_true", help="pseudo-day grouped folds")
 ap.add_argument("--folds-csv", default="", help="use fold column of this csv (e.g. teammate folds)")
@@ -65,8 +67,12 @@ def prep(idx, train):
 
 
 model = Net(K, a.width).to(DEV).to(memory_format=torch.channels_last)
+gcd_head = None
 if a.init:
     sd = torch.load(ROOT / a.init, map_location=DEV)
+    if a.joint_gcd > 0:
+        gcd_head = torch.nn.Sequential(torch.nn.Dropout(0.3), torch.nn.Linear(model.feat_dim, 6)).to(DEV)
+        gcd_head.load_state_dict({k[5:]: v for k, v in sd.items() if k.startswith("head.")})
     sd = {k: v for k, v in sd.items() if not k.startswith("head.")}
     missing = model.load_state_dict(sd, strict=False)
     print("init from", a.init, "| missing:", missing.missing_keys)
@@ -75,9 +81,18 @@ if a.init:
 counts = np.bincount(y_all[tr_idx], minlength=K)
 sw = (1.0 / counts[y_all[tr_idx]]) ** 0.5
 sw /= sw.sum()
-opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=5e-4)
+head_params = list(model.head.parameters()) + (list(gcd_head.parameters()) if gcd_head is not None else [])
+bb_params = [q for n_, q in model.named_parameters() if not n_.startswith("head.")]
+opt = torch.optim.AdamW([{"params": bb_params, "lr": a.lr * a.bb_mult}, {"params": head_params, "lr": a.lr}], weight_decay=5e-4)
+if a.joint_gcd > 0:
+    gd = np.load(ROOT / "gcd_cache_256.npz")
+    _yy, _xx = np.mgrid[:256, :256]
+    _circ = np.hypot(_yy - 127.5, _xx - 127.5) <= 128
+    g_imgs = torch.from_numpy(gd["rgb"] * _circ[None, :, :, None]).permute(0, 3, 1, 2).contiguous().to(DEV)
+    g_y = torch.from_numpy(gd["y"]).to(DEV)
+    g_mask = torch.from_numpy(_circ).view(1, 1, 256, 256).to(DEV)
 steps = a.epochs * math.ceil(len(tr_idx) / a.bs)
-sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=a.lr, total_steps=steps,
+sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[a.lr * a.bb_mult, a.lr], total_steps=steps,
                                             pct_start=0.1 if a.init else 0.15)
 scaler = torch.amp.GradScaler(enabled=AMP)
 import copy
@@ -109,6 +124,8 @@ mf1 = lambda y, p: f1_score(y, p, labels=range(K), average="macro", zero_divisio
 tag = a.tag or f"cnn2_r{a.res}_w{a.width}_s{a.seed}{'_gcd' if a.init else ''}"
 for ep in range(a.epochs):
     model.train()
+    if gcd_head is not None:
+        gcd_head.train()
     t0, tot = time.time(), 0.0
     order = rng.choice(tr_idx, size=len(tr_idx), replace=True, p=sw)
     for s in range(0, len(order), a.bs):
@@ -116,6 +133,10 @@ for ep in range(a.epochs):
         x, yb = prep(bi, True), torch.from_numpy(y_all[bi]).to(DEV)
         with torch.autocast(DEV.type, enabled=AMP):
             loss = F.cross_entropy(model(x).float(), yb, label_smoothing=0.05)
+            if gcd_head is not None:
+                gi = torch.randint(0, len(g_y), (len(bi),), device=DEV)
+                gx = prep_batch(g_imgs[gi], g_mask.expand(len(bi), -1, -1, -1), a.res, True, DEV, strong_color=True)
+                loss = loss + a.joint_gcd * F.cross_entropy(gcd_head(model.features(gx)).float(), g_y[gi], label_smoothing=0.05)
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.step(opt)

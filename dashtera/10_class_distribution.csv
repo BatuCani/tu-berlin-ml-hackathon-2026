@@ -1,0 +1,29 @@
+class,source,share
+Clear,training labels (share),0.1615
+Clear,ours on hidden,0.1648
+Clear,teammate on hidden,0.1534
+Clear,team blend on hidden,0.1591
+Cb/Ns,training labels (share),0.0463
+Cb/Ns,ours on hidden,0.054
+Cb/Ns,teammate on hidden,0.0483
+Cb/Ns,team blend on hidden,0.0483
+Cu,training labels (share),0.0854
+Cu,ours on hidden,0.0938
+Cu,teammate on hidden,0.0966
+Cu,team blend on hidden,0.0938
+Sc/As,training labels (share),0.3555
+Sc/As,ours on hidden,0.3494
+Sc/As,teammate on hidden,0.3665
+Sc/As,team blend on hidden,0.3636
+St,training labels (share),0.1564
+St,ours on hidden,0.1335
+St,teammate on hidden,0.1364
+St,team blend on hidden,0.1392
+Ci/Cs,training labels (share),0.1513
+Ci/Cs,ours on hidden,0.1676
+Ci/Cs,teammate on hidden,0.1619
+Ci/Cs,team blend on hidden,0.1591
+Ac/Cc,training labels (share),0.0434
+Ac/Cc,ours on hidden,0.0369
+Ac/Cc,teammate on hidden,0.0369
+Ac/Cc,team blend on hidden,0.0369

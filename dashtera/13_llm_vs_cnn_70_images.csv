@@ -1,0 +1,25 @@
+model,class,f1
+Claude Haiku 5.5 zero-shot,MACRO-F1,0.5506
+Claude Haiku 5.5 zero-shot,Clear,0.6667
+Claude Haiku 5.5 zero-shot,Cb/Ns,0.0
+Claude Haiku 5.5 zero-shot,Cu,0.6957
+Claude Haiku 5.5 zero-shot,Sc/As,0.5263
+Claude Haiku 5.5 zero-shot,St,0.5625
+Claude Haiku 5.5 zero-shot,Ci/Cs,0.625
+Claude Haiku 5.5 zero-shot,Ac/Cc,0.7778
+Ours: GCD-pretrained CNN,MACRO-F1,0.9152
+Ours: GCD-pretrained CNN,Clear,0.9
+Ours: GCD-pretrained CNN,Cb/Ns,0.9474
+Ours: GCD-pretrained CNN,Cu,0.9
+Ours: GCD-pretrained CNN,Sc/As,0.8696
+Ours: GCD-pretrained CNN,St,1.0
+Ours: GCD-pretrained CNN,Ci/Cs,0.8421
+Ours: GCD-pretrained CNN,Ac/Cc,0.9474
+Teammate: 3 families,MACRO-F1,0.9289
+Teammate: 3 families,Clear,0.9474
+Teammate: 3 families,Cb/Ns,1.0
+Teammate: 3 families,Cu,0.9
+Teammate: 3 families,Sc/As,0.9091
+Teammate: 3 families,St,1.0
+Teammate: 3 families,Ci/Cs,0.8571
+Teammate: 3 families,Ac/Cc,0.8889

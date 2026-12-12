@@ -1,0 +1,5 @@
+file,approach,description,public_val_macro_f1
+submission_blend.csv,ours,LightGBM + scratch CNN,0.8787
+submission_gcd.csv,ours,GCD CNN + LightGBM,0.9297
+submission_final.csv,ours,39 GCD CNNs,0.9532
+sub3_h100_ensemble.csv,teammate,"ConvNeXt-L + DINOv2-L + probes, nested biases",0.9773

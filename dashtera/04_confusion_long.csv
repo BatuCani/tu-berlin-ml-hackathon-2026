@@ -1,0 +1,246 @@
+model,approach,true_class,predicted_class,count,row_share,correct
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,Clear,219,0.9821,True
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,Cb/Ns,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,Cu,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,Sc/As,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,St,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,Ci/Cs,4,0.0179,False
+Ours: GCD-pretrained CNN (from scratch),ours,Clear,Ac/Cc,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,Clear,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,Cb/Ns,56,0.875,True
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,Cu,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,Sc/As,3,0.0469,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,St,5,0.0781,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,Ci/Cs,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cb/Ns,Ac/Cc,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,Clear,2,0.0169,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,Cb/Ns,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,Cu,109,0.9237,True
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,Sc/As,4,0.0339,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,St,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,Ci/Cs,3,0.0254,False
+Ours: GCD-pretrained CNN (from scratch),ours,Cu,Ac/Cc,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,Clear,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,Cb/Ns,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,Cu,13,0.0265,False
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,Sc/As,444,0.9043,True
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,St,17,0.0346,False
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,Ci/Cs,5,0.0102,False
+Ours: GCD-pretrained CNN (from scratch),ours,Sc/As,Ac/Cc,12,0.0244,False
+Ours: GCD-pretrained CNN (from scratch),ours,St,Clear,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,St,Cb/Ns,4,0.0185,False
+Ours: GCD-pretrained CNN (from scratch),ours,St,Cu,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,St,Sc/As,7,0.0324,False
+Ours: GCD-pretrained CNN (from scratch),ours,St,St,205,0.9491,True
+Ours: GCD-pretrained CNN (from scratch),ours,St,Ci/Cs,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,St,Ac/Cc,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,Clear,12,0.0574,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,Cb/Ns,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,Cu,7,0.0335,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,Sc/As,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,St,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,Ci/Cs,187,0.8947,True
+Ours: GCD-pretrained CNN (from scratch),ours,Ci/Cs,Ac/Cc,3,0.0144,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,Clear,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,Cb/Ns,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,Cu,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,Sc/As,5,0.0833,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,St,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,Ci/Cs,0,0.0,False
+Ours: GCD-pretrained CNN (from scratch),ours,Ac/Cc,Ac/Cc,55,0.9167,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,Clear,214,0.9596,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,Cb/Ns,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,Cu,2,0.009,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,Sc/As,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,St,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,Ci/Cs,7,0.0314,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Clear,Ac/Cc,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,Clear,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,Cb/Ns,56,0.875,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,Cu,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,Sc/As,1,0.0156,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,St,7,0.1094,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,Ci/Cs,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cb/Ns,Ac/Cc,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,Clear,2,0.0169,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,Cb/Ns,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,Cu,111,0.9407,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,Sc/As,2,0.0169,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,St,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,Ci/Cs,3,0.0254,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Cu,Ac/Cc,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,Clear,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,Cb/Ns,3,0.0061,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,Cu,13,0.0265,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,Sc/As,456,0.9287,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,St,10,0.0204,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,Ci/Cs,1,0.002,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Sc/As,Ac/Cc,8,0.0163,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,Clear,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,Cb/Ns,7,0.0324,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,Cu,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,Sc/As,6,0.0278,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,St,203,0.9398,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,Ci/Cs,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,St,Ac/Cc,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,Clear,11,0.0526,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,Cb/Ns,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,Cu,5,0.0239,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,Sc/As,2,0.0096,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,St,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,Ci/Cs,190,0.9091,True
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ci/Cs,Ac/Cc,1,0.0048,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,Clear,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,Cb/Ns,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,Cu,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,Sc/As,5,0.0833,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,St,0,0.0,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,Ci/Cs,1,0.0167,False
+Teammate: ConvNeXt-L CLIP fine-tune,teammate,Ac/Cc,Ac/Cc,54,0.9,True
+Teammate: 3 families blend,teammate,Clear,Clear,218,0.9776,True
+Teammate: 3 families blend,teammate,Clear,Cb/Ns,0,0.0,False
+Teammate: 3 families blend,teammate,Clear,Cu,0,0.0,False
+Teammate: 3 families blend,teammate,Clear,Sc/As,0,0.0,False
+Teammate: 3 families blend,teammate,Clear,St,0,0.0,False
+Teammate: 3 families blend,teammate,Clear,Ci/Cs,5,0.0224,False
+Teammate: 3 families blend,teammate,Clear,Ac/Cc,0,0.0,False
+Teammate: 3 families blend,teammate,Cb/Ns,Clear,0,0.0,False
+Teammate: 3 families blend,teammate,Cb/Ns,Cb/Ns,58,0.9062,True
+Teammate: 3 families blend,teammate,Cb/Ns,Cu,0,0.0,False
+Teammate: 3 families blend,teammate,Cb/Ns,Sc/As,1,0.0156,False
+Teammate: 3 families blend,teammate,Cb/Ns,St,5,0.0781,False
+Teammate: 3 families blend,teammate,Cb/Ns,Ci/Cs,0,0.0,False
+Teammate: 3 families blend,teammate,Cb/Ns,Ac/Cc,0,0.0,False
+Teammate: 3 families blend,teammate,Cu,Clear,2,0.0169,False
+Teammate: 3 families blend,teammate,Cu,Cb/Ns,0,0.0,False
+Teammate: 3 families blend,teammate,Cu,Cu,111,0.9407,True
+Teammate: 3 families blend,teammate,Cu,Sc/As,2,0.0169,False
+Teammate: 3 families blend,teammate,Cu,St,0,0.0,False
+Teammate: 3 families blend,teammate,Cu,Ci/Cs,3,0.0254,False
+Teammate: 3 families blend,teammate,Cu,Ac/Cc,0,0.0,False
+Teammate: 3 families blend,teammate,Sc/As,Clear,0,0.0,False
+Teammate: 3 families blend,teammate,Sc/As,Cb/Ns,1,0.002,False
+Teammate: 3 families blend,teammate,Sc/As,Cu,16,0.0326,False
+Teammate: 3 families blend,teammate,Sc/As,Sc/As,453,0.9226,True
+Teammate: 3 families blend,teammate,Sc/As,St,15,0.0305,False
+Teammate: 3 families blend,teammate,Sc/As,Ci/Cs,0,0.0,False
+Teammate: 3 families blend,teammate,Sc/As,Ac/Cc,6,0.0122,False
+Teammate: 3 families blend,teammate,St,Clear,0,0.0,False
+Teammate: 3 families blend,teammate,St,Cb/Ns,6,0.0278,False
+Teammate: 3 families blend,teammate,St,Cu,0,0.0,False
+Teammate: 3 families blend,teammate,St,Sc/As,6,0.0278,False
+Teammate: 3 families blend,teammate,St,St,204,0.9444,True
+Teammate: 3 families blend,teammate,St,Ci/Cs,0,0.0,False
+Teammate: 3 families blend,teammate,St,Ac/Cc,0,0.0,False
+Teammate: 3 families blend,teammate,Ci/Cs,Clear,11,0.0526,False
+Teammate: 3 families blend,teammate,Ci/Cs,Cb/Ns,0,0.0,False
+Teammate: 3 families blend,teammate,Ci/Cs,Cu,4,0.0191,False
+Teammate: 3 families blend,teammate,Ci/Cs,Sc/As,1,0.0048,False
+Teammate: 3 families blend,teammate,Ci/Cs,St,0,0.0,False
+Teammate: 3 families blend,teammate,Ci/Cs,Ci/Cs,191,0.9139,True
+Teammate: 3 families blend,teammate,Ci/Cs,Ac/Cc,2,0.0096,False
+Teammate: 3 families blend,teammate,Ac/Cc,Clear,0,0.0,False
+Teammate: 3 families blend,teammate,Ac/Cc,Cb/Ns,0,0.0,False
+Teammate: 3 families blend,teammate,Ac/Cc,Cu,0,0.0,False
+Teammate: 3 families blend,teammate,Ac/Cc,Sc/As,5,0.0833,False
+Teammate: 3 families blend,teammate,Ac/Cc,St,0,0.0,False
+Teammate: 3 families blend,teammate,Ac/Cc,Ci/Cs,1,0.0167,False
+Teammate: 3 families blend,teammate,Ac/Cc,Ac/Cc,54,0.9,True
+Teammate: sub3 (nested biases),teammate,Clear,Clear,216,0.9686,True
+Teammate: sub3 (nested biases),teammate,Clear,Cb/Ns,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Clear,Cu,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Clear,Sc/As,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Clear,St,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Clear,Ci/Cs,7,0.0314,False
+Teammate: sub3 (nested biases),teammate,Clear,Ac/Cc,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cb/Ns,Clear,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cb/Ns,Cb/Ns,61,0.9531,True
+Teammate: sub3 (nested biases),teammate,Cb/Ns,Cu,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cb/Ns,Sc/As,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cb/Ns,St,3,0.0469,False
+Teammate: sub3 (nested biases),teammate,Cb/Ns,Ci/Cs,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cb/Ns,Ac/Cc,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cu,Clear,2,0.0169,False
+Teammate: sub3 (nested biases),teammate,Cu,Cb/Ns,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cu,Cu,108,0.9153,True
+Teammate: sub3 (nested biases),teammate,Cu,Sc/As,3,0.0254,False
+Teammate: sub3 (nested biases),teammate,Cu,St,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Cu,Ci/Cs,5,0.0424,False
+Teammate: sub3 (nested biases),teammate,Cu,Ac/Cc,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Sc/As,Clear,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Sc/As,Cb/Ns,1,0.002,False
+Teammate: sub3 (nested biases),teammate,Sc/As,Cu,9,0.0183,False
+Teammate: sub3 (nested biases),teammate,Sc/As,Sc/As,465,0.947,True
+Teammate: sub3 (nested biases),teammate,Sc/As,St,10,0.0204,False
+Teammate: sub3 (nested biases),teammate,Sc/As,Ci/Cs,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Sc/As,Ac/Cc,6,0.0122,False
+Teammate: sub3 (nested biases),teammate,St,Clear,0,0.0,False
+Teammate: sub3 (nested biases),teammate,St,Cb/Ns,6,0.0278,False
+Teammate: sub3 (nested biases),teammate,St,Cu,0,0.0,False
+Teammate: sub3 (nested biases),teammate,St,Sc/As,9,0.0417,False
+Teammate: sub3 (nested biases),teammate,St,St,201,0.9306,True
+Teammate: sub3 (nested biases),teammate,St,Ci/Cs,0,0.0,False
+Teammate: sub3 (nested biases),teammate,St,Ac/Cc,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ci/Cs,Clear,12,0.0574,False
+Teammate: sub3 (nested biases),teammate,Ci/Cs,Cb/Ns,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ci/Cs,Cu,3,0.0144,False
+Teammate: sub3 (nested biases),teammate,Ci/Cs,Sc/As,1,0.0048,False
+Teammate: sub3 (nested biases),teammate,Ci/Cs,St,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ci/Cs,Ci/Cs,191,0.9139,True
+Teammate: sub3 (nested biases),teammate,Ci/Cs,Ac/Cc,2,0.0096,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,Clear,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,Cb/Ns,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,Cu,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,Sc/As,8,0.1333,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,St,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,Ci/Cs,0,0.0,False
+Teammate: sub3 (nested biases),teammate,Ac/Cc,Ac/Cc,52,0.8667,True
+Team blend: teammate 3 + ours,team,Clear,Clear,220,0.9865,True
+Team blend: teammate 3 + ours,team,Clear,Cb/Ns,0,0.0,False
+Team blend: teammate 3 + ours,team,Clear,Cu,0,0.0,False
+Team blend: teammate 3 + ours,team,Clear,Sc/As,0,0.0,False
+Team blend: teammate 3 + ours,team,Clear,St,0,0.0,False
+Team blend: teammate 3 + ours,team,Clear,Ci/Cs,3,0.0135,False
+Team blend: teammate 3 + ours,team,Clear,Ac/Cc,0,0.0,False
+Team blend: teammate 3 + ours,team,Cb/Ns,Clear,0,0.0,False
+Team blend: teammate 3 + ours,team,Cb/Ns,Cb/Ns,59,0.9219,True
+Team blend: teammate 3 + ours,team,Cb/Ns,Cu,0,0.0,False
+Team blend: teammate 3 + ours,team,Cb/Ns,Sc/As,1,0.0156,False
+Team blend: teammate 3 + ours,team,Cb/Ns,St,4,0.0625,False
+Team blend: teammate 3 + ours,team,Cb/Ns,Ci/Cs,0,0.0,False
+Team blend: teammate 3 + ours,team,Cb/Ns,Ac/Cc,0,0.0,False
+Team blend: teammate 3 + ours,team,Cu,Clear,1,0.0085,False
+Team blend: teammate 3 + ours,team,Cu,Cb/Ns,0,0.0,False
+Team blend: teammate 3 + ours,team,Cu,Cu,112,0.9492,True
+Team blend: teammate 3 + ours,team,Cu,Sc/As,2,0.0169,False
+Team blend: teammate 3 + ours,team,Cu,St,0,0.0,False
+Team blend: teammate 3 + ours,team,Cu,Ci/Cs,3,0.0254,False
+Team blend: teammate 3 + ours,team,Cu,Ac/Cc,0,0.0,False
+Team blend: teammate 3 + ours,team,Sc/As,Clear,0,0.0,False
+Team blend: teammate 3 + ours,team,Sc/As,Cb/Ns,1,0.002,False
+Team blend: teammate 3 + ours,team,Sc/As,Cu,15,0.0305,False
+Team blend: teammate 3 + ours,team,Sc/As,Sc/As,451,0.9185,True
+Team blend: teammate 3 + ours,team,Sc/As,St,16,0.0326,False
+Team blend: teammate 3 + ours,team,Sc/As,Ci/Cs,0,0.0,False
+Team blend: teammate 3 + ours,team,Sc/As,Ac/Cc,8,0.0163,False
+Team blend: teammate 3 + ours,team,St,Clear,0,0.0,False
+Team blend: teammate 3 + ours,team,St,Cb/Ns,5,0.0231,False
+Team blend: teammate 3 + ours,team,St,Cu,0,0.0,False
+Team blend: teammate 3 + ours,team,St,Sc/As,6,0.0278,False
+Team blend: teammate 3 + ours,team,St,St,205,0.9491,True
+Team blend: teammate 3 + ours,team,St,Ci/Cs,0,0.0,False
+Team blend: teammate 3 + ours,team,St,Ac/Cc,0,0.0,False
+Team blend: teammate 3 + ours,team,Ci/Cs,Clear,10,0.0478,False
+Team blend: teammate 3 + ours,team,Ci/Cs,Cb/Ns,0,0.0,False
+Team blend: teammate 3 + ours,team,Ci/Cs,Cu,5,0.0239,False
+Team blend: teammate 3 + ours,team,Ci/Cs,Sc/As,1,0.0048,False
+Team blend: teammate 3 + ours,team,Ci/Cs,St,0,0.0,False
+Team blend: teammate 3 + ours,team,Ci/Cs,Ci/Cs,192,0.9187,True
+Team blend: teammate 3 + ours,team,Ci/Cs,Ac/Cc,1,0.0048,False
+Team blend: teammate 3 + ours,team,Ac/Cc,Clear,0,0.0,False
+Team blend: teammate 3 + ours,team,Ac/Cc,Cb/Ns,0,0.0,False
+Team blend: teammate 3 + ours,team,Ac/Cc,Cu,0,0.0,False
+Team blend: teammate 3 + ours,team,Ac/Cc,Sc/As,4,0.0667,False
+Team blend: teammate 3 + ours,team,Ac/Cc,St,0,0.0,False
+Team blend: teammate 3 + ours,team,Ac/Cc,Ci/Cs,0,0.0,False
+Team blend: teammate 3 + ours,team,Ac/Cc,Ac/Cc,56,0.9333,True

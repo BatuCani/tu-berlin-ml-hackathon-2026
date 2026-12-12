@@ -1,0 +1,14 @@
+step,approach,description,evaluation,macro_f1
+1,ours,Hand-crafted features + LightGBM,random 5-fold CV,0.844
+2,ours,"+ CNN from scratch, equal blend",random 5-fold CV,0.863
+2,ours,"+ CNN from scratch, equal blend",public leaderboard (175 img),0.8787
+3,ours,+ GCD pretraining (external 18k cloud images),random 5-fold CV,0.903
+3,ours,+ GCD pretraining (external 18k cloud images),public leaderboard (175 img),0.9297
+4,ours,"Longer pretraining + 384px variants, 39 models",day-grouped OOF,0.905
+4,ours,"Longer pretraining + 384px variants, 39 models",public leaderboard (175 img),0.9532
+5,ours,"+ low backbone LR variant, 52 models (final_v2)",day-grouped OOF,0.9094
+1,teammate,Frozen pretrained probes (DINOv2 etc.),day-grouped OOF,0.897
+2,teammate,+ ConvNeXt-L CLIP fine-tune @512,day-grouped OOF,0.9216
+3,teammate,"+ DINOv2-L fine-tune @518, nested biases (sub3)",day-grouped OOF,0.9237
+3,teammate,"+ DINOv2-L fine-tune @518, nested biases (sub3)",public leaderboard (175 img),0.9773
+6,team,Team blend: teammate 3 families + ours,day-grouped OOF,0.9275
