@@ -137,6 +137,7 @@ def main() -> None:
     parser.add_argument("--pseudo-weight", type=float, default=0.5, help="Loss weight per pseudo-labeled image")
     parser.add_argument("--grad-accum", type=int, default=1, help="Batches per optimizer update")
     parser.add_argument("--no-pretrained", action="store_true", help="Offline dummy smoke-test mode")
+    parser.add_argument("--resume", action="store_true", help="Reuse saved fold checkpoints instead of retraining them")
     args = parser.parse_args()
     if not 0.0 <= args.pseudo_weight <= 1.0:
         parser.error("--pseudo-weight must be between 0 and 1")
@@ -230,6 +231,11 @@ def main() -> None:
         model = SkyClassifier(model_name, num_classes=n_classes, pretrained=pretrained, img_size=img_size).to(device)
         if channels_last:
             model = model.to(memory_format=torch.channels_last)
+        ckpt_path = out_dir / f"{run_name}_fold{fold}.pt"
+        resumed = args.resume and ckpt_path.exists()
+        if resumed:
+            model.load_state_dict(torch.load(ckpt_path))
+            eval_model = model
         ema = ModelEmaV2(model, decay=float(tcfg["ema_decay"])) if tcfg.get("use_ema", True) else None
 
         optimizer = torch.optim.AdamW(
@@ -260,7 +266,7 @@ def main() -> None:
         accumulation_size = batch_size * args.grad_accum
 
         optimizer.zero_grad(set_to_none=True)
-        for epoch in range(epochs):
+        for epoch in range(0 if resumed else epochs):
             start = perf_counter()
             model.train()
             for step, (xb, yb, weights) in enumerate(tr_loader, start=1):
@@ -309,7 +315,7 @@ def main() -> None:
         start = perf_counter()
         oof_logits[va_mask] = predict_with_tta(eval_model, va_loader, device, tta_views=tta_views, channels_last=channels_last)
         test_logits += predict_with_tta(eval_model, test_loader, device, tta_views=tta_views, channels_last=channels_last) / len(active_folds)
-        torch.save({k: v.cpu() for k, v in eval_model.state_dict().items()}, out_dir / f"{run_name}_fold{fold}.pt")
+        torch.save({k: v.cpu() for k, v in eval_model.state_dict().items()}, ckpt_path)
         print(f"[{run_name}] fold={fold} tta={tta_views} inference_and_save={perf_counter()-start:.2f}s")
 
     if len(active_folds) == len(all_folds):
