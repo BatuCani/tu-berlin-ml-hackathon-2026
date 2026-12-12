@@ -62,13 +62,14 @@ def fit_level2(
     metric: str,
     physics: tuple[np.ndarray, np.ndarray] | None = None,
     equal_logits: bool = False,
+    equal_weights: bool = False,
 ) -> tuple[np.ndarray, np.ndarray | None, np.ndarray, list[float]]:
     if equal_logits:
         n = len(oofs)
         return np.mean(targets, axis=0), None, np.full(n, 1 / n), [1.0] * n
     temps = [fit_temperature(y, x) if y.ndim == 1 else 1.0 for x in oofs]
     train = [x / t for x, t in zip(oofs, temps)]
-    weights = optimize_ensemble_weights(y, train, metric)
+    weights = np.full(len(oofs), 1 / len(oofs)) if equal_weights else optimize_ensemble_weights(y, train, metric)
     blend = calibrated_blend(targets, weights, temps)
     stacked = None
     if physics is not None:
@@ -119,6 +120,7 @@ def main() -> None:
         "--nested-probes", nargs="?", const="calibrated", choices=["calibrated", "mean"],
         help="Refit frozen probes within each fold. Use mean for equal weights on raw logits.",
     )
+    parser.add_argument("--equal-weights", action="store_true", help="Average temperature-calibrated logits equally")
     parser.add_argument("--temporal-col", help="ISO timestamp or numeric minutes in both manifests")
     parser.add_argument("--temporal-sigma-min", type=float, help="OOF candidate in minutes (default: try 2, 5, 10, 20)")
     args = parser.parse_args()
@@ -186,7 +188,7 @@ def main() -> None:
         blend_oof[va], stacked, weights, temps = fit_level2(
             y[tr], train, [x[va] for x in oofs], metric,
             (physics[tr], physics[va]) if args.stacker_physics else None,
-            equal_logits=args.nested_probes == "mean",
+            equal_logits=args.nested_probes == "mean", equal_weights=args.equal_weights,
         )
         if inner:
             bias_train[f] = calibrated_blend(train, weights, temps)
@@ -205,7 +207,7 @@ def main() -> None:
 
     blend_test, stacked, weights, temps = fit_level2(
         y, oofs, tests, metric, (physics, sky_physics_matrix(test_paths)) if use_stacker else None,
-        equal_logits=args.nested_probes == "mean",
+        equal_logits=args.nested_probes == "mean", equal_weights=args.equal_weights,
     )
     if use_stacker:
         blend_test = stacked
