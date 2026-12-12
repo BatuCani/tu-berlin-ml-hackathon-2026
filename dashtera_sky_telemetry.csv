@@ -1,0 +1,1382 @@
+image_id,fold,true_class_id,true_class,pred_class_id,pred_class,correct,confidence,entropy,mean_nrbr,sun_glare_frac,solar_ramp_risk
+img_00001,2,2,Cumulus,2,Cumulus,1,0.994,0.0458,-0.1266,0.1598,HIGH
+img_00002,1,4,Stratus,4,Stratus,1,0.9802,0.1225,-0.0507,0.0,MEDIUM
+img_00005,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.996,0.0334,-0.0542,0.0267,LOW
+img_00006,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.8041,0.6148,-0.1399,0.177,HIGH
+img_00009,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9527,0.2501,-0.0676,0.0213,LOW
+img_00011,3,4,Stratus,4,Stratus,1,0.9926,0.0563,-0.0564,0.0,MEDIUM
+img_00012,1,4,Stratus,4,Stratus,1,0.9954,0.0377,-0.0621,0.0,MEDIUM
+img_00013,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.928,0.3395,-0.0958,0.0606,MEDIUM
+img_00017,3,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.7174,0.6475,-0.0842,0.0551,MEDIUM
+img_00018,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9925,0.0565,-0.1202,0.0837,LOW
+img_00019,4,2,Cumulus,2,Cumulus,1,0.9722,0.1471,-0.1651,0.1621,HIGH
+img_00021,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6257,0.7895,-0.1062,0.1659,MEDIUM
+img_00022,3,4,Stratus,1,Cumulonimbus / Nimbostratus,0,0.8471,0.4895,-0.0402,0.0,CRITICAL
+img_00024,3,0,Clear sky,0,Clear sky,1,0.9305,0.3119,-0.1275,0.094,LOW
+img_00025,3,0,Clear sky,0,Clear sky,1,0.9771,0.141,-0.0897,0.1536,LOW
+img_00027,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9918,0.0599,-0.0636,0.05,LOW
+img_00028,3,2,Cumulus,2,Cumulus,1,0.9855,0.0926,-0.1461,0.1278,HIGH
+img_00030,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.9282,0.315,-0.1194,0.1488,HIGH
+img_00032,1,4,Stratus,4,Stratus,1,0.9925,0.0568,-0.0673,0.0,MEDIUM
+img_00033,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9921,0.0578,-0.0594,0.0355,LOW
+img_00035,2,0,Clear sky,0,Clear sky,1,0.8281,0.5735,-0.1109,0.1146,LOW
+img_00036,3,4,Stratus,4,Stratus,1,0.9934,0.0504,-0.0543,0.0,MEDIUM
+img_00037,1,0,Clear sky,0,Clear sky,1,0.9857,0.096,-0.1045,0.0631,LOW
+img_00038,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9883,0.0793,-0.1233,0.1078,MEDIUM
+img_00039,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9938,0.0476,-0.0805,0.0394,LOW
+img_00040,1,0,Clear sky,0,Clear sky,1,0.9701,0.179,-0.0955,0.0357,LOW
+img_00041,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.99,0.0697,-0.0596,0.0043,LOW
+img_00042,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9057,0.4412,-0.0656,0.1151,MEDIUM
+img_00043,0,2,Cumulus,2,Cumulus,1,0.995,0.0392,-0.1524,0.1702,HIGH
+img_00045,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0344,-0.0709,0.053,LOW
+img_00046,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9727,0.1519,-0.0613,0.0041,LOW
+img_00047,2,0,Clear sky,0,Clear sky,1,0.9661,0.1969,-0.123,0.1338,LOW
+img_00049,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9908,0.0677,-0.0502,0.1363,MEDIUM
+img_00050,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.993,0.0518,-0.0752,0.0572,LOW
+img_00051,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9704,0.1708,-0.1004,0.103,MEDIUM
+img_00052,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.99,0.0707,-0.0726,0.0776,MEDIUM
+img_00054,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9964,0.0301,-0.0618,0.0383,LOW
+img_00056,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9203,0.3107,-0.0943,0.0538,LOW
+img_00058,2,0,Clear sky,0,Clear sky,1,0.9746,0.1563,-0.1194,0.0822,LOW
+img_00059,0,0,Clear sky,0,Clear sky,1,0.8236,0.613,-0.1179,0.1769,LOW
+img_00060,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9533,0.2103,-0.0699,0.1137,MEDIUM
+img_00061,3,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.5176,0.7519,-0.0976,0.0655,MEDIUM
+img_00062,3,4,Stratus,4,Stratus,1,0.9658,0.1825,-0.0551,0.0,MEDIUM
+img_00063,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9906,0.0677,-0.0573,0.0919,MEDIUM
+img_00064,3,2,Cumulus,2,Cumulus,1,0.9953,0.0374,-0.1644,0.1464,HIGH
+img_00065,1,2,Cumulus,2,Cumulus,1,0.8325,0.5291,-0.1742,0.1019,HIGH
+img_00066,3,0,Clear sky,0,Clear sky,1,0.9876,0.0855,-0.0896,0.1441,LOW
+img_00067,3,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.6649,0.7243,-0.0863,0.1254,MEDIUM
+img_00068,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9964,0.0301,-0.1245,0.0943,LOW
+img_00069,0,2,Cumulus,2,Cumulus,1,0.9774,0.1413,-0.1522,0.0628,HIGH
+img_00070,1,0,Clear sky,0,Clear sky,1,0.9652,0.1917,-0.1063,0.0843,LOW
+img_00071,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0443,-0.0517,0.0382,LOW
+img_00072,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9822,0.1092,-0.0504,0.0,CRITICAL
+img_00073,3,2,Cumulus,2,Cumulus,1,0.9392,0.2719,-0.2007,0.1108,HIGH
+img_00074,3,4,Stratus,4,Stratus,1,0.9834,0.1023,-0.0528,0.0,MEDIUM
+img_00077,4,2,Cumulus,2,Cumulus,1,0.9138,0.3878,-0.1198,0.1331,HIGH
+img_00078,3,4,Stratus,4,Stratus,1,0.9736,0.1606,-0.0592,0.0001,MEDIUM
+img_00079,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9669,0.1885,-0.1242,0.012,LOW
+img_00080,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.98,0.1134,-0.0629,0.0411,LOW
+img_00081,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6405,0.8617,-0.0732,0.0616,LOW
+img_00082,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7679,0.7045,-0.0765,0.093,MEDIUM
+img_00083,4,2,Cumulus,2,Cumulus,1,0.971,0.1547,-0.1496,0.1502,HIGH
+img_00084,3,4,Stratus,4,Stratus,1,0.7006,0.6815,-0.0588,0.0088,MEDIUM
+img_00086,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6796,0.6915,-0.0416,0.0386,LOW
+img_00087,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9725,0.162,-0.0797,0.1266,MEDIUM
+img_00088,3,0,Clear sky,0,Clear sky,1,0.9929,0.054,-0.1061,0.0549,LOW
+img_00089,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9936,0.0498,-0.0544,0.0,CRITICAL
+img_00090,0,2,Cumulus,2,Cumulus,1,0.5528,0.9515,-0.1026,0.1151,HIGH
+img_00091,0,0,Clear sky,0,Clear sky,1,0.9675,0.1859,-0.1013,0.1055,LOW
+img_00092,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9848,0.1045,-0.0842,0.1612,LOW
+img_00093,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.993,0.0527,-0.0621,0.1007,LOW
+img_00095,4,0,Clear sky,0,Clear sky,1,0.9849,0.098,-0.1076,0.0848,LOW
+img_00096,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0345,-0.0561,0.087,LOW
+img_00097,2,2,Cumulus,2,Cumulus,1,0.7663,0.7292,-0.1032,0.1351,HIGH
+img_00098,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.5376,0.7471,-0.066,0.0629,MEDIUM
+img_00099,3,0,Clear sky,0,Clear sky,1,0.9829,0.1078,-0.1245,0.0845,LOW
+img_00100,1,0,Clear sky,0,Clear sky,1,0.9914,0.063,-0.0908,0.1187,LOW
+img_00101,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9323,0.3229,-0.0562,0.0918,LOW
+img_00102,3,2,Cumulus,2,Cumulus,1,0.9959,0.0336,-0.1372,0.1033,HIGH
+img_00103,0,6,Altocumulus / Cirrocumulus,5,Cirrostratus / Cirrus,0,0.6359,0.7646,-0.0969,0.1822,MEDIUM
+img_00105,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9816,0.1091,-0.0825,0.0381,LOW
+img_00107,1,0,Clear sky,0,Clear sky,1,0.9585,0.2358,-0.0746,0.0275,LOW
+img_00108,1,4,Stratus,4,Stratus,1,0.9949,0.041,-0.0566,0.0,MEDIUM
+img_00109,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.996,0.0331,-0.0598,0.029,LOW
+img_00110,4,0,Clear sky,0,Clear sky,1,0.6183,0.7268,-0.0994,0.0851,LOW
+img_00111,1,0,Clear sky,0,Clear sky,1,0.8501,0.4983,-0.1282,0.1064,LOW
+img_00112,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.0401,-0.0766,0.0277,LOW
+img_00113,3,0,Clear sky,0,Clear sky,1,0.9367,0.2843,-0.1431,0.0966,LOW
+img_00114,1,4,Stratus,4,Stratus,1,0.9948,0.0414,-0.0489,0.0,MEDIUM
+img_00115,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8593,0.4437,-0.054,0.0739,LOW
+img_00117,3,0,Clear sky,0,Clear sky,1,0.896,0.3878,-0.1015,0.1412,LOW
+img_00118,1,4,Stratus,4,Stratus,1,0.9915,0.0616,-0.0564,0.0,MEDIUM
+img_00119,1,2,Cumulus,2,Cumulus,1,0.9918,0.0597,-0.139,0.0981,HIGH
+img_00120,4,0,Clear sky,0,Clear sky,1,0.9825,0.1143,-0.1511,0.0362,LOW
+img_00121,2,0,Clear sky,0,Clear sky,1,0.9765,0.1368,-0.1077,0.1352,LOW
+img_00122,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0462,-0.0661,0.0466,LOW
+img_00124,0,0,Clear sky,0,Clear sky,1,0.9082,0.4165,-0.1043,0.1121,LOW
+img_00125,4,2,Cumulus,2,Cumulus,1,0.9426,0.2531,-0.1656,0.1349,HIGH
+img_00128,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9967,0.0279,-0.0744,0.0323,LOW
+img_00129,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0356,-0.0567,0.0258,LOW
+img_00130,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9913,0.0641,-0.0545,0.1444,LOW
+img_00131,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9961,0.0322,-0.0815,0.1162,MEDIUM
+img_00132,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9906,0.0668,-0.0586,0.0,CRITICAL
+img_00133,1,0,Clear sky,0,Clear sky,1,0.7814,0.6051,-0.1017,0.057,LOW
+img_00134,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9364,0.308,-0.0712,0.1354,MEDIUM
+img_00135,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9924,0.0561,-0.1334,0.1737,MEDIUM
+img_00136,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8642,0.5203,-0.0558,0.0638,LOW
+img_00137,4,0,Clear sky,0,Clear sky,1,0.985,0.0972,-0.1109,0.0731,LOW
+img_00138,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9965,0.0298,-0.0965,0.13,MEDIUM
+img_00139,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9903,0.0681,-0.055,0.1095,LOW
+img_00140,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.8553,0.5128,-0.0682,0.056,CRITICAL
+img_00141,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9806,0.1148,-0.0546,0.0,CRITICAL
+img_00142,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9575,0.2038,-0.0565,0.0126,LOW
+img_00143,4,0,Clear sky,0,Clear sky,1,0.987,0.0878,-0.1428,0.0847,LOW
+img_00144,1,4,Stratus,4,Stratus,1,0.9941,0.0467,-0.0514,0.0,MEDIUM
+img_00146,4,2,Cumulus,2,Cumulus,1,0.9887,0.0762,-0.1222,0.184,HIGH
+img_00147,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9674,0.1684,-0.1057,0.0653,LOW
+img_00148,1,0,Clear sky,0,Clear sky,1,0.8697,0.4668,-0.0773,0.0863,LOW
+img_00149,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.991,0.0643,-0.08,0.0083,LOW
+img_00150,2,0,Clear sky,0,Clear sky,1,0.991,0.0665,-0.1148,0.1281,LOW
+img_00151,1,4,Stratus,4,Stratus,1,0.972,0.1577,-0.0543,0.0,MEDIUM
+img_00152,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0538,-0.0549,0.0371,LOW
+img_00153,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9752,0.1452,-0.0572,0.0108,LOW
+img_00154,0,2,Cumulus,5,Cirrostratus / Cirrus,0,0.6311,0.9513,-0.1131,0.1261,MEDIUM
+img_00155,3,2,Cumulus,2,Cumulus,1,0.9785,0.1191,-0.1283,0.1611,HIGH
+img_00157,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9956,0.0359,-0.098,0.1059,MEDIUM
+img_00159,2,0,Clear sky,0,Clear sky,1,0.9738,0.161,-0.1174,0.0838,LOW
+img_00160,3,0,Clear sky,0,Clear sky,1,0.9876,0.085,-0.113,0.1042,LOW
+img_00161,1,4,Stratus,4,Stratus,1,0.9553,0.2235,-0.0555,0.0,MEDIUM
+img_00162,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9967,0.0277,-0.1213,0.11,MEDIUM
+img_00163,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9936,0.0485,-0.058,0.0247,LOW
+img_00164,2,4,Stratus,4,Stratus,1,0.892,0.4464,-0.06,0.0,MEDIUM
+img_00165,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0461,-0.0561,0.1014,LOW
+img_00166,2,2,Cumulus,2,Cumulus,1,0.9905,0.0696,-0.1384,0.0995,HIGH
+img_00167,1,4,Stratus,4,Stratus,1,0.9942,0.0455,-0.0547,0.0,MEDIUM
+img_00169,0,2,Cumulus,2,Cumulus,1,0.949,0.2683,-0.0935,0.1313,HIGH
+img_00170,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9883,0.0766,-0.1148,0.0806,LOW
+img_00171,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8671,0.4468,-0.1354,0.1191,MEDIUM
+img_00172,3,4,Stratus,4,Stratus,1,0.9901,0.0681,-0.0566,0.0,MEDIUM
+img_00174,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.6714,0.6799,-0.1027,0.1275,MEDIUM
+img_00175,3,5,Cirrostratus / Cirrus,0,Clear sky,0,0.9083,0.3791,-0.1247,0.1037,LOW
+img_00176,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.0435,-0.0598,0.031,LOW
+img_00178,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.716,0.6946,-0.1153,0.1152,MEDIUM
+img_00179,4,4,Stratus,4,Stratus,1,0.9898,0.0715,-0.0538,0.0,MEDIUM
+img_00181,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9967,0.0282,-0.0637,0.0525,LOW
+img_00182,1,5,Cirrostratus / Cirrus,0,Clear sky,0,0.7804,0.669,-0.1355,0.0721,LOW
+img_00183,2,0,Clear sky,0,Clear sky,1,0.9886,0.0796,-0.1584,0.1068,LOW
+img_00184,0,0,Clear sky,0,Clear sky,1,0.9624,0.2099,-0.0915,0.1347,LOW
+img_00186,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.994,0.0459,-0.0579,0.0239,LOW
+img_00187,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9947,0.0426,-0.0565,0.0092,LOW
+img_00188,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9695,0.1566,-0.0717,0.0744,LOW
+img_00189,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9042,0.3522,-0.1358,0.103,MEDIUM
+img_00190,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.5754,0.7579,-0.0879,0.1342,MEDIUM
+img_00192,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0455,-0.0691,0.0314,LOW
+img_00193,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9923,0.0572,-0.0621,0.0556,LOW
+img_00195,3,2,Cumulus,2,Cumulus,1,0.9943,0.044,-0.1243,0.1991,HIGH
+img_00196,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9934,0.0513,-0.0601,0.0303,LOW
+img_00198,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8474,0.6191,-0.0517,0.1094,MEDIUM
+img_00200,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9874,0.086,-0.0965,0.0349,LOW
+img_00201,3,0,Clear sky,5,Cirrostratus / Cirrus,0,0.5619,0.9632,-0.082,0.1552,MEDIUM
+img_00202,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0339,-0.0897,0.1608,LOW
+img_00203,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9836,0.111,-0.1219,0.0988,MEDIUM
+img_00204,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9843,0.1018,-0.0991,0.0852,MEDIUM
+img_00205,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9247,0.3212,-0.1096,0.0882,LOW
+img_00206,4,0,Clear sky,0,Clear sky,1,0.985,0.0982,-0.1238,0.1243,LOW
+img_00208,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9952,0.0387,-0.0679,0.0415,LOW
+img_00209,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9926,0.0547,-0.0719,0.0929,LOW
+img_00210,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.7049,0.7296,-0.1276,0.1322,HIGH
+img_00211,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9919,0.0605,-0.0675,0.0259,LOW
+img_00212,1,0,Clear sky,0,Clear sky,1,0.9736,0.1583,-0.1097,0.0368,LOW
+img_00213,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9748,0.1489,-0.0623,0.0942,MEDIUM
+img_00215,3,2,Cumulus,2,Cumulus,1,0.9806,0.1161,-0.0981,0.1671,HIGH
+img_00216,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9864,0.0896,-0.0558,0.0153,LOW
+img_00217,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9905,0.0663,-0.0564,0.0149,LOW
+img_00218,3,2,Cumulus,2,Cumulus,1,0.9791,0.1278,-0.0634,0.061,HIGH
+img_00221,3,0,Clear sky,0,Clear sky,1,0.9354,0.3074,-0.112,0.1403,LOW
+img_00222,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.8695,0.4696,-0.1193,0.1487,HIGH
+img_00223,1,4,Stratus,4,Stratus,1,0.9943,0.0453,-0.0531,0.0,MEDIUM
+img_00224,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9946,0.0425,-0.0704,0.0201,LOW
+img_00225,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.6524,0.7763,-0.1305,0.0661,HIGH
+img_00226,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9965,0.0292,-0.0783,0.1347,MEDIUM
+img_00228,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8883,0.4402,-0.2091,0.0516,LOW
+img_00229,4,4,Stratus,4,Stratus,1,0.9876,0.0847,-0.0566,0.0,MEDIUM
+img_00230,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8949,0.4103,-0.064,0.0002,LOW
+img_00231,4,0,Clear sky,0,Clear sky,1,0.9902,0.0691,-0.1334,0.0962,LOW
+img_00232,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.4878,0.8831,-0.1351,0.1345,MEDIUM
+img_00234,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9967,0.0278,-0.1358,0.0371,MEDIUM
+img_00235,1,4,Stratus,4,Stratus,1,0.9948,0.0416,-0.0698,0.0,MEDIUM
+img_00236,1,1,Cumulonimbus / Nimbostratus,4,Stratus,0,0.9872,0.0845,-0.0534,0.0,MEDIUM
+img_00237,0,0,Clear sky,0,Clear sky,1,0.9337,0.3094,-0.098,0.1332,LOW
+img_00239,3,4,Stratus,4,Stratus,1,0.9882,0.0806,-0.0429,0.0,MEDIUM
+img_00240,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9561,0.25,-0.205,0.0454,LOW
+img_00241,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9953,0.0372,-0.1399,0.1015,MEDIUM
+img_00242,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9771,0.131,-0.1349,0.1791,MEDIUM
+img_00243,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5253,1.0636,-0.1543,0.1458,LOW
+img_00244,0,0,Clear sky,0,Clear sky,1,0.982,0.117,-0.0982,0.1168,LOW
+img_00245,4,4,Stratus,4,Stratus,1,0.9862,0.0932,-0.0629,0.0,MEDIUM
+img_00246,0,0,Clear sky,0,Clear sky,1,0.9862,0.0926,-0.1037,0.1425,LOW
+img_00247,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9646,0.1782,-0.0508,0.1865,LOW
+img_00249,1,0,Clear sky,0,Clear sky,1,0.9769,0.1376,-0.1407,0.1607,LOW
+img_00250,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8133,0.5235,-0.0929,0.1571,MEDIUM
+img_00251,2,0,Clear sky,0,Clear sky,1,0.9568,0.2339,-0.1242,0.0498,LOW
+img_00252,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9869,0.0875,-0.0898,0.1392,MEDIUM
+img_00254,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.704,0.7303,-0.1696,0.149,LOW
+img_00256,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.6678,0.7837,-0.0602,0.0361,CRITICAL
+img_00258,3,0,Clear sky,0,Clear sky,1,0.9725,0.1608,-0.091,0.1603,LOW
+img_00259,3,4,Stratus,4,Stratus,1,0.9455,0.2606,-0.0533,0.0013,MEDIUM
+img_00261,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9809,0.1162,-0.0972,0.0705,MEDIUM
+img_00262,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9432,0.2465,-0.1015,0.1265,LOW
+img_00263,4,0,Clear sky,0,Clear sky,1,0.989,0.0753,-0.1109,0.0607,LOW
+img_00264,0,0,Clear sky,5,Cirrostratus / Cirrus,0,0.652,0.7489,-0.1142,0.1068,MEDIUM
+img_00265,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0461,-0.0517,0.0584,LOW
+img_00266,2,4,Stratus,4,Stratus,1,0.9367,0.2797,-0.0586,0.0173,MEDIUM
+img_00267,4,2,Cumulus,2,Cumulus,1,0.9903,0.0672,-0.1286,0.1742,HIGH
+img_00271,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9916,0.0621,-0.0516,0.0227,LOW
+img_00273,2,4,Stratus,1,Cumulonimbus / Nimbostratus,0,0.5096,0.8563,-0.0549,0.0006,CRITICAL
+img_00274,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9071,0.3435,-0.0587,0.0239,LOW
+img_00275,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9923,0.058,-0.0873,0.0617,MEDIUM
+img_00278,3,3,Stratocumulus / Altostratus,4,Stratus,0,0.5251,0.8361,-0.0764,0.0,MEDIUM
+img_00279,1,4,Stratus,4,Stratus,1,0.9934,0.0502,-0.0536,0.0,MEDIUM
+img_00280,2,0,Clear sky,0,Clear sky,1,0.9917,0.0621,-0.0991,0.1248,LOW
+img_00281,1,4,Stratus,4,Stratus,1,0.9848,0.1016,-0.0622,0.0,MEDIUM
+img_00282,3,0,Clear sky,0,Clear sky,1,0.966,0.1831,-0.1004,0.1306,LOW
+img_00283,2,4,Stratus,4,Stratus,1,0.9939,0.0469,-0.0608,0.0,MEDIUM
+img_00284,2,5,Cirrostratus / Cirrus,2,Cumulus,0,0.4783,1.1875,-0.0842,0.1271,HIGH
+img_00285,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9697,0.1642,-0.0558,0.1353,CRITICAL
+img_00286,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9942,0.0443,-0.1451,0.1059,LOW
+img_00287,2,0,Clear sky,0,Clear sky,1,0.988,0.0841,-0.103,0.1174,LOW
+img_00288,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9656,0.1754,-0.0493,0.0,CRITICAL
+img_00289,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.038,-0.0732,0.0638,LOW
+img_00290,1,4,Stratus,4,Stratus,1,0.9946,0.0427,-0.0543,0.0,MEDIUM
+img_00291,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9857,0.0906,-0.0586,0.0461,LOW
+img_00292,3,4,Stratus,4,Stratus,1,0.9668,0.1716,-0.0622,0.0,MEDIUM
+img_00293,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7661,0.7303,-0.128,0.1798,MEDIUM
+img_00296,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9966,0.0288,-0.0911,0.1287,MEDIUM
+img_00297,0,0,Clear sky,0,Clear sky,1,0.9878,0.0821,-0.1026,0.1756,LOW
+img_00298,4,4,Stratus,4,Stratus,1,0.9914,0.0643,-0.0615,0.0,MEDIUM
+img_00299,0,2,Cumulus,2,Cumulus,1,0.9623,0.1944,-0.0892,0.1156,HIGH
+img_00300,1,2,Cumulus,2,Cumulus,1,0.8008,0.558,-0.1236,0.089,HIGH
+img_00301,2,0,Clear sky,0,Clear sky,1,0.9868,0.0901,-0.1278,0.1372,LOW
+img_00302,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8956,0.4006,-0.0814,0.1349,MEDIUM
+img_00304,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9247,0.3023,-0.0486,0.0576,LOW
+img_00306,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.684,0.7752,-0.0965,0.1395,MEDIUM
+img_00309,2,0,Clear sky,0,Clear sky,1,0.9936,0.0501,-0.1194,0.0999,LOW
+img_00310,1,4,Stratus,4,Stratus,1,0.8286,0.5166,-0.0645,0.0014,MEDIUM
+img_00312,4,4,Stratus,4,Stratus,1,0.9805,0.1297,-0.0517,0.0,MEDIUM
+img_00313,4,4,Stratus,4,Stratus,1,0.9804,0.1258,-0.0669,0.0,MEDIUM
+img_00314,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9736,0.1573,-0.0694,0.0464,CRITICAL
+img_00315,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9896,0.0752,-0.0608,0.0,CRITICAL
+img_00316,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9932,0.0503,-0.0985,0.078,LOW
+img_00317,3,3,Stratocumulus / Altostratus,4,Stratus,0,0.5778,0.8369,-0.0462,0.0547,MEDIUM
+img_00320,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5095,0.8063,-0.1471,0.0937,LOW
+img_00321,2,0,Clear sky,0,Clear sky,1,0.9901,0.0718,-0.1183,0.1299,LOW
+img_00322,1,0,Clear sky,0,Clear sky,1,0.9884,0.0805,-0.1048,0.1277,LOW
+img_00324,0,0,Clear sky,0,Clear sky,1,0.9842,0.1012,-0.0771,0.1724,LOW
+img_00327,1,4,Stratus,4,Stratus,1,0.9465,0.2448,-0.055,0.0,MEDIUM
+img_00328,3,2,Cumulus,2,Cumulus,1,0.9644,0.1811,-0.1067,0.0941,HIGH
+img_00329,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9961,0.0323,-0.1091,0.1258,MEDIUM
+img_00330,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.996,0.0328,-0.0594,0.0393,LOW
+img_00331,0,0,Clear sky,0,Clear sky,1,0.9164,0.3734,-0.0841,0.128,LOW
+img_00332,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9941,0.0464,-0.0691,0.1221,MEDIUM
+img_00333,4,4,Stratus,4,Stratus,1,0.9844,0.1051,-0.0474,0.0,MEDIUM
+img_00334,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9906,0.0643,-0.0554,0.0566,LOW
+img_00337,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9858,0.097,-0.0543,0.0106,CRITICAL
+img_00338,3,2,Cumulus,2,Cumulus,1,0.9943,0.0433,-0.1835,0.1492,HIGH
+img_00341,3,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8745,0.5443,-0.1228,0.2503,MEDIUM
+img_00342,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9879,0.0782,-0.0726,0.0902,LOW
+img_00343,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9729,0.1535,-0.0654,0.0022,LOW
+img_00344,1,0,Clear sky,0,Clear sky,1,0.987,0.0884,-0.1084,0.0637,LOW
+img_00345,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5574,0.7573,-0.0604,0.0461,LOW
+img_00347,2,0,Clear sky,0,Clear sky,1,0.991,0.0664,-0.0981,0.1346,LOW
+img_00350,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9832,0.1059,-0.1311,0.1258,MEDIUM
+img_00351,1,4,Stratus,4,Stratus,1,0.9929,0.0542,-0.0554,0.0,MEDIUM
+img_00352,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9905,0.0663,-0.0571,0.0394,LOW
+img_00353,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9411,0.2873,-0.1145,0.1383,MEDIUM
+img_00354,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9868,0.0858,-0.0586,0.0211,LOW
+img_00355,1,1,Cumulonimbus / Nimbostratus,4,Stratus,0,0.5152,0.7633,-0.0524,0.0062,MEDIUM
+img_00356,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9784,0.122,-0.0615,0.0221,LOW
+img_00357,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9628,0.185,-0.1186,0.0766,MEDIUM
+img_00358,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8025,0.5854,-0.0709,0.1139,MEDIUM
+img_00359,3,2,Cumulus,2,Cumulus,1,0.8642,0.44,-0.1263,0.1785,HIGH
+img_00360,3,4,Stratus,4,Stratus,1,0.976,0.1326,-0.0577,0.0,MEDIUM
+img_00363,4,0,Clear sky,0,Clear sky,1,0.9847,0.1009,-0.1225,0.0676,LOW
+img_00366,0,0,Clear sky,0,Clear sky,1,0.9386,0.2971,-0.0952,0.109,LOW
+img_00367,3,4,Stratus,4,Stratus,1,0.8197,0.5188,-0.0536,0.0024,MEDIUM
+img_00368,1,3,Stratocumulus / Altostratus,4,Stratus,0,0.6205,0.9556,-0.0553,0.0766,MEDIUM
+img_00369,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9834,0.1009,-0.054,0.029,LOW
+img_00372,3,4,Stratus,4,Stratus,1,0.994,0.0464,-0.0619,0.0,MEDIUM
+img_00373,2,0,Clear sky,0,Clear sky,1,0.9839,0.1047,-0.102,0.1076,LOW
+img_00375,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9726,0.1488,-0.0599,0.0101,LOW
+img_00376,4,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9869,0.0875,-0.1469,0.0786,MEDIUM
+img_00377,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.978,0.1358,-0.1045,0.1104,MEDIUM
+img_00378,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9908,0.0674,-0.084,0.1374,MEDIUM
+img_00379,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0344,-0.0544,0.0599,LOW
+img_00380,0,0,Clear sky,0,Clear sky,1,0.9112,0.4003,-0.0884,0.1477,LOW
+img_00381,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9901,0.0672,-0.051,0.0423,LOW
+img_00382,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9872,0.0871,-0.0671,0.0114,LOW
+img_00383,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.958,0.1999,-0.0524,0.0215,LOW
+img_00384,2,2,Cumulus,0,Clear sky,0,0.5015,1.1622,-0.115,0.0657,LOW
+img_00385,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0359,-0.0601,0.0933,LOW
+img_00386,1,4,Stratus,4,Stratus,1,0.9377,0.264,-0.0641,0.0,MEDIUM
+img_00387,3,4,Stratus,4,Stratus,1,0.9144,0.3457,-0.0556,0.0,MEDIUM
+img_00388,3,0,Clear sky,0,Clear sky,1,0.9902,0.0699,-0.1176,0.0923,LOW
+img_00389,1,0,Clear sky,0,Clear sky,1,0.9863,0.0942,-0.1139,0.0942,LOW
+img_00392,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9093,0.3571,-0.0885,0.1342,LOW
+img_00394,4,4,Stratus,4,Stratus,1,0.9069,0.3818,-0.0601,0.0,MEDIUM
+img_00395,3,0,Clear sky,0,Clear sky,1,0.9921,0.0587,-0.0927,0.0838,LOW
+img_00396,4,2,Cumulus,2,Cumulus,1,0.4492,1.0223,-0.1112,0.1397,HIGH
+img_00399,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.5979,0.7815,-0.1049,0.1621,LOW
+img_00400,4,4,Stratus,4,Stratus,1,0.9912,0.0647,-0.0642,0.0,MEDIUM
+img_00401,4,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9475,0.2707,-0.1235,0.0431,MEDIUM
+img_00402,1,4,Stratus,3,Stratocumulus / Altostratus,0,0.7455,0.6581,-0.0362,0.0029,LOW
+img_00403,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.9493,0.2515,-0.0983,0.1792,LOW
+img_00404,3,0,Clear sky,0,Clear sky,1,0.9567,0.2274,-0.089,0.1946,LOW
+img_00405,1,4,Stratus,4,Stratus,1,0.9823,0.1074,-0.0555,0.0,MEDIUM
+img_00407,3,4,Stratus,4,Stratus,1,0.6418,0.8502,-0.0556,0.0059,MEDIUM
+img_00409,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5272,0.7522,-0.065,0.0975,LOW
+img_00410,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0374,-0.059,0.0595,LOW
+img_00411,3,4,Stratus,4,Stratus,1,0.9911,0.0631,-0.0546,0.039,MEDIUM
+img_00412,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8919,0.3995,-0.1141,0.0577,LOW
+img_00413,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.6768,0.8029,-0.0485,0.1702,CRITICAL
+img_00414,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.674,0.7799,-0.132,0.1197,MEDIUM
+img_00416,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0429,-0.1005,0.0641,LOW
+img_00417,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9357,0.2769,-0.1462,0.0194,MEDIUM
+img_00418,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0552,-0.0519,0.0847,LOW
+img_00420,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.989,0.0772,-0.0598,0.0208,LOW
+img_00421,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8618,0.5088,-0.0826,0.1555,LOW
+img_00422,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.925,0.3574,-0.2195,0.1004,MEDIUM
+img_00423,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9921,0.0571,-0.1128,0.1289,MEDIUM
+img_00427,2,0,Clear sky,0,Clear sky,1,0.9858,0.0964,-0.1171,0.1251,LOW
+img_00428,4,0,Clear sky,0,Clear sky,1,0.9881,0.082,-0.1116,0.0845,LOW
+img_00429,1,2,Cumulus,2,Cumulus,1,0.9931,0.0507,-0.0792,0.0947,HIGH
+img_00431,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9079,0.3605,-0.0813,0.0489,MEDIUM
+img_00432,0,0,Clear sky,0,Clear sky,1,0.9812,0.1188,-0.1084,0.1154,LOW
+img_00433,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9783,0.1281,-0.0608,0.0076,LOW
+img_00434,0,2,Cumulus,2,Cumulus,1,0.7523,0.6989,-0.1614,0.1513,HIGH
+img_00435,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9889,0.0738,-0.1298,0.129,LOW
+img_00436,3,4,Stratus,4,Stratus,1,0.9938,0.0487,-0.0453,0.0,MEDIUM
+img_00439,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9936,0.0496,-0.0633,0.1899,MEDIUM
+img_00440,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9913,0.0631,-0.0517,0.0014,CRITICAL
+img_00441,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9831,0.1098,-0.1034,0.1189,MEDIUM
+img_00442,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9938,0.0476,-0.091,0.1379,MEDIUM
+img_00443,1,4,Stratus,4,Stratus,1,0.9943,0.0456,-0.0563,0.0,MEDIUM
+img_00444,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9805,0.1241,-0.1138,0.1682,MEDIUM
+img_00447,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8729,0.4115,-0.0783,0.0362,LOW
+img_00449,2,0,Clear sky,0,Clear sky,1,0.9896,0.0742,-0.1122,0.0978,LOW
+img_00450,2,1,Cumulonimbus / Nimbostratus,4,Stratus,0,0.9333,0.2796,-0.0512,0.0,MEDIUM
+img_00451,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9954,0.0374,-0.054,0.1502,MEDIUM
+img_00453,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9109,0.3556,-0.0669,0.155,LOW
+img_00454,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7903,0.6124,-0.0548,0.0315,LOW
+img_00455,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7806,0.5613,-0.0773,0.1172,MEDIUM
+img_00458,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9959,0.0332,-0.0832,0.0515,LOW
+img_00459,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9962,0.0314,-0.0754,0.0285,LOW
+img_00460,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.04,-0.0601,0.0468,LOW
+img_00462,1,4,Stratus,4,Stratus,1,0.9934,0.0501,-0.0539,0.0,MEDIUM
+img_00463,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9348,0.2816,-0.1117,0.0961,MEDIUM
+img_00464,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9674,0.191,-0.0858,0.1731,MEDIUM
+img_00465,4,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8643,0.4653,-0.1102,0.1129,MEDIUM
+img_00466,0,0,Clear sky,0,Clear sky,1,0.9769,0.1411,-0.1113,0.1302,LOW
+img_00467,3,2,Cumulus,2,Cumulus,1,0.994,0.0462,-0.1167,0.1615,HIGH
+img_00468,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9901,0.0648,-0.0709,0.1425,MEDIUM
+img_00470,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9569,0.2242,-0.0544,0.0471,LOW
+img_00471,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9929,0.0527,-0.0617,0.039,LOW
+img_00472,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0318,-0.1166,0.0259,LOW
+img_00473,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9885,0.0767,-0.0484,0.0742,CRITICAL
+img_00474,4,0,Clear sky,0,Clear sky,1,0.9791,0.1275,-0.1201,0.0952,LOW
+img_00475,2,0,Clear sky,0,Clear sky,1,0.9902,0.0705,-0.1147,0.095,LOW
+img_00476,3,4,Stratus,4,Stratus,1,0.9789,0.1201,-0.0619,0.0,MEDIUM
+img_00477,4,0,Clear sky,0,Clear sky,1,0.9932,0.0515,-0.1128,0.0655,LOW
+img_00478,1,4,Stratus,4,Stratus,1,0.7639,0.6147,-0.0546,0.0,MEDIUM
+img_00479,2,0,Clear sky,0,Clear sky,1,0.9912,0.0648,-0.1078,0.1017,LOW
+img_00480,4,2,Cumulus,2,Cumulus,1,0.8544,0.464,-0.1578,0.0804,HIGH
+img_00481,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0371,-0.0615,0.0452,LOW
+img_00482,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9458,0.2675,-0.1718,0.0481,LOW
+img_00483,4,0,Clear sky,0,Clear sky,1,0.9668,0.1845,-0.1167,0.1281,LOW
+img_00484,1,4,Stratus,4,Stratus,1,0.8659,0.4746,-0.0524,0.0,MEDIUM
+img_00485,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9901,0.0724,-0.0817,0.1117,MEDIUM
+img_00486,1,4,Stratus,4,Stratus,1,0.9926,0.0556,-0.0564,0.0,MEDIUM
+img_00487,2,0,Clear sky,0,Clear sky,1,0.5084,1.0442,-0.1101,0.0794,LOW
+img_00489,0,0,Clear sky,0,Clear sky,1,0.9862,0.0939,-0.1047,0.1281,LOW
+img_00490,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9966,0.0286,-0.0953,0.0995,MEDIUM
+img_00491,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.0438,-0.0564,0.0522,LOW
+img_00492,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0343,-0.061,0.1871,LOW
+img_00493,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9103,0.4175,-0.1471,0.1176,MEDIUM
+img_00495,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9714,0.1539,-0.1219,0.1305,LOW
+img_00496,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.686,0.6999,-0.112,0.0567,LOW
+img_00497,4,2,Cumulus,2,Cumulus,1,0.9789,0.1195,-0.1519,0.1061,HIGH
+img_00498,1,4,Stratus,4,Stratus,1,0.9928,0.0539,-0.0571,0.0,MEDIUM
+img_00499,1,4,Stratus,4,Stratus,1,0.9491,0.2347,-0.0581,0.0029,MEDIUM
+img_00500,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.962,0.1919,-0.0512,0.1701,LOW
+img_00501,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9935,0.0489,-0.0541,0.015,LOW
+img_00502,1,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9423,0.2699,-0.1054,0.1352,MEDIUM
+img_00503,4,4,Stratus,4,Stratus,1,0.9325,0.3053,-0.0628,0.0,MEDIUM
+img_00504,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5457,0.7514,-0.0558,0.003,LOW
+img_00505,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.0438,-0.0584,0.0549,LOW
+img_00506,4,4,Stratus,4,Stratus,1,0.9849,0.0958,-0.0495,0.0,MEDIUM
+img_00507,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9627,0.2138,-0.1417,0.0113,MEDIUM
+img_00508,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.97,0.1669,-0.0245,0.0652,CRITICAL
+img_00509,1,2,Cumulus,2,Cumulus,1,0.8629,0.5294,-0.1986,0.0347,HIGH
+img_00510,1,4,Stratus,4,Stratus,1,0.993,0.0528,-0.0559,0.0023,MEDIUM
+img_00513,1,4,Stratus,4,Stratus,1,0.9893,0.0732,-0.039,0.0,MEDIUM
+img_00515,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9549,0.2151,-0.1155,0.0877,MEDIUM
+img_00517,0,0,Clear sky,0,Clear sky,1,0.9852,0.0985,-0.1146,0.1332,LOW
+img_00520,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9928,0.0547,-0.1274,0.0557,MEDIUM
+img_00521,1,2,Cumulus,3,Stratocumulus / Altostratus,0,0.5934,0.8748,-0.0863,0.0818,LOW
+img_00523,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9555,0.2393,-0.1018,0.1223,MEDIUM
+img_00524,1,0,Clear sky,0,Clear sky,1,0.7727,0.6123,-0.1138,0.1288,LOW
+img_00525,1,4,Stratus,4,Stratus,1,0.9928,0.0537,-0.0535,0.0,MEDIUM
+img_00527,1,4,Stratus,4,Stratus,1,0.9944,0.0443,-0.0469,0.0,MEDIUM
+img_00528,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9677,0.1688,-0.1512,0.0785,LOW
+img_00529,3,0,Clear sky,0,Clear sky,1,0.9843,0.1043,-0.0777,0.1825,LOW
+img_00530,0,0,Clear sky,0,Clear sky,1,0.9775,0.1389,-0.1021,0.1106,LOW
+img_00531,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.7023,0.9189,-0.084,0.0288,CRITICAL
+img_00532,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.8565,0.5575,-0.0853,0.0,CRITICAL
+img_00533,1,4,Stratus,4,Stratus,1,0.6987,0.6809,-0.0547,0.0,MEDIUM
+img_00534,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7367,0.8082,-0.0622,0.1326,MEDIUM
+img_00535,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.9427,0.2923,-0.1118,0.1053,LOW
+img_00536,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9757,0.1384,-0.0519,0.0424,LOW
+img_00537,3,0,Clear sky,0,Clear sky,1,0.9862,0.0936,-0.1038,0.1477,LOW
+img_00538,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9957,0.0348,-0.0864,0.0561,LOW
+img_00539,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9931,0.0532,-0.056,0.0,CRITICAL
+img_00540,3,0,Clear sky,0,Clear sky,1,0.9813,0.1173,-0.1215,0.1021,LOW
+img_00542,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9672,0.1701,-0.0817,0.1312,MEDIUM
+img_00543,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0405,-0.0522,0.1425,LOW
+img_00544,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9302,0.296,-0.144,0.1195,LOW
+img_00545,3,0,Clear sky,0,Clear sky,1,0.9725,0.1623,-0.0878,0.1577,LOW
+img_00546,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0371,-0.072,0.1055,LOW
+img_00547,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9685,0.1628,-0.0466,0.0654,LOW
+img_00548,3,4,Stratus,4,Stratus,1,0.9254,0.3056,-0.0586,0.0,MEDIUM
+img_00549,1,0,Clear sky,0,Clear sky,1,0.9878,0.0845,-0.0933,0.1172,LOW
+img_00550,2,0,Clear sky,0,Clear sky,1,0.9113,0.3781,-0.1528,0.0578,LOW
+img_00551,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9623,0.19,-0.0935,0.0962,MEDIUM
+img_00552,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.827,0.5475,-0.0614,0.0069,LOW
+img_00553,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9877,0.0799,-0.0519,0.0147,LOW
+img_00554,3,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.5788,0.751,-0.0566,0.0426,MEDIUM
+img_00555,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0377,-0.0529,0.0271,LOW
+img_00556,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9783,0.1295,-0.0794,0.0418,MEDIUM
+img_00557,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9522,0.2263,-0.1261,0.0747,LOW
+img_00559,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9926,0.0563,-0.0753,0.093,LOW
+img_00560,4,4,Stratus,4,Stratus,1,0.9838,0.1061,-0.0503,0.0,MEDIUM
+img_00561,1,4,Stratus,4,Stratus,1,0.9952,0.0389,-0.0365,0.0,MEDIUM
+img_00562,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6792,0.74,-0.0874,0.119,MEDIUM
+img_00563,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9191,0.3163,-0.1512,0.121,LOW
+img_00564,0,0,Clear sky,0,Clear sky,1,0.961,0.2095,-0.0966,0.1458,LOW
+img_00565,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9826,0.1031,-0.0576,0.04,LOW
+img_00566,4,2,Cumulus,2,Cumulus,1,0.9959,0.0331,-0.1352,0.147,HIGH
+img_00567,4,0,Clear sky,0,Clear sky,1,0.9843,0.1006,-0.1421,0.0845,LOW
+img_00568,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9913,0.0641,-0.0727,0.0928,MEDIUM
+img_00570,3,2,Cumulus,2,Cumulus,1,0.9906,0.065,-0.1272,0.1046,HIGH
+img_00572,4,4,Stratus,4,Stratus,1,0.8754,0.4662,-0.0662,0.0,MEDIUM
+img_00573,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6987,0.8171,-0.0689,0.0398,LOW
+img_00574,3,0,Clear sky,0,Clear sky,1,0.8173,0.6074,-0.1487,0.1207,LOW
+img_00575,4,4,Stratus,4,Stratus,1,0.9786,0.1364,-0.0561,0.0,MEDIUM
+img_00576,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0551,-0.0468,0.0259,LOW
+img_00578,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5201,0.8983,-0.0597,0.0172,LOW
+img_00579,3,4,Stratus,4,Stratus,1,0.6507,0.7582,-0.0537,0.0003,MEDIUM
+img_00580,0,4,Stratus,3,Stratocumulus / Altostratus,0,0.6633,0.731,-0.0558,0.0015,LOW
+img_00581,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.996,0.0333,-0.1062,0.1436,MEDIUM
+img_00582,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9376,0.2581,-0.0615,0.1253,MEDIUM
+img_00583,3,2,Cumulus,2,Cumulus,1,0.9538,0.236,-0.0841,0.1338,HIGH
+img_00584,4,4,Stratus,4,Stratus,1,0.9856,0.0997,-0.0745,0.0,MEDIUM
+img_00585,1,2,Cumulus,2,Cumulus,1,0.9882,0.0779,-0.167,0.1347,HIGH
+img_00586,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.82,0.58,-0.0516,0.1629,LOW
+img_00587,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6252,0.7308,-0.0665,0.0734,LOW
+img_00588,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9926,0.0557,-0.0557,0.0304,LOW
+img_00589,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9904,0.0646,-0.0899,0.1087,LOW
+img_00590,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7408,0.6325,-0.0667,0.021,LOW
+img_00591,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9664,0.1784,-0.066,0.0002,LOW
+img_00592,1,4,Stratus,4,Stratus,1,0.9424,0.2696,-0.0518,0.0,MEDIUM
+img_00593,4,0,Clear sky,0,Clear sky,1,0.984,0.105,-0.0978,0.0531,LOW
+img_00594,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7547,0.7518,-0.1073,0.1464,MEDIUM
+img_00595,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7824,0.7873,-0.1156,0.1056,MEDIUM
+img_00596,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9091,0.406,-0.052,0.051,LOW
+img_00597,1,2,Cumulus,2,Cumulus,1,0.9969,0.0262,-0.1971,0.1088,HIGH
+img_00598,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0466,-0.0606,0.0487,LOW
+img_00599,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9889,0.0773,-0.0814,0.1282,MEDIUM
+img_00600,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9931,0.0528,-0.0532,0.0831,LOW
+img_00601,1,0,Clear sky,5,Cirrostratus / Cirrus,0,0.6596,0.7485,-0.1165,0.0416,MEDIUM
+img_00603,3,2,Cumulus,2,Cumulus,1,0.996,0.0324,-0.1141,0.1242,HIGH
+img_00606,3,2,Cumulus,2,Cumulus,1,0.8328,0.4977,-0.1508,0.1468,HIGH
+img_00609,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.9713,0.1584,-0.0921,0.0994,LOW
+img_00611,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0404,-0.0578,0.1075,LOW
+img_00612,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7071,0.8774,-0.0862,0.0676,LOW
+img_00613,4,4,Stratus,4,Stratus,1,0.9848,0.1039,-0.0663,0.0,MEDIUM
+img_00614,3,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9143,0.3246,-0.0818,0.0602,MEDIUM
+img_00615,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9913,0.0612,-0.0663,0.0288,LOW
+img_00616,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9042,0.4399,-0.1996,0.0239,MEDIUM
+img_00619,0,0,Clear sky,0,Clear sky,1,0.8906,0.4642,-0.0985,0.1108,LOW
+img_00620,0,0,Clear sky,0,Clear sky,1,0.9177,0.3721,-0.0906,0.1358,LOW
+img_00621,3,0,Clear sky,0,Clear sky,1,0.896,0.3933,-0.1049,0.1464,LOW
+img_00623,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9838,0.0994,-0.1059,0.0649,LOW
+img_00625,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8307,0.5289,-0.0914,0.1223,MEDIUM
+img_00626,1,0,Clear sky,0,Clear sky,1,0.9775,0.1352,-0.0966,0.1207,LOW
+img_00628,4,2,Cumulus,2,Cumulus,1,0.9937,0.0483,-0.1782,0.1406,HIGH
+img_00629,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9949,0.0399,-0.0757,0.0336,LOW
+img_00630,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9943,0.0449,-0.0802,0.0217,LOW
+img_00631,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8835,0.3908,-0.0808,0.059,LOW
+img_00632,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7687,0.7243,-0.0689,0.0759,MEDIUM
+img_00633,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9368,0.3244,-0.054,0.1113,MEDIUM
+img_00634,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.036,-0.0624,0.0434,LOW
+img_00635,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.991,0.0668,-0.1156,0.0785,LOW
+img_00636,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.6484,0.7325,-0.0552,0.0,CRITICAL
+img_00637,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0327,-0.062,0.0654,LOW
+img_00640,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6464,0.8038,-0.1644,0.1376,MEDIUM
+img_00641,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8112,0.5852,-0.0878,0.1297,LOW
+img_00642,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7301,0.6567,-0.0671,0.0573,LOW
+img_00643,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0322,-0.0853,0.0394,LOW
+img_00645,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9889,0.0803,-0.0656,0.0,CRITICAL
+img_00646,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9763,0.1414,-0.0777,0.078,LOW
+img_00647,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9182,0.3475,-0.118,0.2239,MEDIUM
+img_00649,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9765,0.1371,-0.1372,0.096,LOW
+img_00651,3,4,Stratus,4,Stratus,1,0.9231,0.3374,-0.0662,0.0,MEDIUM
+img_00652,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0443,-0.0979,0.0401,LOW
+img_00653,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.964,0.2073,-0.0589,0.1182,LOW
+img_00656,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9949,0.0396,-0.0556,0.0399,LOW
+img_00657,3,2,Cumulus,2,Cumulus,1,0.9282,0.2917,-0.1012,0.1178,HIGH
+img_00658,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0415,-0.0546,0.0657,LOW
+img_00659,1,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8043,0.6055,-0.1214,0.0728,MEDIUM
+img_00660,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9851,0.101,-0.056,0.1035,LOW
+img_00662,1,0,Clear sky,0,Clear sky,1,0.977,0.1371,-0.1409,0.1602,LOW
+img_00663,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9922,0.0585,-0.058,0.0189,LOW
+img_00664,2,0,Clear sky,0,Clear sky,1,0.9719,0.1697,-0.1245,0.0898,LOW
+img_00665,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9912,0.0615,-0.0595,0.0209,LOW
+img_00667,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9713,0.1499,-0.0792,0.1393,MEDIUM
+img_00669,4,6,Altocumulus / Cirrocumulus,3,Stratocumulus / Altostratus,0,0.9893,0.0732,-0.0682,0.0297,LOW
+img_00670,2,0,Clear sky,0,Clear sky,1,0.9908,0.0679,-0.0927,0.0998,LOW
+img_00671,0,0,Clear sky,0,Clear sky,1,0.9627,0.2084,-0.1001,0.1662,LOW
+img_00673,3,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.959,0.2035,-0.0962,0.1748,MEDIUM
+img_00674,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6326,0.7262,-0.1583,0.1215,LOW
+img_00675,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6196,0.8411,-0.0861,0.1232,MEDIUM
+img_00676,1,0,Clear sky,0,Clear sky,1,0.9812,0.114,-0.1153,0.1245,LOW
+img_00677,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9964,0.03,-0.1151,0.1491,MEDIUM
+img_00679,1,0,Clear sky,0,Clear sky,1,0.9905,0.0686,-0.0935,0.1191,LOW
+img_00680,1,0,Clear sky,0,Clear sky,1,0.9947,0.0425,-0.0941,0.1017,LOW
+img_00681,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9953,0.0383,-0.0877,0.073,MEDIUM
+img_00682,3,4,Stratus,4,Stratus,1,0.8144,0.5281,-0.0562,0.0031,MEDIUM
+img_00683,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7853,0.5915,-0.0763,0.0595,LOW
+img_00684,3,2,Cumulus,2,Cumulus,1,0.993,0.053,-0.1752,0.0787,HIGH
+img_00685,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9795,0.1238,-0.1059,0.0519,LOW
+img_00687,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9901,0.0705,-0.0548,0.0,CRITICAL
+img_00688,3,0,Clear sky,0,Clear sky,1,0.9414,0.2753,-0.1037,0.1255,LOW
+img_00690,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9962,0.0316,-0.085,0.1368,LOW
+img_00691,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.879,0.4386,-0.1129,0.1142,HIGH
+img_00692,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9926,0.0531,-0.0998,0.0876,LOW
+img_00693,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9942,0.0448,-0.0608,0.0702,LOW
+img_00694,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0442,-0.0933,0.0777,LOW
+img_00695,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9874,0.0818,-0.056,0.0933,LOW
+img_00696,3,2,Cumulus,2,Cumulus,1,0.9953,0.0375,-0.1374,0.1703,HIGH
+img_00697,4,2,Cumulus,2,Cumulus,1,0.9954,0.0369,-0.1654,0.1135,HIGH
+img_00698,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9951,0.0395,-0.1066,0.1313,MEDIUM
+img_00699,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9823,0.1041,-0.0539,0.0897,LOW
+img_00700,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.038,-0.0744,0.0445,LOW
+img_00701,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9936,0.0491,-0.0586,0.0069,LOW
+img_00703,1,0,Clear sky,0,Clear sky,1,0.6608,0.7457,-0.1384,0.1034,LOW
+img_00705,1,0,Clear sky,0,Clear sky,1,0.9151,0.3832,-0.1254,0.0262,LOW
+img_00706,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9904,0.0658,-0.13,0.104,MEDIUM
+img_00707,0,2,Cumulus,2,Cumulus,1,0.9334,0.3085,-0.1314,0.1091,HIGH
+img_00709,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9735,0.1461,-0.0612,0.0263,LOW
+img_00711,1,4,Stratus,4,Stratus,1,0.9956,0.036,-0.0461,0.0,MEDIUM
+img_00713,2,0,Clear sky,0,Clear sky,1,0.9909,0.0671,-0.1061,0.0959,LOW
+img_00714,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9808,0.1129,-0.0966,0.079,MEDIUM
+img_00715,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9903,0.0686,-0.1761,0.1431,MEDIUM
+img_00717,2,2,Cumulus,2,Cumulus,1,0.6745,0.948,-0.1025,0.121,HIGH
+img_00718,3,4,Stratus,4,Stratus,1,0.9872,0.0853,-0.0572,0.0,MEDIUM
+img_00719,1,4,Stratus,4,Stratus,1,0.9854,0.0918,-0.0577,0.0,MEDIUM
+img_00720,1,4,Stratus,4,Stratus,1,0.9894,0.0754,-0.0573,0.0094,MEDIUM
+img_00721,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9952,0.0388,-0.0576,0.0896,MEDIUM
+img_00722,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9942,0.0442,-0.0872,0.1454,MEDIUM
+img_00723,2,0,Clear sky,0,Clear sky,1,0.9908,0.0677,-0.1077,0.0948,LOW
+img_00724,3,0,Clear sky,0,Clear sky,1,0.9899,0.0723,-0.1071,0.1181,LOW
+img_00725,1,0,Clear sky,0,Clear sky,1,0.7861,0.6218,-0.0975,0.0362,LOW
+img_00727,2,0,Clear sky,0,Clear sky,1,0.9918,0.0614,-0.0904,0.1464,LOW
+img_00728,1,4,Stratus,4,Stratus,1,0.7196,0.6668,-0.0594,0.0044,MEDIUM
+img_00729,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9948,0.0406,-0.1314,0.1137,MEDIUM
+img_00730,0,0,Clear sky,0,Clear sky,1,0.9867,0.0873,-0.1017,0.1676,LOW
+img_00731,4,2,Cumulus,2,Cumulus,1,0.898,0.3644,-0.0991,0.0981,HIGH
+img_00733,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9481,0.2728,-0.0757,0.0,CRITICAL
+img_00734,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8329,0.5985,-0.0858,0.0923,LOW
+img_00735,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9959,0.0338,-0.0528,0.0284,LOW
+img_00737,4,4,Stratus,4,Stratus,1,0.9883,0.0808,-0.0545,0.0,MEDIUM
+img_00739,3,0,Clear sky,0,Clear sky,1,0.986,0.0929,-0.1106,0.1414,LOW
+img_00740,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8969,0.4267,-0.0567,0.0249,LOW
+img_00741,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9852,0.0946,-0.0565,0.0002,LOW
+img_00742,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0441,-0.0708,0.037,LOW
+img_00743,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9538,0.2319,-0.0718,0.0353,LOW
+img_00746,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9967,0.0274,-0.1227,0.0999,MEDIUM
+img_00747,0,2,Cumulus,2,Cumulus,1,0.5607,0.7359,-0.1175,0.1695,HIGH
+img_00748,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9942,0.0454,-0.0593,0.0646,LOW
+img_00749,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7597,0.6315,-0.1088,0.1054,MEDIUM
+img_00751,3,5,Cirrostratus / Cirrus,0,Clear sky,0,0.7518,0.6269,-0.0835,0.0873,LOW
+img_00752,3,2,Cumulus,2,Cumulus,1,0.9953,0.0374,-0.1174,0.2148,HIGH
+img_00753,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9893,0.0741,-0.071,0.0237,LOW
+img_00754,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9951,0.0385,-0.0582,0.0768,LOW
+img_00755,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.986,0.0943,-0.0584,0.0735,CRITICAL
+img_00756,3,4,Stratus,4,Stratus,1,0.99,0.0704,-0.0409,0.0,MEDIUM
+img_00757,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0346,-0.0503,0.0725,LOW
+img_00758,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9958,0.0345,-0.1252,0.1027,MEDIUM
+img_00759,0,4,Stratus,3,Stratocumulus / Altostratus,0,0.7584,0.7298,-0.0568,0.0182,LOW
+img_00760,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.993,0.0523,-0.0582,0.1243,LOW
+img_00761,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9873,0.0877,-0.0774,0.0,CRITICAL
+img_00762,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9909,0.0672,-0.0728,0.0,CRITICAL
+img_00763,1,2,Cumulus,2,Cumulus,1,0.4825,1.1605,-0.1195,0.1605,HIGH
+img_00764,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9668,0.1915,-0.0949,0.0481,LOW
+img_00765,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9933,0.0489,-0.0825,0.062,LOW
+img_00766,0,2,Cumulus,2,Cumulus,1,0.9353,0.3101,-0.1232,0.1036,HIGH
+img_00769,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6744,0.7074,-0.076,0.1242,LOW
+img_00770,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9962,0.0317,-0.0626,0.0237,LOW
+img_00771,1,0,Clear sky,0,Clear sky,1,0.9727,0.1621,-0.1103,0.0365,LOW
+img_00772,1,3,Stratocumulus / Altostratus,4,Stratus,0,0.5286,0.8645,-0.0552,0.085,MEDIUM
+img_00773,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.0374,-0.0587,0.0227,LOW
+img_00774,0,0,Clear sky,0,Clear sky,1,0.8816,0.4777,-0.0615,0.1313,LOW
+img_00775,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9828,0.1094,-0.087,0.1213,LOW
+img_00776,0,0,Clear sky,0,Clear sky,1,0.9823,0.1143,-0.0925,0.1476,LOW
+img_00778,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9573,0.2221,-0.1079,0.1065,LOW
+img_00779,2,0,Clear sky,0,Clear sky,1,0.9933,0.0521,-0.1039,0.1052,LOW
+img_00781,1,0,Clear sky,0,Clear sky,1,0.9827,0.1097,-0.0997,0.1412,LOW
+img_00782,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9923,0.0575,-0.0708,0.0027,LOW
+img_00783,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9172,0.318,-0.0901,0.0877,LOW
+img_00784,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9961,0.0323,-0.1279,0.1168,MEDIUM
+img_00786,1,0,Clear sky,0,Clear sky,1,0.9579,0.2147,-0.0783,0.1059,LOW
+img_00787,0,0,Clear sky,0,Clear sky,1,0.9647,0.1853,-0.1051,0.1435,LOW
+img_00788,1,4,Stratus,4,Stratus,1,0.9914,0.0622,-0.0685,0.0,MEDIUM
+img_00790,3,4,Stratus,4,Stratus,1,0.9594,0.1975,-0.052,0.0,MEDIUM
+img_00791,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9943,0.0449,-0.0539,0.1383,LOW
+img_00792,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8964,0.4293,-0.0966,0.0593,MEDIUM
+img_00793,1,0,Clear sky,0,Clear sky,1,0.8109,0.59,-0.0901,0.0933,LOW
+img_00794,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0536,-0.0558,0.0174,LOW
+img_00797,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6475,0.6988,-0.0713,0.0307,LOW
+img_00798,0,0,Clear sky,0,Clear sky,1,0.97,0.1742,-0.0879,0.1226,LOW
+img_00799,4,0,Clear sky,0,Clear sky,1,0.9901,0.0701,-0.1009,0.126,LOW
+img_00800,0,0,Clear sky,0,Clear sky,1,0.9856,0.0944,-0.0938,0.1836,LOW
+img_00801,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9951,0.0398,-0.0553,0.0451,LOW
+img_00802,2,0,Clear sky,0,Clear sky,1,0.9555,0.2506,-0.1173,0.0477,LOW
+img_00803,3,4,Stratus,4,Stratus,1,0.9839,0.0993,-0.066,0.0,MEDIUM
+img_00804,3,0,Clear sky,0,Clear sky,1,0.9796,0.1228,-0.1206,0.1043,LOW
+img_00805,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9939,0.0478,-0.0915,0.0924,LOW
+img_00806,4,4,Stratus,4,Stratus,1,0.8097,0.667,-0.0558,0.0,MEDIUM
+img_00808,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9933,0.0514,-0.0652,0.1853,MEDIUM
+img_00809,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.619,0.756,-0.1694,0.1292,LOW
+img_00811,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0365,-0.0791,0.0731,LOW
+img_00812,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8586,0.4671,-0.1621,0.1172,LOW
+img_00813,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9896,0.0759,-0.0941,0.0772,MEDIUM
+img_00814,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0413,-0.0517,0.091,LOW
+img_00815,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.0398,-0.058,0.0915,LOW
+img_00816,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0369,-0.057,0.019,LOW
+img_00817,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9936,0.0496,-0.0609,0.0363,CRITICAL
+img_00818,0,0,Clear sky,0,Clear sky,1,0.9872,0.0885,-0.091,0.1464,LOW
+img_00819,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0342,-0.0597,0.0032,LOW
+img_00820,4,2,Cumulus,2,Cumulus,1,0.9944,0.0439,-0.1705,0.1399,HIGH
+img_00822,2,2,Cumulus,2,Cumulus,1,0.9394,0.3197,-0.1615,0.0828,HIGH
+img_00823,3,4,Stratus,4,Stratus,1,0.9897,0.0731,-0.0558,0.0,MEDIUM
+img_00826,1,4,Stratus,4,Stratus,1,0.7027,0.6969,-0.0403,0.0,MEDIUM
+img_00827,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5648,0.752,-0.131,0.0883,LOW
+img_00829,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.991,0.0656,-0.0539,0.0,CRITICAL
+img_00830,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9587,0.2163,-0.0607,0.0256,LOW
+img_00831,4,0,Clear sky,0,Clear sky,1,0.9855,0.0948,-0.1419,0.0831,LOW
+img_00832,3,2,Cumulus,2,Cumulus,1,0.964,0.1825,-0.1198,0.1308,HIGH
+img_00833,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.5051,0.8581,-0.1311,0.211,MEDIUM
+img_00834,1,4,Stratus,4,Stratus,1,0.7484,0.7784,-0.0606,0.0445,MEDIUM
+img_00835,1,0,Clear sky,0,Clear sky,1,0.986,0.0968,-0.1195,0.0818,LOW
+img_00836,2,0,Clear sky,0,Clear sky,1,0.9931,0.0531,-0.095,0.1204,LOW
+img_00837,4,4,Stratus,4,Stratus,1,0.9815,0.122,-0.0628,0.0,MEDIUM
+img_00840,2,0,Clear sky,0,Clear sky,1,0.9916,0.0626,-0.091,0.1171,LOW
+img_00841,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9724,0.1505,-0.0994,0.1544,MEDIUM
+img_00842,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9546,0.2149,-0.0575,0.0005,LOW
+img_00843,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8915,0.3858,-0.1065,0.1207,LOW
+img_00844,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8874,0.4566,-0.1064,0.1308,LOW
+img_00845,0,2,Cumulus,2,Cumulus,1,0.9855,0.0973,-0.0864,0.0989,HIGH
+img_00846,1,4,Stratus,4,Stratus,1,0.9949,0.0411,-0.0559,0.0,MEDIUM
+img_00847,1,4,Stratus,4,Stratus,1,0.9928,0.0537,-0.058,0.0002,MEDIUM
+img_00848,3,4,Stratus,4,Stratus,1,0.9907,0.0655,-0.0524,0.0,MEDIUM
+img_00849,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9846,0.0949,-0.0539,0.0493,LOW
+img_00850,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.996,0.0334,-0.0719,0.0665,LOW
+img_00851,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9624,0.1987,-0.12,0.0448,MEDIUM
+img_00852,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9636,0.1811,-0.0536,0.0335,LOW
+img_00853,1,2,Cumulus,2,Cumulus,1,0.9725,0.1485,-0.1202,0.1609,HIGH
+img_00854,1,0,Clear sky,0,Clear sky,1,0.9761,0.1361,-0.1128,0.0956,LOW
+img_00855,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9744,0.1411,-0.0531,0.0011,LOW
+img_00856,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9943,0.0442,-0.0839,0.0564,MEDIUM
+img_00857,3,0,Clear sky,0,Clear sky,1,0.8232,0.5733,-0.1232,0.1067,LOW
+img_00858,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9749,0.1522,-0.1192,0.0992,MEDIUM
+img_00860,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0326,-0.064,0.018,LOW
+img_00861,3,4,Stratus,4,Stratus,1,0.9726,0.1492,-0.0613,0.0008,MEDIUM
+img_00862,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9927,0.0548,-0.0589,0.0355,LOW
+img_00863,4,2,Cumulus,2,Cumulus,1,0.9767,0.1289,-0.1583,0.1303,HIGH
+img_00865,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9609,0.1946,-0.1007,0.1335,LOW
+img_00868,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9888,0.0766,-0.1296,0.1594,MEDIUM
+img_00869,1,0,Clear sky,5,Cirrostratus / Cirrus,0,0.6117,0.7747,-0.1273,0.0787,MEDIUM
+img_00870,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9957,0.0346,-0.1045,0.0644,LOW
+img_00871,2,0,Clear sky,0,Clear sky,1,0.987,0.0898,-0.1117,0.1213,LOW
+img_00872,0,0,Clear sky,0,Clear sky,1,0.9853,0.0954,-0.0837,0.1577,LOW
+img_00874,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0343,-0.0571,0.0574,LOW
+img_00875,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9926,0.0559,-0.0611,0.0284,LOW
+img_00876,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0326,-0.058,0.0478,LOW
+img_00877,3,2,Cumulus,2,Cumulus,1,0.9874,0.0853,-0.1619,0.0909,HIGH
+img_00878,4,0,Clear sky,0,Clear sky,1,0.9879,0.0816,-0.1049,0.128,LOW
+img_00879,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9916,0.0608,-0.0528,0.0752,LOW
+img_00880,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9957,0.0353,-0.0644,0.1038,LOW
+img_00881,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9959,0.0336,-0.078,0.1015,LOW
+img_00882,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9904,0.0698,-0.0518,0.0,CRITICAL
+img_00884,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6515,0.7307,-0.113,0.1297,MEDIUM
+img_00885,4,3,Stratocumulus / Altostratus,2,Cumulus,0,0.857,0.4621,-0.1309,0.1502,HIGH
+img_00886,4,4,Stratus,4,Stratus,1,0.9757,0.1424,-0.0509,0.0,MEDIUM
+img_00888,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9929,0.0535,-0.092,0.1491,MEDIUM
+img_00889,3,4,Stratus,4,Stratus,1,0.8557,0.5619,-0.0583,0.0437,MEDIUM
+img_00890,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9882,0.0831,-0.084,0.0082,LOW
+img_00891,3,0,Clear sky,0,Clear sky,1,0.9446,0.2738,-0.0943,0.1788,LOW
+img_00892,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.992,0.0569,-0.0578,0.0254,LOW
+img_00893,4,0,Clear sky,0,Clear sky,1,0.9939,0.0471,-0.1027,0.0979,LOW
+img_00895,4,0,Clear sky,0,Clear sky,1,0.9841,0.1012,-0.1145,0.0749,LOW
+img_00897,3,4,Stratus,4,Stratus,1,0.7502,0.8033,-0.0587,0.0,MEDIUM
+img_00898,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9949,0.0403,-0.1316,0.0379,LOW
+img_00899,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9942,0.0456,-0.0567,0.0494,LOW
+img_00900,3,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9078,0.341,-0.0911,0.1471,MEDIUM
+img_00901,2,0,Clear sky,0,Clear sky,1,0.9854,0.0979,-0.124,0.1248,LOW
+img_00902,3,2,Cumulus,2,Cumulus,1,0.9946,0.0426,-0.1004,0.1308,HIGH
+img_00903,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9443,0.2908,-0.1614,0.1193,MEDIUM
+img_00904,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0371,-0.0537,0.0632,LOW
+img_00905,2,4,Stratus,4,Stratus,1,0.9735,0.1567,-0.0515,0.0,MEDIUM
+img_00906,3,0,Clear sky,0,Clear sky,1,0.9927,0.055,-0.0912,0.1446,LOW
+img_00908,1,2,Cumulus,2,Cumulus,1,0.9717,0.1632,-0.0854,0.1871,HIGH
+img_00909,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7555,0.6632,-0.1633,0.1013,MEDIUM
+img_00910,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9787,0.1264,-0.0889,0.1038,LOW
+img_00911,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9898,0.0699,-0.1052,0.1804,MEDIUM
+img_00912,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9953,0.038,-0.0709,0.1117,MEDIUM
+img_00913,3,2,Cumulus,2,Cumulus,1,0.7299,0.6413,-0.1224,0.1531,HIGH
+img_00915,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.5859,0.8277,-0.0594,0.0,CRITICAL
+img_00916,3,2,Cumulus,2,Cumulus,1,0.9969,0.0262,-0.1061,0.1009,HIGH
+img_00917,4,0,Clear sky,0,Clear sky,1,0.968,0.1716,-0.1409,0.1046,LOW
+img_00918,0,4,Stratus,4,Stratus,1,0.99,0.0696,-0.0542,0.0,MEDIUM
+img_00919,3,4,Stratus,4,Stratus,1,0.7819,0.5928,-0.0557,0.0017,MEDIUM
+img_00920,1,4,Stratus,4,Stratus,1,0.9944,0.0444,-0.0591,0.0,MEDIUM
+img_00921,3,4,Stratus,4,Stratus,1,0.9938,0.0476,-0.0564,0.0,MEDIUM
+img_00922,1,4,Stratus,4,Stratus,1,0.9947,0.0426,-0.0563,0.0,MEDIUM
+img_00923,4,2,Cumulus,2,Cumulus,1,0.9949,0.0406,-0.1478,0.2062,HIGH
+img_00926,2,4,Stratus,4,Stratus,1,0.8811,0.4069,-0.0512,0.0091,MEDIUM
+img_00927,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.996,0.0329,-0.0626,0.0371,LOW
+img_00928,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9947,0.0419,-0.0621,0.0244,LOW
+img_00929,4,4,Stratus,4,Stratus,1,0.9818,0.1198,-0.0561,0.0,MEDIUM
+img_00930,0,0,Clear sky,0,Clear sky,1,0.9191,0.3741,-0.1045,0.1202,LOW
+img_00931,3,4,Stratus,4,Stratus,1,0.9922,0.0579,-0.0387,0.0027,MEDIUM
+img_00932,4,4,Stratus,4,Stratus,1,0.9926,0.056,-0.0601,0.0,MEDIUM
+img_00934,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9801,0.1138,-0.0658,0.041,LOW
+img_00935,3,4,Stratus,4,Stratus,1,0.982,0.108,-0.0551,0.0,MEDIUM
+img_00936,4,4,Stratus,4,Stratus,1,0.9506,0.2793,-0.0838,0.0,MEDIUM
+img_00938,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0372,-0.0523,0.055,LOW
+img_00939,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.952,0.2441,-0.0552,0.0191,LOW
+img_00940,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9683,0.1819,-0.1037,0.0993,MEDIUM
+img_00941,3,0,Clear sky,0,Clear sky,1,0.9608,0.2072,-0.1055,0.1326,LOW
+img_00942,1,4,Stratus,4,Stratus,1,0.9928,0.0549,-0.0563,0.0,MEDIUM
+img_00943,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.7401,0.7173,-0.0796,0.0042,CRITICAL
+img_00944,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0419,-0.0586,0.0374,LOW
+img_00947,3,0,Clear sky,0,Clear sky,1,0.9871,0.0868,-0.1094,0.0986,LOW
+img_00948,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9949,0.041,-0.0603,0.0117,CRITICAL
+img_00949,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.964,0.1933,-0.0947,0.1305,LOW
+img_00950,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9813,0.1113,-0.1423,0.0777,MEDIUM
+img_00951,4,4,Stratus,4,Stratus,1,0.6936,0.7448,-0.0714,0.0,MEDIUM
+img_00952,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.969,0.1598,-0.0544,0.1677,LOW
+img_00953,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.8999,0.3724,-0.0661,0.0,CRITICAL
+img_00955,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9866,0.0891,-0.1087,0.2028,MEDIUM
+img_00956,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9286,0.3244,-0.0763,0.122,LOW
+img_00957,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9962,0.0317,-0.0918,0.1111,MEDIUM
+img_00961,1,2,Cumulus,2,Cumulus,1,0.9933,0.0484,-0.1824,0.1478,HIGH
+img_00963,4,4,Stratus,4,Stratus,1,0.9898,0.0747,-0.0572,0.0,MEDIUM
+img_00964,3,2,Cumulus,2,Cumulus,1,0.9938,0.0471,-0.1344,0.0914,HIGH
+img_00965,3,4,Stratus,4,Stratus,1,0.9873,0.0871,-0.0497,0.0,MEDIUM
+img_00966,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9942,0.0446,-0.1296,0.081,LOW
+img_00968,3,2,Cumulus,2,Cumulus,1,0.7729,0.5948,-0.1403,0.1135,HIGH
+img_00969,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9963,0.0309,-0.0542,0.1342,LOW
+img_00970,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9818,0.1149,-0.0959,0.0732,LOW
+img_00971,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9044,0.36,-0.0556,0.0087,LOW
+img_00972,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0324,-0.0697,0.0424,LOW
+img_00973,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9853,0.1018,-0.0556,0.0003,CRITICAL
+img_00975,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9624,0.189,-0.0857,0.0001,LOW
+img_00976,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0372,-0.0569,0.0613,LOW
+img_00977,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9967,0.0278,-0.0686,0.1064,LOW
+img_00978,2,0,Clear sky,0,Clear sky,1,0.9884,0.0812,-0.1211,0.1292,LOW
+img_00979,1,4,Stratus,4,Stratus,1,0.9429,0.2487,-0.0569,0.0003,MEDIUM
+img_00981,3,4,Stratus,4,Stratus,1,0.5882,0.772,-0.0578,0.0027,MEDIUM
+img_00982,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9771,0.1319,-0.0786,0.1869,LOW
+img_00984,3,2,Cumulus,2,Cumulus,1,0.9949,0.0403,-0.1425,0.1473,HIGH
+img_00985,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0459,-0.0516,0.044,LOW
+img_00986,2,4,Stratus,3,Stratocumulus / Altostratus,0,0.7668,0.6088,-0.058,0.031,LOW
+img_00987,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9896,0.0721,-0.1014,0.104,LOW
+img_00988,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.037,-0.0536,0.1096,LOW
+img_00989,1,0,Clear sky,0,Clear sky,1,0.9643,0.1915,-0.0977,0.1267,LOW
+img_00990,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9686,0.1658,-0.1054,0.1149,MEDIUM
+img_00991,4,4,Stratus,4,Stratus,1,0.9482,0.2862,-0.0712,0.0,MEDIUM
+img_00992,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.0437,-0.0765,0.0505,LOW
+img_00993,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9897,0.0751,-0.0564,0.0488,CRITICAL
+img_00994,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9964,0.0303,-0.083,0.0635,LOW
+img_00997,3,0,Clear sky,0,Clear sky,1,0.9003,0.3883,-0.1097,0.1431,LOW
+img_00998,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9914,0.0624,-0.1201,0.1125,MEDIUM
+img_00999,2,0,Clear sky,0,Clear sky,1,0.9004,0.4411,-0.1347,0.058,LOW
+img_01000,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0346,-0.0716,0.1227,LOW
+img_01001,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9361,0.2684,-0.1083,0.1052,LOW
+img_01002,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9936,0.0476,-0.0885,0.081,LOW
+img_01003,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9834,0.1059,-0.0584,0.0262,LOW
+img_01004,4,4,Stratus,4,Stratus,1,0.8507,0.4785,-0.0551,0.0,MEDIUM
+img_01005,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9954,0.0369,-0.1087,0.0312,MEDIUM
+img_01007,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9906,0.0651,-0.111,0.0858,LOW
+img_01008,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9934,0.0504,-0.0595,0.0189,LOW
+img_01009,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9964,0.0299,-0.0877,0.0558,LOW
+img_01010,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9968,0.0275,-0.1028,0.1297,MEDIUM
+img_01011,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9915,0.0617,-0.0624,0.0,CRITICAL
+img_01012,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9957,0.035,-0.1023,0.0625,LOW
+img_01013,1,3,Stratocumulus / Altostratus,2,Cumulus,0,0.584,0.7997,-0.1575,0.1396,HIGH
+img_01014,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8981,0.4154,-0.0936,0.0725,MEDIUM
+img_01015,2,0,Clear sky,0,Clear sky,1,0.9656,0.2021,-0.1439,0.0905,LOW
+img_01017,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9719,0.1472,-0.0488,0.1031,LOW
+img_01018,3,2,Cumulus,2,Cumulus,1,0.9862,0.0866,-0.1315,0.1086,HIGH
+img_01019,4,4,Stratus,4,Stratus,1,0.9703,0.163,-0.0489,0.0,MEDIUM
+img_01020,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.5002,0.7971,-0.1216,0.0907,MEDIUM
+img_01021,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9596,0.1945,-0.13,0.0995,LOW
+img_01022,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9932,0.0515,-0.0641,0.0782,LOW
+img_01023,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9388,0.256,-0.1113,0.0295,LOW
+img_01024,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6507,0.7057,-0.0552,0.0683,LOW
+img_01025,1,4,Stratus,4,Stratus,1,0.9128,0.3392,-0.0546,0.0,MEDIUM
+img_01026,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8861,0.4281,-0.0841,0.2127,LOW
+img_01027,2,2,Cumulus,2,Cumulus,1,0.9762,0.1424,-0.1753,0.1143,HIGH
+img_01028,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9357,0.2812,-0.0498,0.2319,LOW
+img_01029,3,4,Stratus,4,Stratus,1,0.9932,0.0508,-0.0508,0.0,MEDIUM
+img_01030,2,2,Cumulus,2,Cumulus,1,0.9335,0.3108,-0.1062,0.083,HIGH
+img_01031,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9951,0.0388,-0.0902,0.0604,LOW
+img_01033,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9952,0.0385,-0.1,0.0439,LOW
+img_01034,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.994,0.0463,-0.1107,0.1064,MEDIUM
+img_01035,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9915,0.0615,-0.0583,0.0239,LOW
+img_01036,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9925,0.0564,-0.0689,0.0754,MEDIUM
+img_01037,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9863,0.0889,-0.0551,0.058,LOW
+img_01038,3,4,Stratus,4,Stratus,1,0.9394,0.2611,-0.0514,0.0,MEDIUM
+img_01039,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9912,0.0634,-0.0684,0.0386,LOW
+img_01040,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9712,0.1618,-0.1794,0.1178,LOW
+img_01041,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9811,0.1239,-0.1129,0.0537,MEDIUM
+img_01042,3,0,Clear sky,0,Clear sky,1,0.9809,0.1215,-0.0949,0.1725,LOW
+img_01043,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9938,0.048,-0.0691,0.1123,MEDIUM
+img_01044,1,2,Cumulus,2,Cumulus,1,0.9844,0.0947,-0.117,0.1546,HIGH
+img_01045,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.4935,1.0977,-0.0529,0.0103,CRITICAL
+img_01046,3,4,Stratus,4,Stratus,1,0.9691,0.1621,-0.0508,0.0,MEDIUM
+img_01047,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9906,0.0685,-0.064,0.1033,MEDIUM
+img_01048,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9766,0.1419,-0.0666,0.0897,CRITICAL
+img_01049,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9947,0.0425,-0.0561,0.0019,CRITICAL
+img_01050,0,2,Cumulus,2,Cumulus,1,0.926,0.3455,-0.1005,0.1227,HIGH
+img_01051,1,0,Clear sky,0,Clear sky,1,0.9849,0.1028,-0.1442,0.1004,LOW
+img_01052,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9958,0.0346,-0.0925,0.1579,MEDIUM
+img_01053,4,0,Clear sky,0,Clear sky,1,0.9916,0.0616,-0.1184,0.0635,LOW
+img_01054,1,4,Stratus,4,Stratus,1,0.9881,0.0782,-0.0583,0.0002,MEDIUM
+img_01055,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0359,-0.0522,0.0336,LOW
+img_01057,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.0378,-0.0596,0.048,LOW
+img_01058,4,4,Stratus,4,Stratus,1,0.9926,0.0563,-0.055,0.0,MEDIUM
+img_01059,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9963,0.0305,-0.1009,0.1471,MEDIUM
+img_01060,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.708,0.7225,-0.0731,0.004,LOW
+img_01061,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9506,0.2473,-0.0825,0.1425,MEDIUM
+img_01062,4,0,Clear sky,0,Clear sky,1,0.9831,0.1071,-0.1359,0.1373,LOW
+img_01064,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5508,0.7695,-0.0596,0.0001,LOW
+img_01065,1,0,Clear sky,0,Clear sky,1,0.986,0.0956,-0.0991,0.112,LOW
+img_01066,4,2,Cumulus,2,Cumulus,1,0.844,0.4872,-0.1372,0.1152,HIGH
+img_01068,4,2,Cumulus,2,Cumulus,1,0.9943,0.0442,-0.139,0.1094,HIGH
+img_01070,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9774,0.1292,-0.0946,0.1095,LOW
+img_01071,2,4,Stratus,1,Cumulonimbus / Nimbostratus,0,0.7252,0.6441,-0.0553,0.0,CRITICAL
+img_01072,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9713,0.1535,-0.0617,0.0775,MEDIUM
+img_01073,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9959,0.034,-0.0679,0.02,LOW
+img_01074,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6749,0.7053,-0.0903,0.1454,MEDIUM
+img_01075,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9963,0.0308,-0.0592,0.0997,LOW
+img_01076,3,3,Stratocumulus / Altostratus,4,Stratus,0,0.5494,0.8156,-0.0712,0.0,MEDIUM
+img_01077,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9665,0.1789,-0.11,0.1168,MEDIUM
+img_01079,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.8899,0.4097,-0.0619,0.0,CRITICAL
+img_01081,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9467,0.2341,-0.0599,0.0011,LOW
+img_01082,1,4,Stratus,4,Stratus,1,0.994,0.0472,-0.0559,0.0,MEDIUM
+img_01083,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9891,0.0713,-0.0679,0.0329,LOW
+img_01084,2,0,Clear sky,0,Clear sky,1,0.9906,0.0694,-0.1127,0.1147,LOW
+img_01085,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9935,0.0507,-0.0779,0.0953,LOW
+img_01086,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5292,0.7765,-0.0615,0.0076,LOW
+img_01087,1,4,Stratus,4,Stratus,1,0.9894,0.0715,-0.058,0.0,MEDIUM
+img_01088,1,4,Stratus,4,Stratus,1,0.9926,0.0543,-0.0532,0.0,MEDIUM
+img_01089,1,2,Cumulus,2,Cumulus,1,0.9857,0.0911,-0.1235,0.2078,HIGH
+img_01090,3,4,Stratus,4,Stratus,1,0.9925,0.0574,-0.0551,0.0,MEDIUM
+img_01093,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9961,0.0327,-0.0711,0.0465,LOW
+img_01094,3,5,Cirrostratus / Cirrus,2,Cumulus,0,0.7673,0.6621,-0.0851,0.0769,HIGH
+img_01096,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.964,0.183,-0.0563,0.0,CRITICAL
+img_01097,3,1,Cumulonimbus / Nimbostratus,4,Stratus,0,0.6095,0.8037,-0.0556,0.0005,MEDIUM
+img_01098,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9932,0.0497,-0.0768,0.0378,LOW
+img_01099,3,4,Stratus,4,Stratus,1,0.9063,0.3858,-0.064,0.0,MEDIUM
+img_01103,3,4,Stratus,4,Stratus,1,0.9627,0.203,-0.0606,0.0,MEDIUM
+img_01104,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9926,0.0555,-0.1216,0.0869,MEDIUM
+img_01105,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0544,-0.1101,0.1193,LOW
+img_01107,4,0,Clear sky,0,Clear sky,1,0.9924,0.0565,-0.1088,0.0521,LOW
+img_01108,4,0,Clear sky,0,Clear sky,1,0.9824,0.1073,-0.0972,0.1073,LOW
+img_01109,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.7432,0.6464,-0.0969,0.0838,MEDIUM
+img_01110,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9864,0.0908,-0.1263,0.0359,LOW
+img_01111,1,0,Clear sky,0,Clear sky,1,0.9523,0.2465,-0.1169,0.0514,LOW
+img_01112,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9171,0.3554,-0.1047,0.1839,MEDIUM
+img_01113,0,0,Clear sky,0,Clear sky,1,0.9911,0.0636,-0.0896,0.1746,LOW
+img_01114,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9027,0.4113,-0.0778,0.1578,MEDIUM
+img_01115,4,2,Cumulus,2,Cumulus,1,0.9026,0.3596,-0.1451,0.1114,HIGH
+img_01116,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.043,-0.0652,0.0684,LOW
+img_01117,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9525,0.2361,-0.1105,0.1693,MEDIUM
+img_01118,3,2,Cumulus,2,Cumulus,1,0.9467,0.268,-0.1378,0.1021,HIGH
+img_01119,2,0,Clear sky,0,Clear sky,1,0.9586,0.2296,-0.1288,0.1252,LOW
+img_01121,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9878,0.0818,-0.0624,0.0101,LOW
+img_01122,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.8832,0.4067,-0.0502,0.0,CRITICAL
+img_01123,3,4,Stratus,4,Stratus,1,0.8774,0.5233,-0.0565,0.0217,MEDIUM
+img_01124,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9959,0.034,-0.0611,0.06,LOW
+img_01126,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9951,0.0398,-0.0748,0.0259,MEDIUM
+img_01130,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.038,-0.0615,0.0093,LOW
+img_01132,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9923,0.0578,-0.1063,0.0587,MEDIUM
+img_01133,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6233,0.7271,-0.1133,0.1229,LOW
+img_01134,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8846,0.4125,-0.0733,0.0219,LOW
+img_01135,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9937,0.0477,-0.056,0.1043,LOW
+img_01136,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.595,0.8342,-0.1131,0.0908,MEDIUM
+img_01137,2,0,Clear sky,0,Clear sky,1,0.9922,0.0585,-0.1017,0.1232,LOW
+img_01138,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0376,-0.0674,0.0114,LOW
+img_01139,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9897,0.0735,-0.0546,0.2045,LOW
+img_01140,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9936,0.0498,-0.078,0.0622,LOW
+img_01141,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9939,0.0476,-0.1082,0.07,MEDIUM
+img_01143,4,0,Clear sky,0,Clear sky,1,0.9839,0.1029,-0.1386,0.1249,LOW
+img_01144,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9923,0.0571,-0.0582,0.0558,LOW
+img_01147,0,2,Cumulus,2,Cumulus,1,0.9848,0.0981,-0.0734,0.1082,HIGH
+img_01148,3,0,Clear sky,0,Clear sky,1,0.9891,0.076,-0.1003,0.1532,LOW
+img_01149,3,0,Clear sky,0,Clear sky,1,0.987,0.0895,-0.1081,0.1513,LOW
+img_01150,3,4,Stratus,4,Stratus,1,0.9903,0.0698,-0.0608,0.0,MEDIUM
+img_01151,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9274,0.2889,-0.0787,0.0712,LOW
+img_01152,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9541,0.2394,-0.1266,0.1432,MEDIUM
+img_01154,0,0,Clear sky,0,Clear sky,1,0.9786,0.1342,-0.0932,0.1547,LOW
+img_01155,3,4,Stratus,4,Stratus,1,0.7889,0.565,-0.0564,0.0004,MEDIUM
+img_01156,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9946,0.0419,-0.0583,0.0312,CRITICAL
+img_01157,1,4,Stratus,4,Stratus,1,0.9934,0.0513,-0.0633,0.0,MEDIUM
+img_01158,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.994,0.0459,-0.1198,0.1181,MEDIUM
+img_01160,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9883,0.0791,-0.0779,0.0918,MEDIUM
+img_01161,3,0,Clear sky,0,Clear sky,1,0.8828,0.4431,-0.1279,0.0913,LOW
+img_01162,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8847,0.5225,-0.1321,0.0981,MEDIUM
+img_01164,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9788,0.1267,-0.0639,0.0486,LOW
+img_01165,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9924,0.0564,-0.0526,0.0444,LOW
+img_01168,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.773,0.6087,-0.0865,0.112,LOW
+img_01169,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9959,0.033,-0.099,0.1364,MEDIUM
+img_01171,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9642,0.1934,-0.1378,0.0648,MEDIUM
+img_01172,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.0396,-0.0777,0.0975,LOW
+img_01174,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9947,0.0424,-0.1708,0.0593,MEDIUM
+img_01175,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0359,-0.1292,0.1004,LOW
+img_01178,4,2,Cumulus,2,Cumulus,1,0.9945,0.0417,-0.1236,0.2252,HIGH
+img_01179,2,4,Stratus,1,Cumulonimbus / Nimbostratus,0,0.5107,0.7838,-0.0497,0.0038,CRITICAL
+img_01180,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9962,0.0319,-0.0976,0.1336,MEDIUM
+img_01181,1,4,Stratus,4,Stratus,1,0.9939,0.0473,-0.0433,0.0,MEDIUM
+img_01183,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.932,0.276,-0.0571,0.0035,LOW
+img_01184,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9938,0.047,-0.0555,0.0529,LOW
+img_01185,4,4,Stratus,4,Stratus,1,0.9897,0.0748,-0.061,0.0,MEDIUM
+img_01186,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8408,0.4903,-0.1352,0.0871,LOW
+img_01187,4,0,Clear sky,0,Clear sky,1,0.9184,0.3447,-0.1285,0.0903,LOW
+img_01188,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5972,0.7543,-0.0677,0.0511,LOW
+img_01189,1,4,Stratus,4,Stratus,1,0.8207,0.6176,-0.0544,0.0,MEDIUM
+img_01190,4,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9432,0.2919,-0.1215,0.0283,MEDIUM
+img_01191,0,0,Clear sky,0,Clear sky,1,0.9498,0.2602,-0.0717,0.1433,LOW
+img_01194,4,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8325,0.4997,-0.068,0.0529,MEDIUM
+img_01196,1,4,Stratus,1,Cumulonimbus / Nimbostratus,0,0.7846,0.5896,-0.0512,0.0,CRITICAL
+img_01197,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.038,-0.0597,0.0602,LOW
+img_01198,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.995,0.0393,-0.1045,0.1228,MEDIUM
+img_01199,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7963,0.6245,-0.0556,0.0127,LOW
+img_01200,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9938,0.047,-0.0555,0.005,LOW
+img_01201,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9913,0.0617,-0.1508,0.1654,MEDIUM
+img_01202,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9797,0.1235,-0.0721,0.0901,LOW
+img_01203,3,2,Cumulus,2,Cumulus,1,0.9804,0.1143,-0.1376,0.1858,HIGH
+img_01204,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9654,0.1718,-0.0811,0.0737,LOW
+img_01205,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5302,0.7643,-0.0546,0.0502,LOW
+img_01206,4,4,Stratus,4,Stratus,1,0.9894,0.0766,-0.0621,0.0,MEDIUM
+img_01207,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9907,0.0643,-0.0774,0.1318,LOW
+img_01208,3,4,Stratus,4,Stratus,1,0.9893,0.0735,-0.0674,0.0,MEDIUM
+img_01209,4,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9963,0.0309,-0.0698,0.1178,MEDIUM
+img_01210,2,5,Cirrostratus / Cirrus,2,Cumulus,0,0.9474,0.2781,-0.151,0.0985,HIGH
+img_01211,4,2,Cumulus,2,Cumulus,1,0.9948,0.0405,-0.1179,0.1854,HIGH
+img_01212,4,2,Cumulus,2,Cumulus,1,0.9915,0.0607,-0.1325,0.1437,HIGH
+img_01213,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8682,0.5392,-0.0661,0.0322,MEDIUM
+img_01215,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9917,0.0594,-0.0564,0.0081,CRITICAL
+img_01216,3,4,Stratus,4,Stratus,1,0.9929,0.0546,-0.0562,0.0,MEDIUM
+img_01217,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.99,0.0725,-0.0616,0.0,CRITICAL
+img_01218,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9204,0.3172,-0.1026,0.1017,LOW
+img_01220,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9582,0.1946,-0.0711,0.0718,MEDIUM
+img_01222,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9967,0.0277,-0.0774,0.1147,MEDIUM
+img_01223,4,4,Stratus,4,Stratus,1,0.9817,0.1224,-0.0729,0.0,MEDIUM
+img_01224,3,0,Clear sky,0,Clear sky,1,0.9761,0.1382,-0.0927,0.1056,LOW
+img_01225,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0364,-0.0665,0.0303,LOW
+img_01229,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9962,0.032,-0.0582,0.0394,LOW
+img_01230,4,0,Clear sky,0,Clear sky,1,0.7236,0.686,-0.1429,0.0725,LOW
+img_01231,1,4,Stratus,4,Stratus,1,0.9938,0.0485,-0.0552,0.0,MEDIUM
+img_01232,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9899,0.071,-0.071,0.0222,LOW
+img_01234,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5063,0.8999,-0.1276,0.1522,LOW
+img_01236,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9773,0.1361,-0.1221,0.1441,MEDIUM
+img_01238,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0362,-0.0559,0.0337,LOW
+img_01239,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9783,0.1299,-0.0755,0.1139,MEDIUM
+img_01240,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9951,0.0392,-0.0595,0.0186,LOW
+img_01241,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.9687,0.1849,-0.1285,0.1514,LOW
+img_01242,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9798,0.1294,-0.0531,0.0,CRITICAL
+img_01243,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9899,0.0736,-0.0884,0.0011,LOW
+img_01244,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8412,0.5863,-0.0679,0.0,LOW
+img_01247,2,0,Clear sky,0,Clear sky,1,0.991,0.0656,-0.1289,0.1139,LOW
+img_01248,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0547,-0.0619,0.0619,LOW
+img_01249,1,3,Stratocumulus / Altostratus,4,Stratus,0,0.8147,0.5697,-0.0731,0.0004,MEDIUM
+img_01250,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9852,0.0926,-0.107,0.0959,MEDIUM
+img_01251,1,0,Clear sky,0,Clear sky,1,0.9913,0.064,-0.0944,0.133,LOW
+img_01252,2,2,Cumulus,2,Cumulus,1,0.9927,0.0555,-0.1581,0.1862,HIGH
+img_01253,2,3,Stratocumulus / Altostratus,1,Cumulonimbus / Nimbostratus,0,0.6264,0.9837,-0.0548,0.0792,CRITICAL
+img_01254,3,0,Clear sky,0,Clear sky,1,0.974,0.1534,-0.1231,0.1142,LOW
+img_01255,1,0,Clear sky,0,Clear sky,1,0.9832,0.1077,-0.0848,0.1312,LOW
+img_01256,2,4,Stratus,4,Stratus,1,0.925,0.3114,-0.0536,0.0051,MEDIUM
+img_01257,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9181,0.3397,-0.1302,0.05,MEDIUM
+img_01258,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9203,0.3077,-0.0797,0.1558,LOW
+img_01259,2,2,Cumulus,2,Cumulus,1,0.8859,0.4744,-0.1814,0.0974,HIGH
+img_01261,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.684,0.7474,-0.0674,0.0354,LOW
+img_01262,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.994,0.0468,-0.0612,0.0328,LOW
+img_01265,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.996,0.0326,-0.0667,0.0901,MEDIUM
+img_01268,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9446,0.2835,-0.0957,0.0308,MEDIUM
+img_01269,2,2,Cumulus,5,Cirrostratus / Cirrus,0,0.7181,0.8298,-0.1244,0.1273,MEDIUM
+img_01271,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9734,0.1522,-0.0648,0.1094,MEDIUM
+img_01272,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9938,0.0484,-0.0547,0.0931,LOW
+img_01273,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9966,0.0285,-0.0831,0.0516,LOW
+img_01275,1,0,Clear sky,0,Clear sky,1,0.994,0.0466,-0.0887,0.0933,LOW
+img_01276,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9923,0.0568,-0.0571,0.0,CRITICAL
+img_01277,3,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9302,0.2845,-0.0941,0.063,MEDIUM
+img_01278,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9927,0.0531,-0.1191,0.1792,MEDIUM
+img_01279,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.994,0.0464,-0.0959,0.0614,LOW
+img_01280,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9909,0.0643,-0.0723,0.0233,LOW
+img_01281,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9808,0.1278,-0.0578,0.1308,MEDIUM
+img_01282,4,4,Stratus,4,Stratus,1,0.9852,0.1008,-0.0636,0.0,MEDIUM
+img_01283,3,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8086,0.7154,-0.0925,0.0001,MEDIUM
+img_01284,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9965,0.0294,-0.079,0.0574,LOW
+img_01285,0,5,Cirrostratus / Cirrus,6,Altocumulus / Cirrocumulus,0,0.6622,0.956,-0.1246,0.2008,MEDIUM
+img_01287,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.044,-0.0988,0.0684,LOW
+img_01288,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8889,0.4146,-0.1583,0.0927,LOW
+img_01289,3,4,Stratus,4,Stratus,1,0.8696,0.5069,-0.0621,0.0014,MEDIUM
+img_01290,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.0399,-0.053,0.0911,LOW
+img_01291,1,0,Clear sky,0,Clear sky,1,0.9797,0.1264,-0.1043,0.1105,LOW
+img_01292,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8954,0.4319,-0.0907,0.0712,MEDIUM
+img_01293,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9973,0.023,-0.0988,0.1423,MEDIUM
+img_01294,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9906,0.0685,-0.0657,0.0901,LOW
+img_01295,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9935,0.049,-0.1002,0.1859,MEDIUM
+img_01298,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9963,0.0309,-0.0649,0.0075,LOW
+img_01299,3,4,Stratus,4,Stratus,1,0.9206,0.3665,-0.0513,0.0,MEDIUM
+img_01300,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9791,0.1227,-0.0778,0.0,CRITICAL
+img_01301,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9878,0.0838,-0.0727,0.1409,LOW
+img_01302,2,4,Stratus,3,Stratocumulus / Altostratus,0,0.7115,0.6632,-0.0636,0.0057,LOW
+img_01303,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9946,0.0418,-0.0994,0.0633,LOW
+img_01304,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9967,0.0281,-0.0562,0.0198,LOW
+img_01305,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9884,0.0828,-0.0567,0.0,CRITICAL
+img_01306,4,4,Stratus,4,Stratus,1,0.9782,0.1389,-0.0637,0.0,MEDIUM
+img_01307,3,0,Clear sky,0,Clear sky,1,0.987,0.0866,-0.0972,0.1219,LOW
+img_01308,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9713,0.1688,-0.0927,0.0936,MEDIUM
+img_01309,4,2,Cumulus,2,Cumulus,1,0.5344,0.825,-0.0847,0.1122,HIGH
+img_01310,2,0,Clear sky,0,Clear sky,1,0.9897,0.0744,-0.1129,0.1207,LOW
+img_01311,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9932,0.0512,-0.0552,0.0633,LOW
+img_01312,4,4,Stratus,4,Stratus,1,0.9895,0.0725,-0.0483,0.0,MEDIUM
+img_01313,4,2,Cumulus,2,Cumulus,1,0.97,0.18,-0.1768,0.1554,HIGH
+img_01314,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9519,0.2231,-0.1232,0.1232,MEDIUM
+img_01315,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9936,0.0489,-0.0575,0.006,LOW
+img_01316,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9373,0.3099,-0.0761,0.0628,LOW
+img_01317,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0438,-0.062,0.1094,LOW
+img_01319,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9907,0.0664,-0.0781,0.0,CRITICAL
+img_01320,1,0,Clear sky,0,Clear sky,1,0.9875,0.0862,-0.0904,0.111,LOW
+img_01321,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9879,0.0775,-0.1015,0.1158,MEDIUM
+img_01322,1,0,Clear sky,0,Clear sky,1,0.9617,0.1993,-0.0708,0.115,LOW
+img_01323,0,2,Cumulus,2,Cumulus,1,0.9767,0.1402,-0.156,0.1241,HIGH
+img_01324,1,0,Clear sky,0,Clear sky,1,0.7066,0.6927,-0.1086,0.0972,LOW
+img_01325,2,0,Clear sky,0,Clear sky,1,0.8535,0.622,-0.1067,0.0388,LOW
+img_01327,2,3,Stratocumulus / Altostratus,4,Stratus,0,0.6022,0.742,-0.064,0.014,MEDIUM
+img_01328,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0359,-0.0605,0.0588,LOW
+img_01329,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9952,0.0387,-0.0587,0.04,LOW
+img_01330,2,4,Stratus,1,Cumulonimbus / Nimbostratus,0,0.7865,0.573,-0.0561,0.0,CRITICAL
+img_01331,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0412,-0.0981,0.0558,LOW
+img_01333,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9917,0.0602,-0.0484,0.2359,LOW
+img_01335,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9627,0.1994,-0.1597,0.1639,LOW
+img_01336,0,3,Stratocumulus / Altostratus,4,Stratus,0,0.5936,0.9581,-0.0541,0.0014,MEDIUM
+img_01339,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7909,0.5979,-0.1414,0.0716,LOW
+img_01340,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9891,0.0732,-0.0587,0.0156,LOW
+img_01341,2,4,Stratus,4,Stratus,1,0.871,0.4307,-0.0787,0.0007,MEDIUM
+img_01342,4,2,Cumulus,2,Cumulus,1,0.7726,0.5845,-0.1836,0.1397,HIGH
+img_01343,0,2,Cumulus,2,Cumulus,1,0.9854,0.0955,-0.0732,0.111,HIGH
+img_01344,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0377,-0.0579,0.0631,LOW
+img_01345,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.987,0.0887,-0.0579,0.0393,LOW
+img_01347,1,4,Stratus,4,Stratus,1,0.9555,0.2021,-0.0511,0.0027,MEDIUM
+img_01348,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9962,0.0309,-0.1043,0.1042,MEDIUM
+img_01350,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9906,0.0677,-0.0578,0.0301,MEDIUM
+img_01351,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9953,0.0369,-0.1025,0.0297,LOW
+img_01352,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9947,0.0408,-0.0842,0.0869,LOW
+img_01353,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9945,0.0431,-0.0526,0.0927,LOW
+img_01354,3,4,Stratus,4,Stratus,1,0.9895,0.0725,-0.0537,0.0,MEDIUM
+img_01355,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9722,0.1603,-0.0548,0.0513,LOW
+img_01356,1,2,Cumulus,2,Cumulus,1,0.9952,0.0375,-0.1437,0.1647,HIGH
+img_01357,1,4,Stratus,4,Stratus,1,0.9952,0.039,-0.0553,0.0,MEDIUM
+img_01358,3,4,Stratus,4,Stratus,1,0.9274,0.2966,-0.059,0.0142,MEDIUM
+img_01359,2,0,Clear sky,0,Clear sky,1,0.9655,0.2028,-0.0979,0.1255,LOW
+img_01363,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9913,0.0631,-0.1216,0.0437,LOW
+img_01364,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.994,0.0466,-0.0808,0.1488,MEDIUM
+img_01365,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9734,0.1541,-0.1225,0.1095,MEDIUM
+img_01366,4,4,Stratus,4,Stratus,1,0.9942,0.046,-0.05,0.0,MEDIUM
+img_01369,0,0,Clear sky,0,Clear sky,1,0.9838,0.1028,-0.086,0.1488,LOW
+img_01371,1,1,Cumulonimbus / Nimbostratus,4,Stratus,0,0.9932,0.051,-0.0559,0.0,MEDIUM
+img_01372,4,0,Clear sky,0,Clear sky,1,0.9911,0.0637,-0.1216,0.0811,LOW
+img_01373,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8222,0.5319,-0.0527,0.1106,MEDIUM
+img_01374,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.2765,1.4256,-0.1141,0.1515,MEDIUM
+img_01375,4,2,Cumulus,2,Cumulus,1,0.9707,0.1663,-0.1716,0.112,HIGH
+img_01376,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9927,0.0528,-0.0902,0.1024,LOW
+img_01377,1,0,Clear sky,0,Clear sky,1,0.9817,0.1199,-0.1147,0.0816,LOW
+img_01379,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9946,0.0425,-0.0564,0.008,LOW
+img_01380,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9886,0.0798,-0.1375,0.2094,MEDIUM
+img_01381,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.982,0.1204,-0.0561,0.0,CRITICAL
+img_01383,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9905,0.0654,-0.0502,0.0313,LOW
+img_01384,2,0,Clear sky,0,Clear sky,1,0.9416,0.281,-0.1419,0.058,LOW
+img_01385,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9953,0.0378,-0.145,0.0532,MEDIUM
+img_01386,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9576,0.1951,-0.0898,0.101,MEDIUM
+img_01387,3,0,Clear sky,0,Clear sky,1,0.9904,0.0687,-0.1104,0.073,LOW
+img_01389,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9926,0.0548,-0.0585,0.0334,LOW
+img_01390,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9014,0.3604,-0.1022,0.0888,LOW
+img_01391,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9906,0.0668,-0.0946,0.1272,LOW
+img_01392,1,0,Clear sky,0,Clear sky,1,0.4427,1.063,-0.1597,0.0525,LOW
+img_01393,4,0,Clear sky,0,Clear sky,1,0.9842,0.1019,-0.1238,0.1231,LOW
+img_01395,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9828,0.1153,-0.0648,0.1036,MEDIUM
+img_01396,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9947,0.0415,-0.0596,0.0267,LOW
+img_01397,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9951,0.0387,-0.0686,0.0021,LOW
+img_01399,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9387,0.2737,-0.0587,0.0294,LOW
+img_01400,0,0,Clear sky,0,Clear sky,1,0.989,0.0751,-0.103,0.1644,LOW
+img_01401,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8982,0.3723,-0.1418,0.0985,LOW
+img_01402,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9939,0.0472,-0.0862,0.0612,LOW
+img_01403,1,6,Altocumulus / Cirrocumulus,3,Stratocumulus / Altostratus,0,0.8713,0.437,-0.0867,0.0075,LOW
+img_01404,1,4,Stratus,4,Stratus,1,0.993,0.0533,-0.0491,0.0,MEDIUM
+img_01405,0,0,Clear sky,0,Clear sky,1,0.8932,0.4642,-0.1048,0.118,LOW
+img_01406,1,2,Cumulus,2,Cumulus,1,0.8441,0.5565,-0.0921,0.0908,HIGH
+img_01407,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9891,0.0751,-0.0748,0.1001,LOW
+img_01408,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9777,0.1249,-0.1206,0.1174,LOW
+img_01409,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9758,0.1321,-0.0855,0.1191,MEDIUM
+img_01410,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.0404,-0.0808,0.0183,LOW
+img_01411,0,2,Cumulus,2,Cumulus,1,0.902,0.4313,-0.1185,0.1471,HIGH
+img_01412,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5834,0.7553,-0.0513,0.0,LOW
+img_01413,1,4,Stratus,3,Stratocumulus / Altostratus,0,0.54,0.7537,-0.0551,0.0164,LOW
+img_01414,1,4,Stratus,4,Stratus,1,0.9926,0.0562,-0.0633,0.0,MEDIUM
+img_01415,4,2,Cumulus,2,Cumulus,1,0.9783,0.1288,-0.1374,0.077,HIGH
+img_01417,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7971,0.6183,-0.1064,0.1277,LOW
+img_01418,3,0,Clear sky,0,Clear sky,1,0.9886,0.079,-0.1107,0.1004,LOW
+img_01419,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9921,0.058,-0.0562,0.0264,LOW
+img_01421,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9226,0.3359,-0.0972,0.1684,MEDIUM
+img_01422,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.817,0.5267,-0.1548,0.1413,LOW
+img_01423,1,0,Clear sky,0,Clear sky,1,0.509,1.2047,-0.1719,0.0962,LOW
+img_01424,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9925,0.0548,-0.122,0.094,LOW
+img_01425,3,4,Stratus,4,Stratus,1,0.8868,0.4562,-0.0364,0.0053,MEDIUM
+img_01426,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.989,0.0727,-0.0978,0.0248,LOW
+img_01427,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9932,0.0502,-0.1044,0.0759,LOW
+img_01429,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9954,0.0376,-0.0641,0.068,LOW
+img_01431,2,4,Stratus,4,Stratus,1,0.9891,0.0767,-0.0584,0.0076,MEDIUM
+img_01434,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8756,0.4675,-0.137,0.1642,MEDIUM
+img_01435,3,2,Cumulus,2,Cumulus,1,0.9041,0.3857,-0.1522,0.0728,HIGH
+img_01436,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9937,0.0489,-0.0574,0.0095,LOW
+img_01438,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9969,0.0267,-0.0616,0.0246,LOW
+img_01442,1,4,Stratus,4,Stratus,1,0.9957,0.035,-0.0642,0.0,MEDIUM
+img_01443,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.994,0.0454,-0.0536,0.0424,LOW
+img_01445,3,0,Clear sky,0,Clear sky,1,0.9777,0.1373,-0.101,0.1771,LOW
+img_01446,2,0,Clear sky,0,Clear sky,1,0.9729,0.1626,-0.1227,0.1362,LOW
+img_01447,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9938,0.047,-0.0538,0.0668,LOW
+img_01448,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9165,0.3161,-0.1276,0.1405,LOW
+img_01450,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9959,0.0336,-0.0748,0.1179,MEDIUM
+img_01452,3,2,Cumulus,2,Cumulus,1,0.9631,0.2046,-0.0918,0.1507,HIGH
+img_01453,1,4,Stratus,4,Stratus,1,0.9927,0.0561,-0.0549,0.0,MEDIUM
+img_01454,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.995,0.0398,-0.1014,0.0755,MEDIUM
+img_01455,3,4,Stratus,4,Stratus,1,0.9509,0.2414,-0.0571,0.0,MEDIUM
+img_01456,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.5723,0.7839,-0.0848,0.1647,MEDIUM
+img_01458,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9924,0.0556,-0.0621,0.0854,LOW
+img_01459,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9846,0.1034,-0.056,0.0962,MEDIUM
+img_01460,1,2,Cumulus,2,Cumulus,1,0.9939,0.0457,-0.1336,0.1384,HIGH
+img_01461,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9935,0.0499,-0.0881,0.0665,MEDIUM
+img_01463,2,4,Stratus,4,Stratus,1,0.9369,0.2984,-0.0375,0.0,MEDIUM
+img_01465,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9958,0.0344,-0.0673,0.0932,LOW
+img_01466,4,4,Stratus,4,Stratus,1,0.9901,0.0716,-0.0531,0.0002,MEDIUM
+img_01467,3,0,Clear sky,0,Clear sky,1,0.9844,0.0999,-0.112,0.1361,LOW
+img_01468,2,4,Stratus,4,Stratus,1,0.8558,0.4581,-0.0575,0.0,MEDIUM
+img_01469,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9928,0.0533,-0.0621,0.0443,LOW
+img_01470,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9944,0.0443,-0.0663,0.0205,LOW
+img_01472,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9852,0.0935,-0.058,0.0439,LOW
+img_01473,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9511,0.2234,-0.0716,0.1509,LOW
+img_01474,3,0,Clear sky,0,Clear sky,1,0.931,0.318,-0.102,0.1518,LOW
+img_01476,3,2,Cumulus,2,Cumulus,1,0.733,0.664,-0.1334,0.0677,HIGH
+img_01477,3,4,Stratus,4,Stratus,1,0.9938,0.0482,-0.0512,0.0,MEDIUM
+img_01478,3,0,Clear sky,0,Clear sky,1,0.9802,0.122,-0.119,0.1653,LOW
+img_01479,0,2,Cumulus,2,Cumulus,1,0.9856,0.0936,-0.1353,0.1341,HIGH
+img_01481,1,4,Stratus,4,Stratus,1,0.9848,0.1017,-0.0602,0.0,MEDIUM
+img_01482,2,0,Clear sky,0,Clear sky,1,0.9926,0.0566,-0.0872,0.1454,LOW
+img_01483,1,0,Clear sky,0,Clear sky,1,0.981,0.1224,-0.1179,0.1001,LOW
+img_01484,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9634,0.2027,-0.104,0.1705,MEDIUM
+img_01485,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9867,0.0905,-0.0622,0.1618,LOW
+img_01486,3,3,Stratocumulus / Altostratus,4,Stratus,0,0.926,0.3011,-0.0635,0.0019,MEDIUM
+img_01487,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.4892,1.0698,-0.1261,0.0953,LOW
+img_01488,3,4,Stratus,4,Stratus,1,0.9915,0.061,-0.0559,0.0,MEDIUM
+img_01489,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9727,0.146,-0.0784,0.1049,LOW
+img_01490,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.6159,0.8283,-0.1155,0.0474,MEDIUM
+img_01492,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8784,0.4399,-0.0672,0.0,LOW
+img_01493,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9929,0.0524,-0.1003,0.0782,LOW
+img_01494,3,4,Stratus,4,Stratus,1,0.9685,0.1827,-0.0595,0.0028,MEDIUM
+img_01496,2,3,Stratocumulus / Altostratus,4,Stratus,0,0.7501,0.6729,-0.0588,0.0,MEDIUM
+img_01497,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.979,0.1247,-0.1587,0.1375,MEDIUM
+img_01498,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9959,0.0331,-0.0996,0.1197,MEDIUM
+img_01499,2,0,Clear sky,0,Clear sky,1,0.5976,0.8452,-0.1375,0.1256,LOW
+img_01501,4,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.5688,0.8014,-0.0868,0.0115,MEDIUM
+img_01503,4,0,Clear sky,0,Clear sky,1,0.99,0.071,-0.0881,0.0757,LOW
+img_01505,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.996,0.033,-0.068,0.0328,LOW
+img_01506,2,0,Clear sky,0,Clear sky,1,0.9873,0.0875,-0.1237,0.1351,LOW
+img_01509,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9943,0.0448,-0.056,0.0672,LOW
+img_01510,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.975,0.1345,-0.066,0.0243,LOW
+img_01511,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9879,0.0786,-0.0888,0.1048,LOW
+img_01514,4,4,Stratus,4,Stratus,1,0.989,0.0784,-0.0589,0.0,MEDIUM
+img_01515,3,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.9505,0.2333,-0.0676,0.1078,MEDIUM
+img_01516,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9957,0.0348,-0.0617,0.0365,LOW
+img_01517,4,2,Cumulus,2,Cumulus,1,0.768,0.6071,-0.1189,0.1534,HIGH
+img_01519,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8907,0.4117,-0.0969,0.1231,LOW
+img_01520,4,4,Stratus,4,Stratus,1,0.9929,0.0545,-0.0533,0.0,MEDIUM
+img_01521,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9952,0.0387,-0.1293,0.1096,MEDIUM
+img_01522,2,4,Stratus,4,Stratus,1,0.7529,0.6131,-0.0574,0.0,MEDIUM
+img_01523,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.993,0.0538,-0.047,0.0586,CRITICAL
+img_01524,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.915,0.3185,-0.0665,0.066,LOW
+img_01525,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.963,0.1976,-0.0579,0.0466,LOW
+img_01527,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9907,0.0627,-0.0909,0.0891,LOW
+img_01528,2,4,Stratus,4,Stratus,1,0.9426,0.2768,-0.0447,0.0,MEDIUM
+img_01529,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9937,0.0483,-0.061,0.0171,LOW
+img_01530,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9813,0.1203,-0.0943,0.0747,MEDIUM
+img_01531,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9866,0.0895,-0.0531,0.0658,LOW
+img_01532,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9911,0.0657,-0.0678,0.088,MEDIUM
+img_01533,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9861,0.0906,-0.0626,0.1202,MEDIUM
+img_01534,3,2,Cumulus,2,Cumulus,1,0.7775,0.5763,-0.1425,0.1978,HIGH
+img_01536,3,4,Stratus,4,Stratus,1,0.9702,0.1554,-0.0448,0.0,MEDIUM
+img_01537,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9957,0.0351,-0.063,0.0635,LOW
+img_01538,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9938,0.0461,-0.0862,0.0603,LOW
+img_01539,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9145,0.3956,-0.1381,0.0752,MEDIUM
+img_01543,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9963,0.031,-0.0545,0.1476,MEDIUM
+img_01544,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9733,0.1511,-0.0965,0.032,LOW
+img_01545,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9355,0.2878,-0.0613,0.0104,LOW
+img_01546,3,4,Stratus,4,Stratus,1,0.9832,0.1024,-0.0509,0.0013,MEDIUM
+img_01547,3,4,Stratus,4,Stratus,1,0.9936,0.0496,-0.0615,0.0,MEDIUM
+img_01548,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9962,0.0317,-0.0785,0.1336,MEDIUM
+img_01549,1,4,Stratus,4,Stratus,1,0.9714,0.1504,-0.0547,0.0,MEDIUM
+img_01552,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9936,0.0493,-0.0543,0.0233,LOW
+img_01553,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9949,0.0409,-0.0639,0.1277,LOW
+img_01554,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.988,0.079,-0.0963,0.0998,MEDIUM
+img_01555,3,4,Stratus,4,Stratus,1,0.7968,0.7052,-0.0623,0.0,MEDIUM
+img_01556,4,4,Stratus,4,Stratus,1,0.9938,0.0485,-0.056,0.0,MEDIUM
+img_01557,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9964,0.0303,-0.0754,0.0358,LOW
+img_01560,2,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.7808,0.5821,-0.0515,0.0243,CRITICAL
+img_01561,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9953,0.0383,-0.1073,0.1065,MEDIUM
+img_01562,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9059,0.3621,-0.132,0.1676,MEDIUM
+img_01563,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9908,0.0673,-0.1397,0.1387,MEDIUM
+img_01564,4,4,Stratus,4,Stratus,1,0.9426,0.2827,-0.0591,0.0,MEDIUM
+img_01565,2,0,Clear sky,0,Clear sky,1,0.9858,0.097,-0.1174,0.0822,LOW
+img_01566,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9957,0.0351,-0.1056,0.1963,MEDIUM
+img_01567,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9876,0.0808,-0.0905,0.1229,MEDIUM
+img_01568,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9691,0.1836,-0.0988,0.0177,MEDIUM
+img_01569,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0357,-0.0597,0.0367,LOW
+img_01570,2,2,Cumulus,2,Cumulus,1,0.9434,0.2834,-0.2418,0.0411,HIGH
+img_01571,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8023,0.5525,-0.1233,0.1044,LOW
+img_01572,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9939,0.0473,-0.0553,0.0,CRITICAL
+img_01573,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9413,0.2888,-0.1325,0.1371,MEDIUM
+img_01574,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.99,0.072,-0.0736,0.129,MEDIUM
+img_01576,0,0,Clear sky,0,Clear sky,1,0.9825,0.1103,-0.1207,0.1644,LOW
+img_01577,3,2,Cumulus,2,Cumulus,1,0.993,0.0518,-0.1398,0.1233,HIGH
+img_01578,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.7319,0.7747,-0.203,0.111,MEDIUM
+img_01579,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9846,0.0984,-0.0943,0.0114,LOW
+img_01580,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0407,-0.0679,0.0114,LOW
+img_01582,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.995,0.0393,-0.0525,0.0737,LOW
+img_01583,3,2,Cumulus,2,Cumulus,1,0.992,0.0559,-0.1248,0.1127,HIGH
+img_01584,4,4,Stratus,4,Stratus,1,0.9873,0.0857,-0.0546,0.0,MEDIUM
+img_01585,0,2,Cumulus,2,Cumulus,1,0.9779,0.1338,-0.0916,0.1172,HIGH
+img_01586,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9895,0.0723,-0.067,0.0344,LOW
+img_01588,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9901,0.0702,-0.0524,0.0,CRITICAL
+img_01589,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9948,0.0409,-0.0692,0.077,LOW
+img_01590,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9826,0.1098,-0.1191,0.0681,LOW
+img_01591,0,0,Clear sky,0,Clear sky,1,0.643,0.8161,-0.099,0.1576,LOW
+img_01592,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.8097,0.5566,-0.079,0.0902,MEDIUM
+img_01593,4,4,Stratus,4,Stratus,1,0.9759,0.1455,-0.0559,0.0,MEDIUM
+img_01594,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9624,0.1898,-0.0728,0.0297,MEDIUM
+img_01595,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.7976,0.5865,-0.1008,0.1499,MEDIUM
+img_01596,3,0,Clear sky,0,Clear sky,1,0.9885,0.0794,-0.1094,0.1009,LOW
+img_01597,4,4,Stratus,4,Stratus,1,0.9845,0.0966,-0.0522,0.0,MEDIUM
+img_01598,1,4,Stratus,4,Stratus,1,0.9899,0.0708,-0.0486,0.0,MEDIUM
+img_01599,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9567,0.2109,-0.0764,0.0567,LOW
+img_01600,4,2,Cumulus,2,Cumulus,1,0.6472,0.8215,-0.1174,0.0753,HIGH
+img_01601,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9963,0.0305,-0.0731,0.0176,LOW
+img_01602,4,2,Cumulus,2,Cumulus,1,0.9862,0.0937,-0.1511,0.0989,HIGH
+img_01603,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9911,0.0632,-0.0672,0.017,LOW
+img_01606,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9814,0.1163,-0.1537,0.0917,MEDIUM
+img_01607,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9944,0.0437,-0.0949,0.0977,MEDIUM
+img_01608,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9947,0.042,-0.0812,0.0101,LOW
+img_01609,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9889,0.0734,-0.054,0.1153,LOW
+img_01610,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.6976,0.6964,-0.0653,0.0,CRITICAL
+img_01611,4,4,Stratus,4,Stratus,1,0.9937,0.0493,-0.0625,0.0,MEDIUM
+img_01612,3,4,Stratus,4,Stratus,1,0.453,1.1246,-0.0587,0.0085,MEDIUM
+img_01613,1,0,Clear sky,0,Clear sky,1,0.979,0.1319,-0.0882,0.0461,LOW
+img_01614,1,3,Stratocumulus / Altostratus,4,Stratus,0,0.9747,0.1398,-0.07,0.0005,MEDIUM
+img_01615,1,2,Cumulus,2,Cumulus,1,0.9805,0.1194,-0.1144,0.0939,HIGH
+img_01616,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9933,0.0506,-0.1332,0.0648,LOW
+img_01617,4,6,Altocumulus / Cirrocumulus,3,Stratocumulus / Altostratus,0,0.9184,0.3204,-0.0625,0.0132,LOW
+img_01620,1,4,Stratus,4,Stratus,1,0.9949,0.0408,-0.0633,0.0,MEDIUM
+img_01621,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9269,0.3581,-0.055,0.1264,MEDIUM
+img_01622,1,4,Stratus,4,Stratus,1,0.9681,0.1617,-0.0597,0.0,MEDIUM
+img_01623,4,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9523,0.2324,-0.0583,0.0921,CRITICAL
+img_01624,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9921,0.0589,-0.0624,0.0326,LOW
+img_01626,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9867,0.0866,-0.0869,0.1047,MEDIUM
+img_01627,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9892,0.0764,-0.14,0.0948,MEDIUM
+img_01628,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9911,0.0629,-0.0911,0.1255,MEDIUM
+img_01630,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8889,0.4269,-0.0537,0.0801,LOW
+img_01631,2,0,Clear sky,0,Clear sky,1,0.9572,0.2235,-0.126,0.0779,LOW
+img_01632,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9204,0.3283,-0.135,0.118,MEDIUM
+img_01634,0,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9902,0.0702,-0.1269,0.0876,MEDIUM
+img_01635,2,0,Clear sky,0,Clear sky,1,0.9917,0.0615,-0.126,0.1142,LOW
+img_01636,3,4,Stratus,4,Stratus,1,0.9921,0.0588,-0.0605,0.0,MEDIUM
+img_01637,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9956,0.0363,-0.0559,0.0577,LOW
+img_01638,3,4,Stratus,4,Stratus,1,0.8859,0.4051,-0.0529,0.0005,MEDIUM
+img_01639,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9955,0.0368,-0.1032,0.063,LOW
+img_01640,3,0,Clear sky,0,Clear sky,1,0.9798,0.1221,-0.1216,0.107,LOW
+img_01641,2,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.988,0.0767,-0.0976,0.126,MEDIUM
+img_01642,3,4,Stratus,3,Stratocumulus / Altostratus,0,0.8103,0.5498,-0.0567,0.0066,LOW
+img_01643,0,2,Cumulus,2,Cumulus,1,0.9187,0.3484,-0.1832,0.108,HIGH
+img_01644,4,2,Cumulus,2,Cumulus,1,0.816,0.59,-0.1772,0.1117,HIGH
+img_01645,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9941,0.0465,-0.0687,0.0113,LOW
+img_01646,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9865,0.0859,-0.136,0.1369,LOW
+img_01647,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7042,0.6843,-0.1458,0.1399,LOW
+img_01652,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9921,0.06,-0.0868,0.0936,MEDIUM
+img_01653,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9895,0.0738,-0.1049,0.0699,LOW
+img_01654,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.8708,0.5632,-0.1322,0.1004,MEDIUM
+img_01655,3,0,Clear sky,0,Clear sky,1,0.9615,0.2075,-0.1037,0.1371,LOW
+img_01657,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.3835,1.3666,-0.1435,0.194,LOW
+img_01658,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5881,0.7995,-0.1602,0.147,LOW
+img_01659,3,4,Stratus,4,Stratus,1,0.9924,0.0574,-0.0578,0.0,MEDIUM
+img_01660,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9945,0.0426,-0.1005,0.1822,MEDIUM
+img_01661,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.4284,1.2745,-0.1933,0.0448,LOW
+img_01662,1,4,Stratus,4,Stratus,1,0.9851,0.0928,-0.0593,0.0,MEDIUM
+img_01663,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8389,0.5369,-0.0763,0.001,LOW
+img_01665,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9892,0.0733,-0.0579,0.0194,LOW
+img_01666,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7532,0.6036,-0.0546,0.0577,LOW
+img_01667,3,6,Altocumulus / Cirrocumulus,3,Stratocumulus / Altostratus,0,0.7808,0.5811,-0.1007,0.071,LOW
+img_01673,3,0,Clear sky,0,Clear sky,1,0.9713,0.1602,-0.0986,0.1187,LOW
+img_01674,2,0,Clear sky,0,Clear sky,1,0.9853,0.0976,-0.1048,0.1388,LOW
+img_01675,3,4,Stratus,4,Stratus,1,0.9863,0.0907,-0.0559,0.0,MEDIUM
+img_01676,2,0,Clear sky,0,Clear sky,1,0.9618,0.2159,-0.1186,0.0827,LOW
+img_01677,1,0,Clear sky,0,Clear sky,1,0.9761,0.1415,-0.1197,0.0585,LOW
+img_01678,4,4,Stratus,4,Stratus,1,0.9799,0.1274,-0.0533,0.0,MEDIUM
+img_01679,3,4,Stratus,4,Stratus,1,0.9749,0.1427,-0.0567,0.0036,MEDIUM
+img_01680,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9914,0.0641,-0.0594,0.0371,CRITICAL
+img_01681,3,0,Clear sky,0,Clear sky,1,0.8192,0.5805,-0.1374,0.1031,LOW
+img_01682,2,0,Clear sky,0,Clear sky,1,0.987,0.0883,-0.0988,0.1277,LOW
+img_01683,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9772,0.1252,-0.064,0.0304,LOW
+img_01684,3,4,Stratus,4,Stratus,1,0.9929,0.0534,-0.0497,0.0272,MEDIUM
+img_01685,1,4,Stratus,4,Stratus,1,0.9748,0.1373,-0.0541,0.0098,MEDIUM
+img_01686,3,4,Stratus,4,Stratus,1,0.8284,0.5332,-0.0569,0.0109,MEDIUM
+img_01689,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9678,0.1835,-0.1332,0.1041,LOW
+img_01690,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.905,0.3496,-0.1233,0.1041,LOW
+img_01691,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.6685,0.7625,-0.1102,0.1616,LOW
+img_01692,1,4,Stratus,4,Stratus,1,0.941,0.251,-0.0532,0.0,MEDIUM
+img_01693,0,6,Altocumulus / Cirrocumulus,6,Altocumulus / Cirrocumulus,1,0.9765,0.1427,-0.1071,0.1581,MEDIUM
+img_01694,1,4,Stratus,4,Stratus,1,0.9686,0.1648,-0.0488,0.0,MEDIUM
+img_01695,2,0,Clear sky,0,Clear sky,1,0.958,0.2329,-0.1321,0.05,LOW
+img_01696,4,0,Clear sky,0,Clear sky,1,0.9872,0.0858,-0.1121,0.0742,LOW
+img_01697,2,5,Cirrostratus / Cirrus,0,Clear sky,0,0.9607,0.2202,-0.1024,0.135,LOW
+img_01699,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5757,0.7495,-0.1436,0.1643,LOW
+img_01700,2,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9752,0.1539,-0.057,0.111,MEDIUM
+img_01701,3,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9964,0.0299,-0.0716,0.0887,MEDIUM
+img_01702,2,2,Cumulus,2,Cumulus,1,0.8878,0.4187,-0.1093,0.1267,HIGH
+img_01703,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9968,0.0275,-0.0917,0.0773,LOW
+img_01705,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.6855,0.8515,-0.161,0.0446,LOW
+img_01706,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.981,0.1116,-0.0536,0.0422,LOW
+img_01707,1,4,Stratus,4,Stratus,1,0.9934,0.0501,-0.0542,0.0,MEDIUM
+img_01709,4,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.5464,0.7607,-0.1266,0.1004,LOW
+img_01710,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9923,0.0569,-0.0807,0.1517,MEDIUM
+img_01711,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.7185,0.6622,-0.0548,0.0264,LOW
+img_01712,0,0,Clear sky,0,Clear sky,1,0.9821,0.1171,-0.0965,0.1403,LOW
+img_01714,0,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9937,0.0477,-0.0593,0.0,CRITICAL
+img_01715,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8647,0.5327,-0.0833,0.1109,LOW
+img_01716,1,1,Cumulonimbus / Nimbostratus,1,Cumulonimbus / Nimbostratus,1,0.9817,0.115,-0.058,0.0,CRITICAL
+img_01717,3,4,Stratus,4,Stratus,1,0.9923,0.0575,-0.0592,0.0,MEDIUM
+img_01720,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.8696,0.433,-0.0534,0.0004,LOW
+img_01721,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9943,0.0445,-0.0779,0.089,LOW
+img_01722,1,4,Stratus,4,Stratus,1,0.9942,0.0459,-0.0591,0.0,MEDIUM
+img_01724,2,3,Stratocumulus / Altostratus,6,Altocumulus / Cirrocumulus,0,0.9468,0.2336,-0.0694,0.0737,MEDIUM
+img_01725,1,4,Stratus,4,Stratus,1,0.995,0.0402,-0.0538,0.0,MEDIUM
+img_01726,1,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.84,0.504,-0.1177,0.044,LOW
+img_01727,4,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9854,0.0978,-0.0618,0.0992,MEDIUM
+img_01728,0,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9908,0.0666,-0.0557,0.1111,LOW
+img_01729,2,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9971,0.025,-0.0825,0.0703,LOW
+img_01730,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9333,0.3229,-0.1529,0.0644,MEDIUM
+img_01731,3,3,Stratocumulus / Altostratus,3,Stratocumulus / Altostratus,1,0.9931,0.0514,-0.0684,0.0104,LOW
+img_01733,1,5,Cirrostratus / Cirrus,5,Cirrostratus / Cirrus,1,0.9939,0.0478,-0.0871,0.0997,MEDIUM

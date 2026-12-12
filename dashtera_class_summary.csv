@@ -1,0 +1,8 @@
+class_id,class_name,sample_count,oof_f1_pct,mean_confidence_pct,mean_nrbr,solar_ramp_risk
+0,Clear sky,223,96.48,94.35,-0.1095,LOW
+1,Cumulonimbus / Nimbostratus,64,90.77,91.78,-0.059,CRITICAL
+2,Cumulus,118,93.83,91.1,-0.1335,HIGH
+3,Stratocumulus / Altostratus,491,95.97,92.95,-0.0781,LOW
+4,Stratus,216,93.33,93.17,-0.0562,MEDIUM
+5,Cirrostratus / Cirrus,209,94.63,92.13,-0.1024,MEDIUM
+6,Altocumulus / Cirrocumulus,60,89.43,90.33,-0.0989,MEDIUM
