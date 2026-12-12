@@ -51,7 +51,11 @@ def fit_level2(
     targets: list[np.ndarray],
     metric: str,
     physics: tuple[np.ndarray, np.ndarray] | None = None,
+    equal_logits: bool = False,
 ) -> tuple[np.ndarray, np.ndarray | None, np.ndarray, list[float]]:
+    if equal_logits:
+        n = len(oofs)
+        return np.mean(targets, axis=0), None, np.full(n, 1 / n), [1.0] * n
     temps = [fit_temperature(y, x) if y.ndim == 1 else 1.0 for x in oofs]
     train = [x / t for x, t in zip(oofs, temps)]
     weights = optimize_ensemble_weights(y, train, metric)
@@ -101,7 +105,10 @@ def main() -> None:
     parser.add_argument("--save-pseudo", type=Path)
     parser.add_argument("--pseudo-conf", type=float, default=0.95)
     parser.add_argument("--stacker-physics", action="store_true")
-    parser.add_argument("--nested-probes", action="store_true", help="Refit frozen probes inside each Macro-F1 blend fold")
+    parser.add_argument(
+        "--nested-probes", nargs="?", const="calibrated", choices=["calibrated", "mean"],
+        help="Refit frozen probes within each fold. Use mean for equal weights on raw logits.",
+    )
     parser.add_argument("--temporal-col", help="ISO timestamp or numeric minutes in both manifests")
     parser.add_argument("--temporal-sigma-min", type=float, help="OOF candidate in minutes (default: try 2, 5, 10, 20)")
     args = parser.parse_args()
@@ -169,6 +176,7 @@ def main() -> None:
         blend_oof[va], stacked, weights, temps = fit_level2(
             y[tr], train, [x[va] for x in oofs], metric,
             (physics[tr], physics[va]) if args.stacker_physics else None,
+            equal_logits=args.nested_probes == "mean",
         )
         if inner:
             bias_train[f] = calibrated_blend(train, weights, temps)
@@ -187,6 +195,7 @@ def main() -> None:
 
     blend_test, stacked, weights, temps = fit_level2(
         y, oofs, tests, metric, (physics, sky_physics_matrix(test_paths)) if use_stacker else None,
+        equal_logits=args.nested_probes == "mean",
     )
     if use_stacker:
         blend_test = stacked

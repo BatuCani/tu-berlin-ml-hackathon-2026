@@ -7,7 +7,7 @@ import pandas as pd
 from PIL import Image
 
 from dataset import write_submission
-from ensemble_submit import inner_probe_logits
+from ensemble_submit import fit_level2, inner_probe_logits
 from fisheye import extract_sky_physics_features, sky_physics_matrix, sky_rgb
 from metrics import compute_metric
 from prepare_real_data import balanced_folds, read_splits
@@ -59,6 +59,11 @@ class FrozenTests(TestCase):
 
     def test_macro_f1_includes_absent_classes(self):
         self.assertAlmostEqual(compute_metric(np.array([0]), np.eye(7)[:1], "macro_f1"), 1 / 7)
+
+    def test_equal_blend_preserves_raw_logit_scale(self):
+        models = [np.array([[6, 0, -3]]), np.array([[0, 3, 0]]), np.array([[0, 0, 0]])]
+        blend, _, _, _ = fit_level2(np.array([0]), models, models, "macro_f1", equal_logits=True)
+        np.testing.assert_allclose(blend, [[2, 1, -1]])
 
     def test_inner_probe_excludes_outer_and_inner_labels(self):
         folds = np.repeat(np.arange(4), 6)
