@@ -113,8 +113,6 @@ def crop_and_mask_fisheye(
     hdr_p99: float | None = None,
 ) -> Image.Image:
     """Tight-crop circular FOV to square and fill pixels outside r > R*radius_scale."""
-    if img.mode == "RGBA" and radius_scale == 1:
-        return sky_rgb(img, hdr_p99).resize((out_size, out_size), Image.Resampling.BICUBIC)
     arr = np.asarray(sky_rgb(img, hdr_p99))
     h, w, _ = arr.shape
     r = int(round(circle.radius))
