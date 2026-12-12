@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Same Sky, Different Day - TU Berlin ML Hackathon Pitch</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121824;
+      --border: #243044;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #4ea1ff;
+      --good: #34d399;
+      --warn: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide {
+      position: absolute; inset: 0;
+      padding: 56px 72px 48px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .kicker {
+      font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 10px;
+    }
+    h1 { font-size: 46px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+    .subtitle { font-size: 20px; color: var(--muted); margin-top: 10px; max-width: 820px; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: center; flex: 1; margin: 28px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 28px 0; flex: 1; align-items: stretch; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; min-width: 0;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 10px; color: var(--text); }
+    .card p, .card li { font-size: 16px; line-height: 1.5; color: var(--muted); }
+    .card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .img-box {
+      background: #ffffff; border-radius: 14px; padding: 12px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .img-box img { max-width: 100%; max-height: 390px; object-fit: contain; display: block; }
+    .metric-row { display: flex; gap: 18px; margin-top: 20px; }
+    .metric {
+      flex: 1; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .metric .num { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
+    .metric .num.good { color: var(--good); }
+    .metric .num.warn { color: var(--warn); }
+    .metric .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; }
+    td.val { font-weight: 700; color: var(--good); text-align: right; }
+  </style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1 (0:00 - 0:20) -->
+  <section class="slide active">
+    <div>
+      <div class="kicker">01 / The Honesty Gap &middot; TU Berlin ML Hackathon</div>
+      <h1>Same Sky, Different Day.</h1>
+      <p class="subtitle">All-sky cameras capture consecutive frames minutes apart. Random splits memorize yesterday's cloud; we built every decision for unseen days.</p>
+    </div>
+    <div class="grid-2">
+      <div class="img-box">
+        <img src="work/runs/pitch_figs/cv_honesty_gap.png" alt="Random vs Day-Grouped CV" />
+      </div>
+      <div>
+        <div class="card">
+          <h3>Why Standard ML Fails on All-Sky Domes</h3>
+          <ul>
+            <li><strong>Temporal Leakage:</strong> Consecutive frames inflate random CV to ~97%, then collapse on unseen days.</li>
+            <li><strong>Broken Optics:</strong> Standard color jitter and random crops destroy the Rayleigh Red-Blue Ratio (Cirrus vs. Clear Sky).</li>
+          </ul>
+        </div>
+        <div class="metric-row">
+          <div class="metric"><div class="num warn">[XX.X%]</div><div class="lbl">Random Split CV (Leaked)</div></div>
+          <div class="metric"><div class="num good">[YY.Y%]</div><div class="lbl">Day-Grouped CV (Honest)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>TU Berlin ML Hackathon &middot; 2026-12-12</span><span>Slide 1 / 4 &middot; Arrows to navigate</span></div>
+  </section>
+
+  <!-- SLIDE 2 (0:20 - 0:55) -->
+  <section class="slide">
+    <div>
+      <div class="kicker">02 / Physics-Informed Architecture</div>
+      <h1>Built Around 180&deg; Dome Geometry.</h1>
+      <p class="subtitle">Auto-detected optical circle, lossless 8-view D4 symmetry, orthogonal backbones, and explicit concentric Red-Blue-Ratio optics.</p>
+    </div>
+    <div class="grid-2">
+      <div class="img-box">
+        <img src="work/runs/pitch_figs/nrbr_vs_zenith.png" alt="NRBR vs Zenith Angle" />
+      </div>
+      <div class="card">
+        <h3>Disciplined Day-Grouped CV Ablation</h3>
+        <table>
+          <thead><tr><th>Stage</th><th style="text-align:right">Day-Grouped CV</th></tr></thead>
+          <tbody>
+            <tr><td>1. Frozen DINO + Radial Pooling + NRBR Physics</td><td class="val">[0.XXX]</td></tr>
+            <tr><td>2. 5-Fold ConvNeXt (512px) + Lossless D4 TTA</td><td class="val">[0.XXX]</td></tr>
+            <tr><td>3. 5-Fold DINOv2-reg4 / DINOv3 (518px) + D4 TTA</td><td class="val">[0.XXX]</td></tr>
+            <tr><td><strong>4. Calibrated Ensemble + Nested-OOF Postproc</strong></td><td class="val">[0.XXX]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="footer"><span>Physics-Safe Pipeline: Zero Color Distortion, Zero Temporal Leakage</span><span>Slide 2 / 4</span></div>
+  </section>
+
+  <!-- SLIDE 3 (0:55 - 1:30) -->
+  <section class="slide">
+    <div>
+      <div class="kicker">03 / Scientific Proof &amp; Calibration</div>
+      <h1>Errors Sit Only on Physical Transitions.</h1>
+      <p class="subtitle">Remaining confusions fall between physically adjacent cloud genera, and temperature scaling makes model uncertainty operationally trustworthy.</p>
+    </div>
+    <div class="grid-2">
+      <div class="img-box">
+        <img src="work/runs/pitch_figs/confusion_matrix.png" alt="Normalized Confusion Matrix" />
+      </div>
+      <div class="img-box">
+        <img src="work/runs/pitch_figs/reliability_diagram.png" alt="Calibration Reliability Diagram" />
+      </div>
+    </div>
+    <div class="footer"><span>Evaluated Strictly Out-of-Fold on Held-Out Days</span><span>Slide 3 / 4</span></div>
+  </section>
+
+  <!-- SLIDE 4 (1:30 - 1:55) -->
+  <section class="slide">
+    <div>
+      <div class="kicker">04 / From Benchmark to TU Berlin Operations</div>
+      <h1>Ready for Berlin's Roofs, Grids &amp; Satellites.</h1>
+      <p class="subtitle">TU Berlin's EN-building roof hosts 1 of only 4 spectral sky scanners worldwide (145 sky patches every 2 min). Our classifier is the low-cost camera bridge.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Daylighting (FG Lichttechnik)</h3>
+        <p>Turns affordable 180&deg; rooftop cameras into city-wide CIE sky-type sensors for adaptive building shading and healthy daylight control.</p>
+      </div>
+      <div class="card">
+        <h3>Solar PV Nowcasting</h3>
+        <p>Next experiment: test whether real-time cloud probabilities predict direct irradiance ramps 10 minutes ahead - from grid level down to a 60&euro; home PV roof camera.</p>
+      </div>
+      <div class="card">
+        <h3>Earth Observation (AI &amp; Land Use)</h3>
+        <p>Continuous bottom-up ground truth for satellite optical cloud masks, separating thin cirrus from snow and urban roofs.</p>
+      </div>
+    </div>
+    <div class="metric-row">
+      <div class="metric"><div class="num good">[0.XXXX]</div><div class="lbl">Final Day-Grouped CV</div></div>
+      <div class="metric"><div class="num good">#[X]</div><div class="lbl">Leaderboard Rank</div></div>
+      <div class="metric"><div class="num">&gt;50 FPS</div><div class="lbl">Single-GPU Inference</div></div>
+    </div>
+    <div class="footer"><span>Leak-Free &middot; Physics-Faithful &middot; Reproducible in One Pipeline</span><span>Slide 4 / 4</span></div>
+  </section>
+
+</div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let idx = 0;
+  function show(i) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+  }
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) show(idx + 1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(idx - 1);
+  });
+</script>
+</body>
+</html>

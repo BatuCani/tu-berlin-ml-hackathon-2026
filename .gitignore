@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+data/
+data_dummy/
+work/
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.ckpt
+*.npy
+tu-ml-hackathon-win-plan.html
