@@ -18,35 +18,46 @@ from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 from dataset import prepare_sky_images, read_manifest
 from metrics import compute_metric, fit_temperature
 
+plt.rcParams.update({
+    "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#cbd5e1",
+    "axes.titleweight": "bold", "axes.titlepad": 12, "text.color": "#142237",
+    "axes.labelcolor": "#34455e", "xtick.color": "#34455e", "ytick.color": "#34455e",
+    "axes.prop_cycle": plt.cycler(color=["#1565c0", "#c24438", "#008577", "#8345b5",
+                                         "#b26a00", "#0084ad", "#be3877"]),
+})
+
 
 def plot_nrbr_vs_zenith(paths: list[Path], y: np.ndarray, classes: list[str], out_path: Path) -> None:
     """Plot mean Normalized Red-Blue Ratio (NRBR) vs normalized zenith radius r/R per cloud class."""
     bins = np.linspace(0.0, 0.95, 16)
     centers = 0.5 * (bins[:-1] + bins[1:])
-    fig, ax = plt.subplots(figsize=(6.5, 4.0), dpi=300)
+    fig, ax = plt.subplots(figsize=(7.4, 4.3), dpi=300)
+    with Image.open(paths[0]) as image:
+        w, h = image.size
+    cy = (np.arange(h) + 0.5) / (h / 2.0) - 1.0
+    cx = (np.arange(w) + 0.5) / (w / 2.0) - 1.0
+    rings = np.digitize(np.hypot(cy[:, None], cx), bins) - 1
+    disk = rings < len(centers)
 
     for i, cls in enumerate(classes):
         curves = []
-        for idx in np.flatnonzero(y == i)[:80]:
+        for idx in np.flatnonzero(y == i):
             with Image.open(paths[idx]) as image:
-                arr = np.asarray(image, dtype=np.float32) / 255.0
-            h, w, _ = arr.shape
-            cy = (np.arange(h) + 0.5) / (h / 2.0) - 1.0
-            cx = (np.arange(w) + 0.5) / (w / 2.0) - 1.0
-            yy, xx = np.meshgrid(cy, cx, indexing="ij")
-            rr = np.hypot(xx, yy)
-            nrbr = (arr[:, :, 0] - arr[:, :, 2]) / (arr[:, :, 0] + arr[:, :, 2] + 1e-6)
-            ring_means = [float(nrbr[(rr >= bins[i]) & (rr < bins[i + 1])].mean()) for i in range(len(centers))]
-            curves.append(ring_means)
+                arr = np.asarray(image.convert("RGBA"))
+            active = disk & (arr[:, :, 3] > 0)
+            red, blue = arr[:, :, 0].astype(np.float32), arr[:, :, 2].astype(np.float32)
+            nrbr = (red - blue) / (red + blue + 1e-6)
+            ids = rings[active]
+            curves.append(np.bincount(ids, weights=nrbr[active]) / np.bincount(ids))
         if curves:
             mean_curve = np.mean(curves, axis=0)
-            ax.plot(centers * 90.0, mean_curve, linewidth=2.2, label=cls)
+            ax.plot(centers, mean_curve, linewidth=2.2, label=cls)
 
-    ax.set_xlabel("Zenith Angle (deg)")
+    ax.set_xlabel("Distance from zenith  (fraction of sky radius)")
     ax.set_ylabel("Mean NRBR = (R - B) / (R + B)")
-    ax.set_title("Radial Atmospheric Optics Signature by Cloud Class")
+    ax.set_title("Sky color from zenith to horizon")
     ax.grid(alpha=0.25)
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(frameon=False, fontsize=9, loc="center left", bbox_to_anchor=(1, 0.5))
     fig.tight_layout()
     fig.savefig(out_path)
     plt.close(fig)
@@ -56,35 +67,34 @@ def plot_confusion_matrix(y_true: np.ndarray, preds: np.ndarray, classes: list[s
     cm = confusion_matrix(y_true, preds, normalize="true")
     fig, ax = plt.subplots(figsize=(5.5, 5.0), dpi=300)
     disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=classes)
-    disp.plot(ax=ax, cmap="Blues", values_format=".2f", colorbar=False)
-    ax.set_title("Normalized Confusion Matrix (Day-Grouped OOF)")
-    plt.xticks(rotation=30, ha="right")
+    disp.plot(ax=ax, cmap="Blues", values_format=".0%", colorbar=False, im_kw={"vmin": 0, "vmax": 1})
+    ax.set_title("Predictions by true class · grouped OOF")
     fig.tight_layout()
     fig.savefig(out_path)
     plt.close(fig)
 
 
-def plot_reliability(y_true: np.ndarray, raw_logits: np.ndarray, out_path: Path) -> None:
-    temp = fit_temperature(y_true, raw_logits)
+def plot_reliability(y_true: np.ndarray, raw_logits: np.ndarray, folds: np.ndarray, out_path: Path) -> None:
+    calibrated = np.empty_like(raw_logits)
+    for fold in np.unique(folds):
+        held = folds == fold
+        calibrated[held] = raw_logits[held] / fit_temperature(y_true[~held], raw_logits[~held])
     fig, ax = plt.subplots(figsize=(5.0, 4.5), dpi=300)
     ax.plot([0, 1], [0, 1], "--", color="gray", label="Perfect calibration")
 
-    for label, logits in [("Before Temp Scaling", raw_logits), (f"After Temp Scaling (T={temp:.2f})", raw_logits / temp)]:
+    for label, logits in [("Original", raw_logits), ("Cross-fitted temperature", calibrated)]:
         probs = softmax(logits, axis=1)
         conf = probs.max(axis=1)
         acc = (probs.argmax(axis=1) == y_true).astype(float)
-        bins = np.linspace(0.0, 1.0, 9)
-        xs, ys = [], []
-        for i in range(len(bins) - 1):
-            m = (conf >= bins[i]) & (conf < bins[i + 1])
-            if m.sum() > 0:
-                xs.append(conf[m].mean())
-                ys.append(acc[m].mean())
+        # Equal-count bins keep single low-confidence samples from dominating the curve.
+        bins = np.array_split(conf.argsort(), min(10, len(conf)))
+        xs = [conf[idx].mean() for idx in bins]
+        ys = [acc[idx].mean() for idx in bins]
         ax.plot(xs, ys, marker="o", linewidth=2.0, label=label)
 
-    ax.set_xlabel("Predicted Confidence")
+    ax.set_xlabel("Mean confidence per equal-count bin")
     ax.set_ylabel("Empirical Accuracy")
-    ax.set_title("Reliability Diagram (Day-Grouped OOF)")
+    ax.set_title("Confidence vs. accuracy · grouped OOF")
     ax.grid(alpha=0.25)
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
@@ -140,10 +150,12 @@ def main() -> None:
         score = compute_metric(y, oof_logits, cfg["metric"])
         print(f"[pitch_figs] OOF {cfg['metric']}={score:.4f}")
         plot_confusion_matrix(y, preds, classes, fig_dir / "confusion_matrix.png")
-        plot_reliability(y, oof_logits, fig_dir / "reliability_diagram.png")
+        plot_reliability(y, oof_logits, folds_df.fold.to_numpy(), fig_dir / "reliability_diagram.png")
         test_df = read_manifest(dcfg["test_csv"], dcfg)
         paths, _ = prepare_sky_images(cfg, folds_df, test_df, cfg["train"]["img_size"])
-        plot_nrbr_vs_zenith(paths, y, classes, fig_dir / "nrbr_vs_zenith.png")
+        names = Path(dcfg["image_dir"]) / "classes.json"
+        legend = [f"{i}  {name}" for i, name in enumerate(json.loads(names.read_text()))] if names.exists() else classes
+        plot_nrbr_vs_zenith(paths, y, legend, fig_dir / "nrbr_vs_zenith.png")
         plot_failures(paths, y, oof_logits, classes, fig_dir / "failure_gallery.png")
         print(f"[pitch_figs] saved 300-DPI figures in {fig_dir}")
 

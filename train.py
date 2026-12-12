@@ -7,6 +7,7 @@ import json
 import math
 import random
 from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
@@ -19,7 +20,7 @@ from torch.utils.data import DataLoader
 
 from dataset import SkyCloudDataset, load_labeled_folds, prepare_sky_images, read_manifest
 from fisheye import apply_d4_view
-from metrics import compute_metric, is_higher_better
+from metrics import compute_metric
 
 
 def seed_everything(seed: int) -> None:
@@ -45,7 +46,7 @@ class SkyClassifier(nn.Module):
 
     def __init__(self, model_name: str, num_classes: int, pretrained: bool, img_size: int) -> None:
         super().__init__()
-        kwargs = {"pretrained": pretrained, "num_classes": 0, "global_pool": ""}
+        kwargs = {"pretrained": pretrained, "num_classes": 0}
         try:
             self.backbone = timm.create_model(model_name, img_size=img_size, **kwargs)
         except TypeError:
@@ -86,7 +87,7 @@ def predict_with_tta(
         logits_sum = None
         for v in range(tta_views):
             xv = apply_d4_view(xb, v) if v > 0 else xb
-            if channels_last and device.type == "cuda":
+            if channels_last:
                 xv = xv.to(memory_format=torch.channels_last)
             with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
                 out = model(xv)
@@ -117,6 +118,11 @@ def load_pseudo_labels(
     if (labels < 0).any():
         raise ValueError("Pseudo-label CSV contains unknown class labels")
     return indices, labels
+
+
+def macro_f1_weights(labels: np.ndarray) -> np.ndarray:
+    weights = 1 / np.sqrt(np.bincount(labels)[labels])
+    return (weights / weights.mean()).astype(np.float32)
 
 
 def main() -> None:
@@ -152,6 +158,7 @@ def main() -> None:
 
     seed_everything(int(cfg["seed"]))
     device = select_device()
+    print(f"[{run_name}] device={device} model={model_name} size={img_size} batch={batch_size}")
     out_dir = Path(cfg["output_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -168,13 +175,15 @@ def main() -> None:
     oof_logits = np.zeros((len(train_df), n_classes), dtype=np.float32)
     test_logits = np.zeros((len(test_df), n_classes), dtype=np.float32)
 
-    test_ds = SkyCloudDataset(test_paths, labels=None, img_size=img_size, task=cfg["task"], is_train=False)
+    pretrained_cfg = timm.get_pretrained_cfg(model_name)
+    normalization = {"mean": pretrained_cfg.mean, "std": pretrained_cfg.std}
+    test_ds = SkyCloudDataset(test_paths, labels=None, img_size=img_size, task=cfg["task"],
+                              is_train=False, **normalization)
     test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=0)
     pseudo_paths = [test_paths[i] for i in pseudo_indices]
 
-    higher = is_higher_better(cfg["metric"])
     use_bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
-    channels_last = bool(tcfg.get("channels_last", False)) and device.type == "cuda"
+    channels_last = bool(tcfg.get("channels_last", False)) and device.type in {"cuda", "mps"}
 
     for fold in active_folds:
         tr_mask = train_df["fold"].values != fold
@@ -182,6 +191,8 @@ def main() -> None:
 
         tr_labels = y[tr_mask]
         tr_weights = np.ones(len(tr_labels) + len(pseudo_paths), dtype=np.float32)
+        if cfg["metric"] == "macro_f1" and cfg["task"] == "multiclass":
+            tr_weights[:len(tr_labels)] = macro_f1_weights(tr_labels)
         if pseudo_paths:
             tr_weights[len(tr_labels):] = args.pseudo_weight
             tr_labels = np.concatenate([tr_labels, pseudo_labels])
@@ -194,6 +205,7 @@ def main() -> None:
             use_d4_aug=bool(tcfg["use_d4_aug"]),
             exposure_jitter=float(tcfg["exposure_jitter"]),
             weights=tr_weights,
+            **normalization,
         )
         va_ds = SkyCloudDataset(
             [train_paths[i] for i in np.where(va_mask)[0]],
@@ -201,8 +213,9 @@ def main() -> None:
             img_size=img_size,
             task=cfg["task"],
             is_train=False,
+            **normalization,
         )
-        num_workers = int(tcfg["num_workers"]) if device.type == "cuda" else 0
+        num_workers = int(tcfg["num_workers"]) if device.type != "cpu" else 0
         tr_loader = DataLoader(
             tr_ds,
             batch_size=batch_size,
@@ -211,7 +224,8 @@ def main() -> None:
             pin_memory=(device.type == "cuda"),
             persistent_workers=(num_workers > 0),
         )
-        va_loader = DataLoader(va_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers)
+        va_loader = DataLoader(va_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers,
+                               persistent_workers=(num_workers > 0))
 
         model = SkyClassifier(model_name, num_classes=n_classes, pretrained=pretrained, img_size=img_size).to(device)
         if channels_last:
@@ -241,14 +255,13 @@ def main() -> None:
             ls = 0.0 if cfg["metric"] == "logloss" else float(tcfg["label_smoothing"])
             criterion = nn.CrossEntropyLoss(label_smoothing=ls, reduction="none")
 
-        best_score = -1e9 if higher else 1e9
-        best_state = None
         mixup_alpha = float(tcfg.get("mixup_alpha", 0.0))
         cooldown_epoch = int(epochs * (1.0 - float(tcfg.get("mixup_cooldown_frac", 0.2))))
         accumulation_size = batch_size * args.grad_accum
 
         optimizer.zero_grad(set_to_none=True)
         for epoch in range(epochs):
+            start = perf_counter()
             model.train()
             for step, (xb, yb, weights) in enumerate(tr_loader, start=1):
                 xb = xb.to(device, non_blocking=True)
@@ -282,23 +295,22 @@ def main() -> None:
                         ema.update(model)
                     optimizer.zero_grad(set_to_none=True)
 
+            if device.type == "mps":
+                torch.mps.synchronize()
+            trained = perf_counter()
             eval_model = ema.module if ema is not None else model
             va_logits = predict_with_tta(eval_model, va_loader, device, tta_views=1, channels_last=channels_last)
             score = compute_metric(y[va_mask], va_logits, cfg["metric"])
-            improved = (score > best_score) if higher else (score < best_score)
-            if improved:
-                best_score = score
-                best_state = {k: v.detach().cpu().clone() for k, v in eval_model.state_dict().items()}
-            print(f"[{run_name}] fold={fold} epoch={epoch+1}/{epochs} val_{cfg['metric']}={score:.4f} best={best_score:.4f}")
+            print(f"[{run_name}] fold={fold} epoch={epoch+1}/{epochs} val_{cfg['metric']}={score:.4f} "
+                  f"train={trained-start:.2f}s total={perf_counter()-start:.2f}s")
 
-        # Reload best weights for final TTA inference on val & test
-        assert best_state is not None
-        eval_model = ema.module if ema is not None else model
-        eval_model.load_state_dict(best_state)
+        # A fixed final epoch keeps held-out labels out of checkpoint selection.
         tta_views = int(tcfg["tta_views"])
+        start = perf_counter()
         oof_logits[va_mask] = predict_with_tta(eval_model, va_loader, device, tta_views=tta_views, channels_last=channels_last)
         test_logits += predict_with_tta(eval_model, test_loader, device, tta_views=tta_views, channels_last=channels_last) / len(active_folds)
-        torch.save(best_state, out_dir / f"{run_name}_fold{fold}.pt")
+        torch.save({k: v.cpu() for k, v in eval_model.state_dict().items()}, out_dir / f"{run_name}_fold{fold}.pt")
+        print(f"[{run_name}] fold={fold} tta={tta_views} inference_and_save={perf_counter()-start:.2f}s")
 
     if len(active_folds) == len(all_folds):
         full_score = compute_metric(y, oof_logits, cfg["metric"])

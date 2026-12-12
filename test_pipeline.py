@@ -7,12 +7,26 @@ import pandas as pd
 from PIL import Image
 
 from dataset import write_submission
-from ensemble_submit import smooth_logits
+from ensemble_submit import cross_fit_pairs, smooth_logits
 from fisheye import global_hdr_p99, sky_rgb
-from train import load_pseudo_labels
+from train import load_pseudo_labels, macro_f1_weights
 
 
 class PipelineTests(TestCase):
+    def test_rare_class_weight_preserves_mean_loss_scale(self):
+        weights = macro_f1_weights(np.array([0, 0, 0, 0, 2]))
+        np.testing.assert_allclose(weights, np.array([1, 1, 1, 1, 2]) * 5 / 6)
+
+    def test_bias_training_excludes_both_folds_and_preserves_row_order(self):
+        folds = np.array([1, 2, 0, 1, 0, 2])
+        values = np.arange(len(folds))
+
+        def predict(train, held):
+            return np.column_stack([values[held], np.full(held.sum(), values[train].mean())])
+
+        scores = cross_fit_pairs(folds, 2, predict)
+        np.testing.assert_array_equal(scores[0], [[0, 3], [1, 1.5], [3, 3], [5, 1.5]])
+
     def test_pooled_hdr_percentile_excludes_rgb(self):
         with TemporaryDirectory() as tmp:
             rgb = Image.new("RGB", (20, 20), (12, 34, 56))

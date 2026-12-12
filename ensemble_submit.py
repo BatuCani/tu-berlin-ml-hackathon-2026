@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Callable
 from itertools import combinations
 from pathlib import Path
 
@@ -28,17 +29,26 @@ from metrics import (
 )
 
 
-def inner_probe_logits(features: np.ndarray, y: np.ndarray, fold_ids: np.ndarray) -> dict[int, np.ndarray]:
+def cross_fit_pairs(
+    fold_ids: np.ndarray, n_classes: int, predict: Callable[[np.ndarray, np.ndarray], np.ndarray]
+) -> dict[int, np.ndarray]:
     """Cross-fit each outer training set, sharing fits that exclude the same pair of folds."""
     folds = np.unique(fold_ids)
-    logits = {f: np.empty((len(y), len(np.unique(y))), dtype=np.float32) for f in folds}
+    logits = {f: np.empty((len(fold_ids), n_classes), dtype=np.float32) for f in folds}
     for a, b in combinations(folds, 2):
         va, vb = fold_ids == a, fold_ids == b
-        train = ~(va | vb)
-        probe = fit_probe(features[train], y[train])
-        logits[a][vb] = probe.decision_function(features[vb])
-        logits[b][va] = probe.decision_function(features[va])
+        held = va | vb
+        scores = predict(~held, held)
+        logits[a][vb] = scores[vb[held]]
+        logits[b][va] = scores[va[held]]
     return {f: logits[f][fold_ids != f] for f in folds}
+
+
+def inner_probe_logits(features: np.ndarray, y: np.ndarray, fold_ids: np.ndarray) -> dict[int, np.ndarray]:
+    def predict(train, held):
+        return fit_probe(features[train], y[train]).decision_function(features[held])
+
+    return cross_fit_pairs(fold_ids, len(np.unique(y)), predict)
 
 
 def calibrated_blend(logits: list[np.ndarray], weights: np.ndarray, temps: list[float]) -> np.ndarray:
@@ -220,9 +230,19 @@ def main() -> None:
     thresholds = None
 
     if metric == "macro_f1" and task == "multiclass":
+        if args.stacker_physics and not args.temporal_col:
+            # Ordinary OOF blends on other folds have already seen the outer labels.
+            def predict_inner(train, held):
+                blend, stack, _, _ = fit_level2(
+                    y[train], [x[train] for x in oofs], [x[held] for x in oofs], metric,
+                    (physics[train], physics[held]) if use_stacker else None,
+                )
+                return stack if use_stacker else blend
+
+            bias_train = cross_fit_pairs(fold_ids, len(classes), predict_inner)
         for f in folds:
             tr, va = fold_ids != f, fold_ids == f
-            b = fit_macro_f1_biases(y[tr], bias_train[f] if inner else blend_oof[tr])
+            b = fit_macro_f1_biases(y[tr], bias_train[f] if bias_train else blend_oof[tr])
             nested_preds_oof[va] = blend_oof[va] + b[None, :]
         nested_score = compute_metric(y, nested_preds_oof, metric)
         print(f"[postproc] macro_f1 nested_OOF={nested_score:.12f} vs raw_blend={blend_score:.12f}")
