@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 from PIL import Image
 
-IMAGENET_MEAN_U8 = np.array([124, 116, 104], dtype=np.uint8)
+IMAGENET_MEAN_U8 = (124, 116, 104)
 HDR_MODES = {"I;16", "I;16L", "I;16B", "I;16N", "I", "F"}
 
 
@@ -47,6 +47,10 @@ def global_hdr_p99(paths: list[Path]) -> float | None:
 
 
 def sky_rgb(im: Image.Image, hdr_p99: float | None) -> Image.Image:
+    if im.mode == "RGBA":
+        rgb = Image.new("RGB", im.size, IMAGENET_MEAN_U8)
+        rgb.paste(im, mask=im.getchannel("A"))
+        return rgb
     if im.mode not in HDR_MODES:
         return im.convert("RGB")
     if hdr_p99 is None:
@@ -70,6 +74,11 @@ def detect_fisheye_circle(
     hdr_p99: float | None = None,
 ) -> FisheyeCircle:
     """Estimate active circular FOV (cx, cy, R) from pixel-wise 99th percentile across images."""
+    with Image.open(image_paths[0]) as im:
+        if im.mode == "RGBA":
+            left, top, right, bottom = im.getchannel("A").getbbox()
+            return FisheyeCircle((left + right - 1) / 2, (top + bottom - 1) / 2,
+                                 min(right - left, bottom - top) / 2)
     rng = np.random.default_rng(42)
     chosen = image_paths if len(image_paths) <= sample_size else list(rng.choice(image_paths, sample_size, replace=False))
 
@@ -104,6 +113,8 @@ def crop_and_mask_fisheye(
     hdr_p99: float | None = None,
 ) -> Image.Image:
     """Tight-crop circular FOV to square and fill pixels outside r > R*radius_scale."""
+    if img.mode == "RGBA" and radius_scale == 1:
+        return sky_rgb(img, hdr_p99).resize((out_size, out_size), Image.Resampling.BICUBIC)
     arr = np.asarray(sky_rgb(img, hdr_p99))
     h, w, _ = arr.shape
     r = int(round(circle.radius))
@@ -172,10 +183,18 @@ def extract_sky_physics_features(img: Image.Image) -> np.ndarray:
         + np.roll(lum, -1, axis=1)
     )
 
-    rings = [(0.0, 0.35), (0.35, 0.65), (0.65, 0.95)]
+    rgba = img.mode == "RGBA"
+    disk = np.asarray(img.getchannel("A")) > 0 if rgba else rr <= 0.95
+    if rgba:
+        # Do not let invisible neighbors contribute to Laplacian energy.
+        interior = disk.copy()
+        for axis in (0, 1):
+            interior &= np.roll(disk, 1, axis) & np.roll(disk, -1, axis)
+        lap[~interior] = 0
+    rings = [(0.0, 0.35), (0.35, 0.65), (0.65, np.inf if rgba else 0.95)]
     feats: list[float] = []
     for r_lo, r_hi in rings:
-        m = (rr >= r_lo) & (rr < r_hi)
+        m = disk & (rr >= r_lo) & (rr < r_hi)
         if not np.any(m):
             feats.extend([0.0] * 10)
             continue
@@ -193,7 +212,6 @@ def extract_sky_physics_features(img: Image.Image) -> np.ndarray:
         ])
 
     # Global sun-saturated pixel fraction & zenith-to-horizon NRBR gradient
-    disk = rr <= 0.95
     sun_frac = float(np.mean(lum[disk] > 0.95)) if np.any(disk) else 0.0
     zenith_horizon_nrbr_diff = feats[0] - feats[20]
     feats.extend([sun_frac, zenith_horizon_nrbr_diff])
@@ -204,7 +222,7 @@ def sky_physics_matrix(paths: list[Path], hdr_p99: float | None = None) -> np.nd
     features = []
     for path in paths:
         with Image.open(path) as im:
-            features.append(extract_sky_physics_features(sky_rgb(im, hdr_p99)))
+            features.append(extract_sky_physics_features(im if im.mode == "RGBA" else sky_rgb(im, hdr_p99)))
     return np.stack(features)
 
 

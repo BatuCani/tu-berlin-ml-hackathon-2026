@@ -18,7 +18,7 @@ def compute_metric(y_true: np.ndarray, logits_or_probs: np.ndarray, metric: str,
     probs = logits_or_probs if is_probs else softmax(logits_or_probs, axis=1)
     preds = np.argmax(probs, axis=1)
     if metric == "macro_f1":
-        return float(f1_score(y_true, preds, average="macro", zero_division=0))
+        return float(f1_score(y_true, preds, labels=range(probs.shape[1]), average="macro", zero_division=0))
     if metric == "balanced_acc":
         return float(balanced_accuracy_score(y_true, preds))
     if metric == "accuracy":
@@ -85,7 +85,7 @@ def fit_macro_f1_biases(
     biases = np.zeros(n_classes, dtype=np.float64)
     grid = np.linspace(-1.0, 1.0, 21)
 
-    best_score = f1_score(y_true, np.argmax(logits, axis=1), average="macro", zero_division=0)
+    best_score = f1_score(y_true, np.argmax(logits, axis=1), labels=range(n_classes), average="macro", zero_division=0)
     for _ in range(n_passes):
         for c in range(n_classes):
             base_b = biases[c]
@@ -93,7 +93,7 @@ def fit_macro_f1_biases(
             for cand in grid:
                 biases[c] = cand
                 preds = np.argmax(logits + biases[None, :], axis=1)
-                score = f1_score(y_true, preds, average="macro", zero_division=0)
+                score = f1_score(y_true, preds, labels=range(n_classes), average="macro", zero_division=0)
                 if score > best_score + 1e-6:
                     best_score = score
                     best_b = cand

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +14,7 @@ from scipy.special import expit, softmax
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
+from baseline_dinov2 import fit_probe
 from dataset import prepare_sky_images, read_manifest, write_submission
 from fisheye import sky_physics_matrix
 from metrics import (
@@ -26,6 +28,23 @@ from metrics import (
 )
 
 
+def inner_probe_logits(features: np.ndarray, y: np.ndarray, fold_ids: np.ndarray) -> dict[int, np.ndarray]:
+    """Cross-fit each outer training set, sharing fits that exclude the same pair of folds."""
+    folds = np.unique(fold_ids)
+    logits = {f: np.empty((len(y), len(np.unique(y))), dtype=np.float32) for f in folds}
+    for a, b in combinations(folds, 2):
+        va, vb = fold_ids == a, fold_ids == b
+        train = ~(va | vb)
+        probe = fit_probe(features[train], y[train])
+        logits[a][vb] = probe.decision_function(features[vb])
+        logits[b][va] = probe.decision_function(features[va])
+    return {f: logits[f][fold_ids != f] for f in folds}
+
+
+def calibrated_blend(logits: list[np.ndarray], weights: np.ndarray, temps: list[float]) -> np.ndarray:
+    return sum(w * (x / t) for w, x, t in zip(weights, logits, temps))
+
+
 def fit_level2(
     y: np.ndarray,
     oofs: list[np.ndarray],
@@ -35,12 +54,12 @@ def fit_level2(
 ) -> tuple[np.ndarray, np.ndarray | None, np.ndarray, list[float]]:
     temps = [fit_temperature(y, x) if y.ndim == 1 else 1.0 for x in oofs]
     train = [x / t for x, t in zip(oofs, temps)]
-    predict = [x / t for x, t in zip(targets, temps)]
     weights = optimize_ensemble_weights(y, train, metric)
-    blend = sum(w * x for w, x in zip(weights, predict))
+    blend = calibrated_blend(targets, weights, temps)
     stacked = None
     if physics is not None:
         train_phys, predict_phys = physics
+        predict = [x / t for x, t in zip(targets, temps)]
         scaler = StandardScaler().fit(train_phys)
         x = np.column_stack([*train, scaler.transform(train_phys)])
         xt = np.column_stack([*predict, scaler.transform(predict_phys)])
@@ -82,6 +101,7 @@ def main() -> None:
     parser.add_argument("--save-pseudo", type=Path)
     parser.add_argument("--pseudo-conf", type=float, default=0.95)
     parser.add_argument("--stacker-physics", action="store_true")
+    parser.add_argument("--nested-probes", action="store_true", help="Refit frozen probes inside each Macro-F1 blend fold")
     parser.add_argument("--temporal-col", help="ISO timestamp or numeric minutes in both manifests")
     parser.add_argument("--temporal-sigma-min", type=float, help="OOF candidate in minutes (default: try 2, 5, 10, 20)")
     args = parser.parse_args()
@@ -128,6 +148,14 @@ def main() -> None:
     fold_ids = folds_df["fold"].to_numpy()
     folds = np.unique(fold_ids)
     direction = 1 if is_higher_better(metric) else -1
+    inner = []
+    bias_train = {}
+    if args.nested_probes:
+        if metric != "macro_f1" or task != "multiclass" or args.stacker_physics or args.temporal_col:
+            parser.error("--nested-probes requires a plain multiclass Macro-F1 blend")
+        for name in run_names:
+            features = np.load(out_dir / f"features_{name}.npy")
+            inner.append(inner_probe_logits(features, y, fold_ids))
     if args.stacker_physics:
         train_paths, test_paths = prepare_sky_images(cfg, folds_df, test_df, cfg["train"]["img_size"])
         physics = sky_physics_matrix(train_paths)
@@ -137,10 +165,13 @@ def main() -> None:
     blend_oof = np.empty(oofs[0].shape, dtype=float)
     for f in folds:
         tr, va = fold_ids != f, fold_ids == f
-        blend_oof[va], stacked, _, _ = fit_level2(
-            y[tr], [x[tr] for x in oofs], [x[va] for x in oofs], metric,
+        train = [x[f] for x in inner] if inner else [x[tr] for x in oofs]
+        blend_oof[va], stacked, weights, temps = fit_level2(
+            y[tr], train, [x[va] for x in oofs], metric,
             (physics[tr], physics[va]) if args.stacker_physics else None,
         )
+        if inner:
+            bias_train[f] = calibrated_blend(train, weights, temps)
         if args.stacker_physics:
             stacked_oof[va] = stacked
 
@@ -182,12 +213,13 @@ def main() -> None:
     if metric == "macro_f1" and task == "multiclass":
         for f in folds:
             tr, va = fold_ids != f, fold_ids == f
-            b = fit_macro_f1_biases(y[tr], blend_oof[tr])
+            b = fit_macro_f1_biases(y[tr], bias_train[f] if inner else blend_oof[tr])
             nested_preds_oof[va] = blend_oof[va] + b[None, :]
         nested_score = compute_metric(y, nested_preds_oof, metric)
-        print(f"[postproc] macro_f1 nested_OOF={nested_score:.4f} vs raw_blend={blend_score:.4f}")
+        print(f"[postproc] macro_f1 nested_OOF={nested_score:.12f} vs raw_blend={blend_score:.12f}")
         if nested_score > blend_score + 1e-4:
-            biases = fit_macro_f1_biases(y, blend_oof)
+            full = calibrated_blend(oofs, weights, temps) if inner else blend_oof
+            biases = fit_macro_f1_biases(y, full)
             final_test_logits = blend_test + biases[None, :]
             blend_oof = nested_preds_oof
             print(f"[postproc] KEPT macro_f1 biases={np.round(biases, 3).tolist()}")
@@ -200,7 +232,7 @@ def main() -> None:
             tau, log_prior = fit_balanced_acc_tau(y[tr], blend_oof[tr])
             nested_preds_oof[va] = blend_oof[va] - tau * log_prior[None, :]
         nested_score = compute_metric(y, nested_preds_oof, metric)
-        print(f"[postproc] balanced_acc nested_OOF={nested_score:.4f} vs raw_blend={blend_score:.4f}")
+        print(f"[postproc] balanced_acc nested_OOF={nested_score:.12f} vs raw_blend={blend_score:.12f}")
         if nested_score > blend_score + 1e-4:
             tau, log_prior = fit_balanced_acc_tau(y, blend_oof)
             final_test_logits = blend_test - tau * log_prior[None, :]

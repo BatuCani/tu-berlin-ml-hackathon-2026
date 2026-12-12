@@ -1,18 +1,20 @@
 # TU Berlin ML Hackathon (2026-12-12) - Sky-Camera Cloud Classification Config
-# Edit paths, task, metric, and model once challenge rules drop at 13:00.
+# Run prepare_real_data.py after unpacking the portal dataset.
 
 seed: 42
 task: multiclass          # multiclass | multilabel
 metric: macro_f1          # macro_f1 | balanced_acc | logloss | accuracy | multilabel_f1
 
 data:
-  train_csv: data_dummy/train.csv
-  test_csv: data_dummy/test.csv     # live: combined public validation + final test in portal row order
-  image_dir: data_dummy/images
+  train_csv: work/train.csv
+  folds_csv: folds_locked.csv
+  test_csv: work/test.csv     # live: combined public validation + final test in portal row order
+  image_dir: data
   id_col: image_id
   path_col: filepath
   label_col: label        # portal class IDs 0..6 as mapped in README; multilabel: column names
-  group_col: date         # calendar date or time-block ID (NEVER random split!)
+  prediction_col: prediction
+  group_col: day_cluster  # visual episode proxy, dates are withheld
   n_splits: 5
   cache_dir: work/cache_cropped
 

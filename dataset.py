@@ -13,7 +13,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from torch.utils.data import Dataset
 from torchvision.transforms import functional as TF
 
-from fisheye import FisheyeCircle, apply_d4_view, crop_and_mask_fisheye, detect_fisheye_circle, global_hdr_p99
+from fisheye import FisheyeCircle, apply_d4_view, crop_and_mask_fisheye, detect_fisheye_circle, global_hdr_p99, sky_rgb
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
 IMAGENET_STD = (0.229, 0.224, 0.225)
@@ -29,10 +29,12 @@ def write_submission(sub: pd.DataFrame, test: pd.DataFrame, cfg: dict, path: Pat
     if not ids.equals(test[data["id_col"]]) or ids.eq("").any() or not ids.is_unique or sub.isna().any().any():
         raise ValueError("Invalid submission IDs, order or missing values")
     if cfg["metric"] == "macro_f1":
-        labels = sub[data["label_col"]]
+        label = data["label_col"]
+        labels = sub[label]
         if not labels.astype(str).isin([str(i) for i in range(7)]).all():
             raise ValueError("Portal labels must be integers 0..6")
-        sub[data["label_col"]] = labels.astype(int)
+        sub = sub[[data["id_col"], label]].astype({label: int})
+        sub = sub.rename(columns={label: data.get("prediction_col", label)})
     csv = sub.to_csv(index=False).encode("utf-8")
     if len(csv) >= 48 * 1024:
         raise ValueError("Submission must be smaller than 48 KiB")
@@ -77,10 +79,16 @@ def load_labeled_folds(cfg: dict) -> tuple[pd.DataFrame, list[str], np.ndarray]:
         y = pd.Index(classes).get_indexer(df[label].astype(str))
 
     path = Path(cfg["output_dir"]) / "folds.csv"
+    if "folds_csv" in data:
+        source = Path(data["folds_csv"])
+        if path.exists() and path.read_bytes() != source.read_bytes():
+            raise ValueError(f"{path} differs from {source}. Run prepare_real_data.py.")
+        if not path.exists():
+            path.write_bytes(source.read_bytes())
     if path.exists():
         locked = read_manifest(path, data)
         if not df.equals(locked[df.columns]):
-            raise ValueError(f"{path} does not match data.train_csv. Regenerate folds with eda.py.")
+            raise ValueError(f"{path} does not match data.train_csv. Check the split before continuing.")
         df["fold"] = locked["fold"]
     else:
         df = make_grouped_folds(df, label, data["group_col"], data["n_splits"], cfg["seed"])
@@ -123,6 +131,9 @@ def prepare_sky_images(
     root = Path(data["image_dir"])
     train = [root / p for p in train_df[data["path_col"]]]
     test = [root / p for p in test_df[data["path_col"]]]
+    with Image.open(train[0]) as im:
+        if im.mode == "RGBA" and cfg["fisheye"]["fov_radius_scale"] == 1:
+            return train, test
     paths, _ = prepare_cropped_cache(
         train + test, Path(data["cache_dir"]), img_size,
         radius_scale=cfg["fisheye"]["fov_radius_scale"],
@@ -145,10 +156,14 @@ class SkyCloudDataset(Dataset):
         use_d4_aug: bool = True,
         exposure_jitter: float = 0.06,
         weights: np.ndarray | None = None,
+        mean: tuple[float, ...] = IMAGENET_MEAN,
+        std: tuple[float, ...] = IMAGENET_STD,
     ) -> None:
         self.image_paths = image_paths
         self.labels = labels
         self.weights = weights
+        self.mean = mean
+        self.std = std
         self.img_size = img_size
         self.task = task
         self.is_train = is_train
@@ -160,7 +175,7 @@ class SkyCloudDataset(Dataset):
 
     def __getitem__(self, idx: int) -> tuple[torch.Tensor, ...]:
         with Image.open(self.image_paths[idx]) as im:
-            img = im.convert("RGB")
+            img = sky_rgb(im, None)
             if img.size != (self.img_size, self.img_size):
                 img = img.resize((self.img_size, self.img_size), Image.Resampling.BICUBIC)
 
@@ -174,7 +189,7 @@ class SkyCloudDataset(Dataset):
         if self.is_train and self.use_d4_aug:
             view_idx = int(np.random.randint(0, 8))
             x = apply_d4_view(x, view_idx)
-        x = TF.normalize(x, mean=IMAGENET_MEAN, std=IMAGENET_STD)
+        x = TF.normalize(x, mean=self.mean, std=self.std)
 
         if self.labels is None:
             return x, torch.tensor(-1, dtype=torch.long)
