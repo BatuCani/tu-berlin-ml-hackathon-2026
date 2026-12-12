@@ -17,7 +17,7 @@ import yaml
 from timm.utils import ModelEmaV2
 from torch.utils.data import DataLoader
 
-from dataset import SkyCloudDataset, make_grouped_folds, prepare_cropped_cache
+from dataset import SkyCloudDataset, load_labeled_folds, prepare_sky_images, read_manifest
 from fisheye import apply_d4_view
 from metrics import compute_metric, is_higher_better
 
@@ -95,6 +95,30 @@ def predict_with_tta(
     return np.concatenate(preds, axis=0)
 
 
+def load_pseudo_labels(
+    path: Path | None, data: dict, train: pd.DataFrame, test: pd.DataFrame, classes: list[str]
+) -> tuple[np.ndarray, np.ndarray]:
+    if path is None:
+        return np.empty(0, dtype=np.intp), np.empty(0, dtype=np.int64)
+
+    id_col, label, source = data["id_col"], data["label_col"], data["path_col"]
+    pseudo = read_manifest(path, data)
+    ids = pseudo[id_col]
+    if ids.eq("").any() or ids.duplicated().any() or ids.isin(train[id_col]).any():
+        raise ValueError("Pseudo-label IDs must be unique, nonempty and disjoint from training IDs")
+    indices = pd.Index(test[id_col]).get_indexer(ids)
+    if (indices < 0).any():
+        raise ValueError("Pseudo-label IDs must exist in data.test_csv")
+    root = Path(data["image_dir"])
+    labeled = {(root / p).resolve() for p in train[source]}
+    if any((root / p).resolve() in labeled for p in test.iloc[indices][source]):
+        raise ValueError("Pseudo-label paths overlap labeled training paths")
+    labels = pd.Index(classes).get_indexer(pseudo[label].astype(str))
+    if (labels < 0).any():
+        raise ValueError("Pseudo-label CSV contains unknown class labels")
+    return indices, labels
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("config.yaml"))
@@ -103,17 +127,27 @@ def main() -> None:
     parser.add_argument("--img-size", type=int, default=None)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--folds", type=str, default=None, help="Comma-separated fold indices, e.g. 0 or 0,1,2")
+    parser.add_argument("--pseudo-csv", type=Path, help="Multiclass pseudo-labels for images in data.test_csv")
+    parser.add_argument("--pseudo-weight", type=float, default=0.5, help="Loss weight per pseudo-labeled image")
+    parser.add_argument("--grad-accum", type=int, default=1, help="Batches per optimizer update")
     parser.add_argument("--no-pretrained", action="store_true", help="Offline dummy smoke-test mode")
     args = parser.parse_args()
+    if not 0.0 <= args.pseudo_weight <= 1.0:
+        parser.error("--pseudo-weight must be between 0 and 1")
+    if args.grad_accum < 1:
+        parser.error("--grad-accum must be at least 1")
 
     cfg = yaml.safe_load(args.config.read_text())
     tcfg = cfg["train"]
     dcfg = cfg["data"]
+    if args.pseudo_csv is not None and cfg["task"] == "multilabel":
+        parser.error("--pseudo-csv requires a multiclass task")
 
     run_name = args.run_name or tcfg["run_name"]
     model_name = args.model_name or tcfg["model_name"]
     img_size = args.img_size or int(tcfg["img_size"])
     epochs = args.epochs or int(tcfg["epochs"])
+    batch_size = int(tcfg["batch_size"])
     pretrained = False if args.no_pretrained else bool(tcfg["pretrained"])
 
     seed_everything(int(cfg["seed"]))
@@ -121,49 +155,12 @@ def main() -> None:
     out_dir = Path(cfg["output_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    train_df = pd.read_csv(dcfg["train_csv"])
-    test_df = pd.read_csv(dcfg["test_csv"])
-    img_root = Path(dcfg["image_dir"])
-
-    label_col = dcfg["label_col"]
-    if cfg["task"] == "multilabel":
-        classes = label_col if isinstance(label_col, list) else [c.strip() for c in label_col.split(",")]
-        y = train_df[classes].values.astype(np.float32)
-    else:
-        classes = sorted(train_df[label_col].astype(str).unique().tolist())
-        cls_to_idx = {c: i for i, c in enumerate(classes)}
-        y = train_df[label_col].astype(str).map(cls_to_idx).values
-
-    folds_path = out_dir / "folds.csv"
-    if folds_path.exists():
-        train_df = pd.read_csv(folds_path)
-    else:
-        train_df = make_grouped_folds(
-            train_df,
-            label_col=classes if cfg["task"] == "multilabel" else label_col,
-            group_col=dcfg["group_col"],
-            n_splits=int(dcfg["n_splits"]),
-            seed=int(cfg["seed"]),
-        )
-        train_df.to_csv(folds_path, index=False)
+    train_df, classes, y = load_labeled_folds(cfg)
+    test_df = read_manifest(dcfg["test_csv"], dcfg)
     (out_dir / "classes.json").write_text(json.dumps(classes, indent=2))
 
-    cache_dir = Path(dcfg["cache_dir"])
-    train_paths, circle = prepare_cropped_cache(
-        [img_root / p for p in train_df[dcfg["path_col"]]],
-        cache_dir,
-        img_size=img_size,
-        radius_scale=cfg["fisheye"]["fov_radius_scale"],
-        fill_mode=cfg["fisheye"]["fill_mode"],
-    )
-    test_paths, _ = prepare_cropped_cache(
-        [img_root / p for p in test_df[dcfg["path_col"]]],
-        cache_dir,
-        img_size=img_size,
-        circle=circle,
-        radius_scale=cfg["fisheye"]["fov_radius_scale"],
-        fill_mode=cfg["fisheye"]["fill_mode"],
-    )
+    pseudo_indices, pseudo_labels = load_pseudo_labels(args.pseudo_csv, dcfg, train_df, test_df, classes)
+    train_paths, test_paths = prepare_sky_images(cfg, train_df, test_df, img_size)
 
     all_folds = sorted(train_df["fold"].unique().tolist())
     active_folds = [int(f) for f in args.folds.split(",")] if args.folds else all_folds
@@ -172,7 +169,8 @@ def main() -> None:
     test_logits = np.zeros((len(test_df), n_classes), dtype=np.float32)
 
     test_ds = SkyCloudDataset(test_paths, labels=None, img_size=img_size, task=cfg["task"], is_train=False)
-    test_loader = DataLoader(test_ds, batch_size=int(tcfg["batch_size"]), shuffle=False, num_workers=0)
+    test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=0)
+    pseudo_paths = [test_paths[i] for i in pseudo_indices]
 
     higher = is_higher_better(cfg["metric"])
     use_bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
@@ -182,14 +180,20 @@ def main() -> None:
         tr_mask = train_df["fold"].values != fold
         va_mask = train_df["fold"].values == fold
 
+        tr_labels = y[tr_mask]
+        tr_weights = np.ones(len(tr_labels) + len(pseudo_paths), dtype=np.float32)
+        if pseudo_paths:
+            tr_weights[len(tr_labels):] = args.pseudo_weight
+            tr_labels = np.concatenate([tr_labels, pseudo_labels])
         tr_ds = SkyCloudDataset(
-            [train_paths[i] for i in np.where(tr_mask)[0]],
-            labels=y[tr_mask],
+            [train_paths[i] for i in np.where(tr_mask)[0]] + pseudo_paths,
+            labels=tr_labels,
             img_size=img_size,
             task=cfg["task"],
             is_train=True,
             use_d4_aug=bool(tcfg["use_d4_aug"]),
             exposure_jitter=float(tcfg["exposure_jitter"]),
+            weights=tr_weights,
         )
         va_ds = SkyCloudDataset(
             [train_paths[i] for i in np.where(va_mask)[0]],
@@ -201,13 +205,13 @@ def main() -> None:
         num_workers = int(tcfg["num_workers"]) if device.type == "cuda" else 0
         tr_loader = DataLoader(
             tr_ds,
-            batch_size=int(tcfg["batch_size"]),
+            batch_size=batch_size,
             shuffle=True,
             num_workers=num_workers,
             pin_memory=(device.type == "cuda"),
             persistent_workers=(num_workers > 0),
         )
-        va_loader = DataLoader(va_ds, batch_size=int(tcfg["batch_size"]), shuffle=False, num_workers=num_workers)
+        va_loader = DataLoader(va_ds, batch_size=batch_size, shuffle=False, num_workers=num_workers)
 
         model = SkyClassifier(model_name, num_classes=n_classes, pretrained=pretrained, img_size=img_size).to(device)
         if channels_last:
@@ -221,7 +225,7 @@ def main() -> None:
             ],
             weight_decay=float(tcfg["weight_decay"]),
         )
-        total_steps = max(1, epochs * len(tr_loader))
+        total_steps = max(1, epochs * math.ceil(len(tr_loader) / args.grad_accum))
         warmup_steps = max(1, int(total_steps * float(tcfg["warmup_ratio"])))
 
         def lr_lambda(step: int) -> float:
@@ -232,44 +236,51 @@ def main() -> None:
 
         scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
         if cfg["task"] == "multilabel":
-            criterion: nn.Module = nn.BCEWithLogitsLoss()
+            criterion: nn.Module = nn.BCEWithLogitsLoss(reduction="none")
         else:
             ls = 0.0 if cfg["metric"] == "logloss" else float(tcfg["label_smoothing"])
-            criterion = nn.CrossEntropyLoss(label_smoothing=ls)
+            criterion = nn.CrossEntropyLoss(label_smoothing=ls, reduction="none")
 
         best_score = -1e9 if higher else 1e9
-        best_va_logits = None
         best_state = None
         mixup_alpha = float(tcfg.get("mixup_alpha", 0.0))
         cooldown_epoch = int(epochs * (1.0 - float(tcfg.get("mixup_cooldown_frac", 0.2))))
+        accumulation_size = batch_size * args.grad_accum
 
+        optimizer.zero_grad(set_to_none=True)
         for epoch in range(epochs):
             model.train()
-            for xb, yb in tr_loader:
+            for step, (xb, yb, weights) in enumerate(tr_loader, start=1):
                 xb = xb.to(device, non_blocking=True)
                 yb = yb.to(device, non_blocking=True)
+                weights = weights.to(device, non_blocking=True)
                 if channels_last:
                     xb = xb.to(memory_format=torch.channels_last)
 
                 use_mixup = mixup_alpha > 0.0 and epoch < cooldown_epoch and len(xb) > 1
-                optimizer.zero_grad(set_to_none=True)
                 with torch.amp.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_bf16):
                     if use_mixup:
                         lam = float(np.random.beta(mixup_alpha, mixup_alpha))
                         perm = torch.randperm(len(xb), device=device)
                         xb = lam * xb + (1.0 - lam) * xb[perm]
-                        logits = model(xb)
-                        loss = lam * criterion(logits, yb) + (1.0 - lam) * criterion(logits, yb[perm])
-                    else:
-                        logits = model(xb)
-                        loss = criterion(logits, yb)
+                    logits = model(xb)
+                    per_sample = criterion(logits, yb).reshape(len(xb), -1).mean(dim=1)
+                    loss = (per_sample * weights).sum()
+                    if use_mixup:
+                        mixed = criterion(logits, yb[perm]).reshape(len(xb), -1).mean(dim=1)
+                        loss = lam * loss + (1.0 - lam) * (mixed * weights[perm]).sum()
 
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
-                optimizer.step()
-                scheduler.step()
-                if ema is not None:
-                    ema.update(model)
+                # Normalize by sample count so a pseudo-only batch keeps its lower weight.
+                window_start = ((step - 1) // args.grad_accum) * accumulation_size
+                window_size = min(accumulation_size, len(tr_ds) - window_start)
+                (loss / window_size).backward()
+                if step % args.grad_accum == 0 or step == len(tr_loader):
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                    optimizer.step()
+                    scheduler.step()
+                    if ema is not None:
+                        ema.update(model)
+                    optimizer.zero_grad(set_to_none=True)
 
             eval_model = ema.module if ema is not None else model
             va_logits = predict_with_tta(eval_model, va_loader, device, tta_views=1, channels_last=channels_last)
@@ -277,7 +288,6 @@ def main() -> None:
             improved = (score > best_score) if higher else (score < best_score)
             if improved:
                 best_score = score
-                best_va_logits = va_logits
                 best_state = {k: v.detach().cpu().clone() for k, v in eval_model.state_dict().items()}
             print(f"[{run_name}] fold={fold} epoch={epoch+1}/{epochs} val_{cfg['metric']}={score:.4f} best={best_score:.4f}")
 

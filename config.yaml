@@ -7,11 +7,11 @@ metric: macro_f1          # macro_f1 | balanced_acc | logloss | accuracy | multi
 
 data:
   train_csv: data_dummy/train.csv
-  test_csv: data_dummy/test.csv
+  test_csv: data_dummy/test.csv     # live: combined public validation + final test in portal row order
   image_dir: data_dummy/images
   id_col: image_id
   path_col: filepath
-  label_col: label        # for multilabel: comma-separated column names or list
+  label_col: label        # portal class IDs 0..6 as mapped in README; multilabel: column names
   group_col: date         # calendar date or time-block ID (NEVER random split!)
   n_splits: 5
   cache_dir: work/cache_cropped

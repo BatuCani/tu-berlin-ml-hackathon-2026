@@ -9,7 +9,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 import yaml
 from PIL import Image
 from sklearn.linear_model import LogisticRegression
@@ -18,8 +17,8 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from dataset import make_grouped_folds
-from fisheye import detect_fisheye_circle, extract_sky_physics_features
+from dataset import make_grouped_folds, read_manifest
+from fisheye import detect_fisheye_circle, global_hdr_p99, sky_physics_matrix, sky_rgb
 from metrics import compute_metric
 
 
@@ -34,8 +33,8 @@ def main() -> None:
     fig_dir = out_dir / "pitch_figs"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
-    train_df = pd.read_csv(dcfg["train_csv"])
-    test_df = pd.read_csv(dcfg["test_csv"])
+    train_df = read_manifest(dcfg["train_csv"], dcfg)
+    test_df = read_manifest(dcfg["test_csv"], dcfg)
     img_root = Path(dcfg["image_dir"])
 
     train_paths = [img_root / p for p in train_df[dcfg["path_col"]]]
@@ -52,14 +51,16 @@ def main() -> None:
             corrupt += 1
 
     print(f"[eda] train={len(train_df)} test={len(test_df)} modes={sorted(modes)} sizes={sorted(sizes)[:5]} corrupt_in_200={corrupt}")
-    if any(m in ("I;16", "I", "F") for m in modes):
-        print("[eda] WARNING: 16-bit/float HDR images detected! Apply ONE global monotone log/gamma curve, never per-image min-max.")
+    hdr_p99 = global_hdr_p99(train_paths + test_paths)
+    if hdr_p99 is not None:
+        print(f"[eda] HDR log tone mapping with global p99={hdr_p99:.4g}")
 
     # 2. Fisheye circle detection + diagnostic overlay
-    circle = detect_fisheye_circle(train_paths, sample_size=min(200, len(train_paths)))
+    circle = detect_fisheye_circle(train_paths, hdr_p99=hdr_p99)
     print(f"[eda] detected fisheye circle: cx={circle.cx:.1f} cy={circle.cy:.1f} R={circle.radius:.1f}")
 
-    sample_im = np.asarray(Image.open(train_paths[0]).convert("RGB"))
+    with Image.open(train_paths[0]) as im:
+        sample_im = sky_rgb(im, hdr_p99)
     fig, ax = plt.subplots(figsize=(4.5, 4.5), dpi=200)
     ax.imshow(sample_im)
     theta = np.linspace(0, 2 * np.pi, 200)
@@ -88,8 +89,8 @@ def main() -> None:
     # 4. Fast sky-physics features for adversarial train-vs-test shift + Honesty Gap check
     n_tr_sub = min(len(train_paths), 400)
     n_te_sub = min(len(test_paths), 400)
-    x_tr = np.stack([extract_sky_physics_features(Image.open(p)) for p in train_paths[:n_tr_sub]], axis=0)
-    x_te = np.stack([extract_sky_physics_features(Image.open(p)) for p in test_paths[:n_te_sub]], axis=0)
+    x_tr = sky_physics_matrix(train_paths[:n_tr_sub], hdr_p99)
+    x_te = sky_physics_matrix(test_paths[:n_te_sub], hdr_p99)
 
     x_adv = np.vstack([x_tr, x_te])
     y_adv = np.array([0] * len(x_tr) + [1] * len(x_te))
@@ -138,7 +139,7 @@ def main() -> None:
         s_grp = compute_metric(y, oof_grp, cfg["metric"])
         print(f"[eda] HONESTY GAP ({cfg['metric']}): random_CV={s_rand:.4f} vs day_grouped_CV={s_grp:.4f}")
 
-        fig, ax = plt.subplots(figsize=(5.0, 3.6), dpi=300)
+        fig, ax = plt.subplots(figsize=(5.8, 3.6), dpi=300)
         bars = ax.bar(["Random Split\n(Temporal Leakage)", "Day-Grouped CV\n(Unseen Days)"], [s_rand, s_grp], color=["#d9534f", "#1f6feb"], width=0.5)
         for b, val in zip(bars, [s_rand, s_grp]):
             ax.text(b.get_x() + b.get_width() / 2, val + 0.015, f"{val:.3f}", ha="center", fontweight="bold", fontsize=11)

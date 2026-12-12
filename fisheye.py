@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryFile
 
 import numpy as np
 import torch
@@ -11,6 +12,48 @@ import torch.nn as nn
 from PIL import Image
 
 IMAGENET_MEAN_U8 = np.array([124, 116, 104], dtype=np.uint8)
+HDR_MODES = {"I;16", "I;16L", "I;16B", "I;16N", "I", "F"}
+
+
+def global_hdr_p99(paths: list[Path]) -> float | None:
+    hdr = []
+    for path in paths:
+        with Image.open(path) as im:
+            if im.mode in HDR_MODES:
+                hdr.append((path, im.mode))
+    if not hdr:
+        return None
+
+    if all(mode.startswith("I;16") for _, mode in hdr):
+        counts = np.zeros(65536, dtype=np.int64)
+        for path, _ in hdr:
+            with Image.open(path) as im:
+                counts += np.bincount(np.asarray(im).ravel(), minlength=len(counts))
+        # Match NumPy's linear percentile interpolation without storing the pixels.
+        rank = 0.99 * (counts.sum() - 1)
+        lo, hi = np.searchsorted(counts.cumsum(), [np.floor(rank), np.ceil(rank)], side="right")
+        return float(lo + (hi - lo) * (rank % 1))
+
+    # Float and 32-bit images have no small, fixed histogram.
+    with TemporaryFile() as pixels:
+        for path, _ in hdr:
+            with Image.open(path) as im:
+                values = np.asarray(im, dtype=np.float32)
+                np.maximum(values[np.isfinite(values)], 0).tofile(pixels)
+        if not pixels.tell():
+            raise ValueError("No finite HDR pixels")
+        values = np.memmap(pixels, dtype=np.float32, mode="r+")
+        return float(np.percentile(values, 99, overwrite_input=True))
+
+
+def sky_rgb(im: Image.Image, hdr_p99: float | None) -> Image.Image:
+    if im.mode not in HDR_MODES:
+        return im.convert("RGB")
+    if hdr_p99 is None:
+        raise ValueError("HDR images require a dataset-wide p99")
+    x = np.nan_to_num(np.asarray(im, dtype=np.float32))
+    mapped = np.log1p(np.maximum(x, 0)) / np.log1p(hdr_p99 or 1.0)
+    return Image.fromarray(np.rint(255 * mapped.clip(0, 1)).astype(np.uint8)).convert("RGB")
 
 
 @dataclass(frozen=True)
@@ -24,6 +67,7 @@ def detect_fisheye_circle(
     image_paths: list[Path],
     sample_size: int = 200,
     threshold: int = 12,
+    hdr_p99: float | None = None,
 ) -> FisheyeCircle:
     """Estimate active circular FOV (cx, cy, R) from pixel-wise 99th percentile across images."""
     rng = np.random.default_rng(42)
@@ -31,8 +75,10 @@ def detect_fisheye_circle(
 
     stack = []
     for p in chosen:
-        arr = np.asarray(Image.open(p).convert("RGB"), dtype=np.uint8)
-        stack.append(arr.max(axis=2))
+        with Image.open(p) as im:
+            if im.mode in HDR_MODES and hdr_p99 is None:
+                hdr_p99 = global_hdr_p99(image_paths)
+            stack.append(np.asarray(sky_rgb(im, hdr_p99)).max(axis=2))
     p99 = np.percentile(np.stack(stack, axis=0), 99, axis=0)
     mask = p99 > threshold
 
@@ -55,9 +101,10 @@ def crop_and_mask_fisheye(
     out_size: int,
     radius_scale: float = 1.0,
     fill_mode: str = "mean",
+    hdr_p99: float | None = None,
 ) -> Image.Image:
     """Tight-crop circular FOV to square and fill pixels outside r > R*radius_scale."""
-    arr = np.asarray(img.convert("RGB"), dtype=np.uint8)
+    arr = np.asarray(sky_rgb(img, hdr_p99))
     h, w, _ = arr.shape
     r = int(round(circle.radius))
     cx, cy = int(round(circle.cx)), int(round(circle.cy))
@@ -151,6 +198,14 @@ def extract_sky_physics_features(img: Image.Image) -> np.ndarray:
     zenith_horizon_nrbr_diff = feats[0] - feats[20]
     feats.extend([sun_frac, zenith_horizon_nrbr_diff])
     return np.array(feats, dtype=np.float32)
+
+
+def sky_physics_matrix(paths: list[Path], hdr_p99: float | None = None) -> np.ndarray:
+    features = []
+    for path in paths:
+        with Image.open(path) as im:
+            features.append(extract_sky_physics_features(sky_rgb(im, hdr_p99)))
+    return np.stack(features)
 
 
 @torch.inference_mode()

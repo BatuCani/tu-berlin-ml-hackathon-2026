@@ -10,26 +10,26 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
 import yaml
 from PIL import Image
 from scipy.special import softmax
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 
+from dataset import prepare_sky_images, read_manifest
 from metrics import compute_metric, fit_temperature
 
 
-def plot_nrbr_vs_zenith(df: pd.DataFrame, img_dir: Path, path_col: str, label_col: str, classes: list[str], out_path: Path) -> None:
+def plot_nrbr_vs_zenith(paths: list[Path], y: np.ndarray, classes: list[str], out_path: Path) -> None:
     """Plot mean Normalized Red-Blue Ratio (NRBR) vs normalized zenith radius r/R per cloud class."""
     bins = np.linspace(0.0, 0.95, 16)
     centers = 0.5 * (bins[:-1] + bins[1:])
     fig, ax = plt.subplots(figsize=(6.5, 4.0), dpi=300)
 
-    for cls in classes:
-        sub = df[df[label_col].astype(str) == cls].head(80)
+    for i, cls in enumerate(classes):
         curves = []
-        for rel_p in sub[path_col]:
-            arr = np.asarray(Image.open(img_dir / rel_p).convert("RGB"), dtype=np.float32) / 255.0
+        for idx in np.flatnonzero(y == i)[:80]:
+            with Image.open(paths[idx]) as image:
+                arr = np.asarray(image, dtype=np.float32) / 255.0
             h, w, _ = arr.shape
             cy = (np.arange(h) + 0.5) / (h / 2.0) - 1.0
             cx = (np.arange(w) + 0.5) / (w / 2.0) - 1.0
@@ -92,6 +92,30 @@ def plot_reliability(y_true: np.ndarray, raw_logits: np.ndarray, out_path: Path)
     plt.close(fig)
 
 
+def plot_failures(
+    paths: list[Path], y: np.ndarray, logits: np.ndarray, classes: list[str], out_path: Path
+) -> None:
+    preds = logits.argmax(axis=1)
+    confidence = softmax(logits, axis=1).max(axis=1)
+    wrong = np.flatnonzero(preds != y)
+    top = wrong[np.argsort(-confidence[wrong])[:9]]
+    cols = min(3, max(1, len(top)))
+    rows = max(1, (len(top) + cols - 1) // cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(2.6 * cols, 2.8 * rows), dpi=300, squeeze=False)
+    for ax in axes.flat:
+        ax.axis("off")
+    for ax, i in zip(axes.flat, top):
+        with Image.open(paths[i]) as im:
+            sky = ax.imshow(im)
+        sky.set_clip_path(plt.Circle((0.5, 0.5), 0.5, transform=ax.transAxes))
+        ax.set_title(f"True {classes[y[i]]}    Pred {classes[preds[i]]}    {confidence[i]:.1%}", fontsize=10)
+    if not len(top):
+        fig.text(0.5, 0.5, "No OOF errors", ha="center", va="center")
+    fig.tight_layout()
+    fig.savefig(out_path)
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("config.yaml"))
@@ -104,7 +128,7 @@ def main() -> None:
     fig_dir = out_dir / "pitch_figs"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
-    folds_df = pd.read_csv(out_dir / "folds.csv")
+    folds_df = read_manifest(out_dir / "folds.csv", dcfg)
     classes = json.loads((out_dir / "classes.json").read_text())
     oof_path = args.oof or (out_dir / "oof_ensemble.npy")
     oof_logits = np.load(oof_path)
@@ -117,14 +141,10 @@ def main() -> None:
         print(f"[pitch_figs] OOF {cfg['metric']}={score:.4f}")
         plot_confusion_matrix(y, preds, classes, fig_dir / "confusion_matrix.png")
         plot_reliability(y, oof_logits, fig_dir / "reliability_diagram.png")
-        plot_nrbr_vs_zenith(
-            folds_df,
-            Path(dcfg["image_dir"]),
-            dcfg["path_col"],
-            dcfg["label_col"],
-            classes,
-            fig_dir / "nrbr_vs_zenith.png",
-        )
+        test_df = read_manifest(dcfg["test_csv"], dcfg)
+        paths, _ = prepare_sky_images(cfg, folds_df, test_df, cfg["train"]["img_size"])
+        plot_nrbr_vs_zenith(paths, y, classes, fig_dir / "nrbr_vs_zenith.png")
+        plot_failures(paths, y, oof_logits, classes, fig_dir / "failure_gallery.png")
         print(f"[pitch_figs] saved 300-DPI figures in {fig_dir}")
 
 

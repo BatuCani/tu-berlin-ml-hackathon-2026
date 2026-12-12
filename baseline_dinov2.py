@@ -11,15 +11,14 @@ import pandas as pd
 import timm
 import torch
 import yaml
-from PIL import Image
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader
 
-from dataset import SkyCloudDataset, make_grouped_folds, prepare_cropped_cache
-from fisheye import extract_sky_physics_features, extract_vit_radial_features
+from dataset import SkyCloudDataset, load_labeled_folds, prepare_sky_images, read_manifest, write_submission
+from fisheye import extract_vit_radial_features, sky_physics_matrix
 from metrics import compute_metric
 
 
@@ -50,7 +49,7 @@ def extract_features(
             vis_feats.append(f.float().cpu().numpy())
     vis = np.concatenate(vis_feats, axis=0)
 
-    phys = np.stack([extract_sky_physics_features(Image.open(p)) for p in paths], axis=0)
+    phys = sky_physics_matrix(paths)
     return np.concatenate([vis, phys], axis=1)
 
 
@@ -67,52 +66,9 @@ def main() -> None:
     out_dir = Path(cfg["output_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    train_df = pd.read_csv(data_cfg["train_csv"])
-    test_df = pd.read_csv(data_cfg["test_csv"])
-    img_root = Path(data_cfg["image_dir"])
-
-    label_col = data_cfg["label_col"]
-    if cfg["task"] == "multilabel":
-        label_cols = label_col if isinstance(label_col, list) else [c.strip() for c in label_col.split(",")]
-        classes = label_cols
-        y = train_df[label_cols].values.astype(int)
-    else:
-        classes = sorted(train_df[label_col].astype(str).unique().tolist())
-        cls_to_idx = {c: i for i, c in enumerate(classes)}
-        y = train_df[label_col].astype(str).map(cls_to_idx).values
-
-    folds_path = out_dir / "folds.csv"
-    if folds_path.exists():
-        train_df = pd.read_csv(folds_path)
-    else:
-        train_df = make_grouped_folds(
-            train_df,
-            label_col=classes if cfg["task"] == "multilabel" else label_col,
-            group_col=data_cfg["group_col"],
-            n_splits=data_cfg["n_splits"],
-            seed=cfg["seed"],
-        )
-        train_df.to_csv(folds_path, index=False)
-
-    train_raw = [img_root / p for p in train_df[data_cfg["path_col"]]]
-    test_raw = [img_root / p for p in test_df[data_cfg["path_col"]]]
-
-    cache_dir = Path(data_cfg["cache_dir"])
-    train_paths, circle = prepare_cropped_cache(
-        train_raw,
-        cache_dir,
-        img_size=args.img_size,
-        radius_scale=cfg["fisheye"]["fov_radius_scale"],
-        fill_mode=cfg["fisheye"]["fill_mode"],
-    )
-    test_paths, _ = prepare_cropped_cache(
-        test_raw,
-        cache_dir,
-        img_size=args.img_size,
-        circle=circle,
-        radius_scale=cfg["fisheye"]["fov_radius_scale"],
-        fill_mode=cfg["fisheye"]["fill_mode"],
-    )
+    train_df, classes, y = load_labeled_folds(cfg)
+    test_df = read_manifest(data_cfg["test_csv"], data_cfg)
+    train_paths, test_paths = prepare_sky_images(cfg, train_df, test_df, args.img_size)
 
     device = select_device()
     model_kwargs = {"pretrained": not args.no_pretrained, "num_classes": 0}
@@ -157,7 +113,7 @@ def main() -> None:
     else:
         sub[data_cfg["label_col"]] = [classes[i] for i in np.argmax(test_logits, axis=1)]
     sub_path = out_dir / "submission_baseline.csv"
-    sub.to_csv(sub_path, index=False)
+    write_submission(sub, test_df, cfg, sub_path)
     print(f"[baseline_dinov2] saved {sub_path} ({len(sub)} rows)")
 
 
