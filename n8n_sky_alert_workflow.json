@@ -1,0 +1,158 @@
+{
+  "name": "TU Berlin Sky-Camera Solar PV Ramp Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sky-frame",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Rooftop Sky-Camera Webhook (2-min)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8095/classify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"image_path\": $json.body.image_path || \"images/img_00001.png\" } }}",
+        "options": {}
+      },
+      "id": "classify-sky",
+      "name": "Classify 180-deg Sky Dome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "ramp-risk-check",
+              "leftValue": "={{ $json.solar_ramp_risk }}",
+              "rightValue": "HIGH",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "critical-risk-check",
+              "leftValue": "={{ $json.solar_ramp_risk }}",
+              "rightValue": "CRITICAL",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        }
+      },
+      "id": "check-ramp-risk",
+      "name": "High / Critical Solar Ramp Risk?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert-msg",
+              "name": "pv_dispatch_event",
+              "value": "={{ 'ALERT [' + $json.solar_ramp_risk + ']: ' + $json.class_name + ' (' + Math.round($json.confidence * 100) + '%) -> ' + $json.recommended_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "trigger-pv-alert",
+      "name": "Dispatch PV Battery / Grid Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 220]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "steady-msg",
+              "name": "pv_dispatch_event",
+              "value": "={{ 'STEADY [' + $json.solar_ramp_risk + ']: ' + $json.class_name + ' (' + Math.round($json.confidence * 100) + '%) -> ' + $json.recommended_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "log-steady",
+      "name": "Log Steady Daylight Telemetry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 400]
+    }
+  ],
+  "connections": {
+    "Rooftop Sky-Camera Webhook (2-min)": {
+      "main": [
+        [
+          {
+            "node": "Classify 180-deg Sky Dome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify 180-deg Sky Dome": {
+      "main": [
+        [
+          {
+            "node": "High / Critical Solar Ramp Risk?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High / Critical Solar Ramp Risk?": {
+      "main": [
+        [
+          {
+            "node": "Dispatch PV Battery / Grid Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Steady Daylight Telemetry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
